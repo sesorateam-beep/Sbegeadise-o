@@ -14,13 +14,17 @@ function parse(slug) {
 const home = parse('');
 export const sharedHeader = home.header;
 export const sharedFooter = home.footer;
-export function headerFor(active) {
+function originalHeaderFor(active) {
   return active ? sharedHeader.replaceAll('href="'+active+'"','href="'+active+'" aria-current="page"') : sharedHeader;
+}
+export function headerFor(active) {
+  const header = originalHeaderFor(active === '/sobre-nosotros/' ? '' : active).replaceAll('href="/#nosotros"','href="/sobre-nosotros/"');
+  return active === '/sobre-nosotros/' ? header.replaceAll('href="/sobre-nosotros/"','href="/sobre-nosotros/" aria-current="page"') : header;
 }
 export function getPage(slug) {
   const page = parse(slug);
   const active = page.header.match(/href="([^"]+)" aria-current="page"/)?.[1] ?? '';
-  if (headerFor(active) !== page.header) throw new Error('Header differs: '+slug);
+  if (originalHeaderFor(active) !== page.header) throw new Error('Header differs: '+slug);
   const hasSharedFooter = page.footer === sharedFooter;
   const afterHeader = page.body.slice(page.header.length);
   const index = afterHeader.indexOf(page.footer);

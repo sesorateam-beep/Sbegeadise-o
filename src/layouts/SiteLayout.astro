@@ -1,11 +1,11 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-interface Props { head: string; active: string; hasSharedFooter: boolean; main: string; tail: string }
-const {head,active,hasSharedFooter,main,tail}=Astro.props;
+interface Props { head: string; active: string; hasSharedFooter: boolean; main: string; tail: string; afterMain?: string }
+const {head,active,hasSharedFooter,main,tail,afterMain=''}=Astro.props;
 ---
 <!doctype html>
 <html lang="es">
   <head><Fragment set:html={head} /></head>
-  <body><SiteHeader active={active} /><Fragment set:html={main} />{hasSharedFooter && <SiteFooter />}<Fragment set:html={tail} /></body>
+  <body><SiteHeader active={active} /><Fragment set:html={main} /><slot /><Fragment set:html={afterMain} />{hasSharedFooter && <SiteFooter />}<Fragment set:html={tail} /></body>
 </html>
