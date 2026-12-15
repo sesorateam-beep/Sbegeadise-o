@@ -10,21 +10,23 @@ const reviews = {
 };
 const specialties = [['Dirección','Profesionalización','Estrategia'],['Derecho deportivo','Contratos','Cumplimiento'],['Estrategia','Crecimiento','Modelos de negocio'],['Marketing','Comunicación','Negocio'],['Scouting','Captación','Gestión deportiva']];
 const members = [
-  {name:'Joana Egea Rubio',role:'Socia directora y CEO',photo:'team-joana.webp',copy:'Estrategia, profesionalización y acompañamiento para convertir las necesidades de cada entidad en un plan de acción.'},
-  {name:'Cayetano Sánchez Butrón',role:'Socio · Responsable de Asuntos Legales',photo:'team-cayetano.webp',copy:'Derecho deportivo, cumplimiento normativo y gestión contractual.'},
-  {name:'Santiago Sánchez Butrón',role:'Socio · Responsable de Estrategia',photo:'team-santi.webp',copy:'Planificación estratégica, crecimiento y desarrollo de modelos de negocio.'},
-  {name:'Cristopher Alemán',role:'Marketing Estratégico y Desarrollo de Negocio',photo:'team-cristopher.webp',copy:'Visibilidad, estructura comercial y oportunidades de crecimiento en el deporte.'},
-  {name:'Alex Cabrera',role:'Scouting, Captación y Gestión Deportiva',photo:'team-alex.webp',copy:'Análisis de perfiles, captación, negociación y relaciones estratégicas.'},
+  {name:'Joana Egea Rubio',role:'Socia directora y CEO',photo:'team-joana.webp',copy:'Joana está al frente de SB&EGEA y aporta una visión transversal de la gestión deportiva, conectando las distintas necesidades del club con los especialistas y soluciones necesarias en cada momento.'},
+  {name:'Cayetano Sánchez Butrón',role:'Socio · Responsable de Asuntos Legales',photo:'team-cayetano.webp',copy:"El crecimiento de un club también implica tomar decisiones con seguridad jurídica. Cayetano aporta conocimiento especializado en derecho deportivo, cumplimiento normativo y gestión contractual."},
+  {name:'Santiago Sánchez Butrón',role:'Socio · Responsable de Estrategia',photo:'team-santi.webp',copy:"Crecer sin dirección puede generar más problemas que oportunidades. Santiago trabaja sobre planificación estratégica, análisis de mercado, crecimiento empresarial y desarrollo de modelos de negocio."},
+  {name:'Cristopher Alemán',role:'Marketing Estratégico y Desarrollo de Negocio',photo:'team-cristopher.webp',copy:"Impulsar un club requiere visibilidad, estructura comercial y visión sostenible. Cristopher combina su experiencia liderando proyectos internacionales de marketing en Europa con su perfil como inversor privado en deporte y desarrollo empresarial, conectando clubes, marcas y oportunidades de crecimiento."},
+  {name:'Alex Cabrera',role:'Scouting, Captación y Gestión Deportiva',photo:'team-alex.webp',copy:"El rendimiento deportivo se construye también desde los despachos con lectura de mercado y visión a largo plazo. Con experiencia en agencias y estructuras profesionales de fútbol, Alex aporta criterio en scouting, análisis de perfiles, captación, negociación y relaciones estratégicas."},
 ];
 ---
 <!doctype html>
 <html lang="es"><head><Fragment set:html={head}/><meta name="description" content="Conoce al equipo multidisciplinar de SB&EGEA y su experiencia en gestión deportiva."/></head>
 <body><SiteHeader active="/sobre-nosotros/"/>
 <main class="people-page">
-<section class="people-intro" data-people-reveal><h1>El deporte<br/><em>lo hacen las personas</em></h1><p>Un equipo que conecta conocimiento, experiencia y distintas formas de mirar el mismo reto: que tu club avance con criterio.</p></section>
-<section class="people-lead" aria-label="Dirección" data-people-reveal><div class="people-lead-photo people-interactive" data-portrait><img src={'/'+members[0].photo} alt={members[0].name} fetchpriority="high"/><div class="portrait-tags" aria-hidden="true">{specialties[0].map((tag,i)=><span style={'--tag-index:'+i}>{tag}</span>)}</div></div><div class="people-lead-copy"><h2>{members[0].name}</h2><p class="people-role"><span class="role-dot"></span>{members[0].role}</p><div class="portrait-mobile-tags" aria-label="Especialidades">{specialties[0].map(tag=><span>{tag}</span>)}</div><p>{members[0].copy}</p></div></section>
-<section class="people-roster" aria-labelledby="team-title"><div class="people-roster-heading" data-people-reveal><h2 id="team-title">Distintas miradas<br/><em>Un mismo equipo</em></h2><p>Especialidades que se complementan para acompañar a las entidades deportivas desde una perspectiva integral.</p></div><div class="people-list">{members.slice(1).map((member,index)=><article class="people-member" data-people-reveal><div class="people-portrait people-interactive" data-portrait><img src={'/'+member.photo} alt={member.name} loading="lazy" decoding="async"/><div class="portrait-tags" aria-hidden="true">{specialties[index+1].map((tag,i)=><span style={'--tag-index:'+i}>{tag}</span>)}</div></div><div><h3>{member.name}</h3><p class="people-role"><span class="role-dot"></span>{member.role}</p><div class="portrait-mobile-tags" aria-label="Especialidades">{specialties[index+1].map(tag=><span>{tag}</span>)}</div><p>{member.copy}</p></div></article>)}</div></section>
-<section class="people-history" aria-labelledby="people-history-title">
+<section class="people-intro" data-nav-tone="light" data-people-reveal><div class="people-intro-type"><h1>Un equipo especializado<br/><em>para cada reto</em></h1></div><div class="people-intro-copy"><p>Combinamos experiencia en dirección, finanzas, estrategia, derecho, recursos humanos, marketing, digitalización y desarrollo de negocio para mirar cada entidad con perspectiva y criterio.</p><a class="people-intro-link" href="/contacta/">Hablemos de tu club <span aria-hidden="true">↗</span></a></div></section>
+<section class="people-team-opening" data-people-reveal><h2>Detrás de cada decisión hay <em>personas reales</em></h2><p>Conocemos las alegrías de cada temporada, las tensiones del fin de semana y la responsabilidad diaria de las directivas. Estas son las personas que se sientan a tu lado para impulsar el proyecto del club.</p></section>
+<section class="people-lead" aria-label="Dirección" data-people-reveal><div class="people-lead-photo people-interactive" data-portrait><img src={'/'+members[0].photo} alt={members[0].name} fetchpriority="high"/></div><div class="people-lead-copy"><h2>{members[0].name}</h2><p class="people-role"><span class="role-symbol" aria-hidden="true">✳</span>{members[0].role}</p><div class="portrait-mobile-tags" aria-label="Especialidades">{specialties[0].map(tag=><span>{tag}</span>)}</div><p>{members[0].copy}</p><p>Su experiencia se centra especialmente en asesoramiento financiero, gestión de equipos, digitalización, labor social, turismo deportivo y desarrollo de negocio. Ayuda a identificar prioridades y transformar una necesidad en un plan de acción realista.</p><blockquote class="people-lead-quote">“Si tus sueños son grandes es porque tienes capacidad para alcanzarlos.”</blockquote></div></section>
+<section class="people-roster" aria-labelledby="team-title"><div class="people-roster-heading" data-people-reveal><h2 id="team-title">Distintas miradas<br/><em>Un mismo equipo</em></h2><p>Especialidades que se complementan para acompañar a las entidades deportivas desde una perspectiva integral.</p></div><div class="people-list">{members.slice(1).map((member,index)=><article class="people-member" data-people-reveal><div class:list={["people-portrait","people-interactive",{"portrait-cristopher":member.photo==="team-cristopher.webp"}]} data-portrait><img src={'/'+member.photo} alt={member.name} loading="lazy" decoding="async"/></div><div><h3>{member.name}</h3><p class="people-role"><span class="role-symbol" aria-hidden="true">✳</span>{member.role}</p><div class="portrait-mobile-tags" aria-label="Especialidades">{specialties[index+1].map(tag=><span>{tag}</span>)}</div><p>{member.copy}</p></div></article>)}</div></section>
+<section class="people-network" data-nav-tone="dark" aria-labelledby="people-network-title"><div class="people-network-inner" data-people-reveal><h2 id="people-network-title">El valor está en trabajar <em>en equipo</em></h2><div class="people-network-copy"><h3>Una necesidad rara vez pertenece a una sola área</h3><p>Impulsar una nueva línea de negocio o profesionalizar el club une estrategia, financiación, contratos, personas, tecnología y comunicación.</p><h3>Conocimiento conectado en un mismo equipo</h3><p>Conectamos especialistas para abordar el club como una organización completa, no como una colección de servicios sueltos.</p></div></div></section>
+<section class="people-history" data-nav-tone="light" aria-labelledby="people-history-title">
 <div class="people-history-heading" data-people-reveal><h2 id="people-history-title">Una trayectoria<br/><em>que habla por sí sola</em></h2><p>Una selección de clubes, entidades y proyectos deportivos en los que miembros del equipo han participado a lo largo de su trayectoria profesional.</p></div>
 <div class="crest-stage" data-crest-stage aria-label="Trabajos anteriores">
 <div class="crest-controls"><p>Las opiniones de quienes han compartido camino con nuestro equipo</p></div>
@@ -33,7 +35,8 @@ const members = [
 <div class="crest-preview" data-crest-preview hidden aria-hidden="true"><img alt="" width="58" height="58"/><blockquote></blockquote><strong></strong><span></span></div>
 {Object.entries(reviews).map(([file,review])=><dialog class="crest-dialog" data-review-dialog={review.key} aria-labelledby={'review-title-'+review.key}><div class="crest-dialog-body"><button class="crest-close" type="button" aria-label="Cerrar reseña" data-review-close>×</button><img src={'/'+file} alt="" width="100" height="100"/><blockquote>“{review.quote}”</blockquote><h3 id={'review-title-'+review.key}>{review.name}</h3><p>{review.role}</p></div></dialog>)}
 </section>
-<section class="people-close" data-people-reveal><h2>El valor está<br/><em>en sumar</em></h2><p>Las decisiones de un club rara vez pertenecen a una única área. Conectamos estrategia, gestión, derecho, comunicación y experiencia deportiva para abordar cada reto en conjunto.</p><a class="cta" href="/contacta/">Hablemos de tu club <span aria-hidden="true">↗</span></a></section>
+<section class="people-experience" data-people-reveal><div class="people-experience-number"><strong>25<span>+</span></strong><p>Años de experiencia</p></div><div class="people-experience-copy"><h2>En el corazón <em>del deporte</em></h2><p>Desde el deporte profesional y amateur hasta la cantera social y el alto rendimiento. Sabemos lo que hacemos porque lo hemos vivido.</p><p>Conocemos la realidad de las directivas y de las estructuras deportivas de distintas categorías, y el trabajo que hay detrás de cada decisión.</p></div></section>
+<section class="people-close" data-people-reveal><h2>Hablemos de<br/><em>tu entidad</em></h2><p>Nos encantará escuchar la historia de tu club, conocer sus inquietudes y explorar juntos cómo dar el siguiente salto.</p><a class="cta" href="/contacta/">Contactar con el equipo <span aria-hidden="true">↗</span></a></section>
 </main><SiteFooter/>
 <script is:inline>(()=>{const b=document.querySelector('.menu-trigger'),p=document.querySelector('#menu-panel');if(!b||!p)return;const set=open=>{b.setAttribute('aria-expanded',String(open));p.hidden=!open};b.addEventListener('click',()=>set(p.hidden));p.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){set(false);b.focus()}});document.addEventListener('click',e=>{if(!e.target.closest('.floating-nav'))set(false)});document.querySelector('#footer-cta-form')?.addEventListener('submit',e=>{e.preventDefault();location.href='/contacta/'})})()</script>
 <script>
@@ -48,21 +51,6 @@ mm.add('(prefers-reduced-motion: no-preference)',()=>{
     gsap.fromTo(targets,{opacity:0,y:index%2===0?36:24},{opacity:1,y:0,duration:1.05,stagger:.13,ease:'power3.out',scrollTrigger:{trigger:element,start:'top 92%',once:true}});
   });
   return ()=>{};
-});
-mm.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',()=>{
-  const cleanups: (()=>void)[]=[];
-  document.querySelectorAll<HTMLElement>('[data-portrait]').forEach(portrait=>{
-    const img=portrait.querySelector('img');if(!img)return;
-    const moveX=gsap.quickTo(img,'x',{duration:.65,ease:'power3.out'});
-    const moveY=gsap.quickTo(img,'y',{duration:.65,ease:'power3.out'});
-    const tags=portrait.querySelectorAll<HTMLElement>('.portrait-tags span');
-    const onMove=(event:PointerEvent)=>{const r=portrait.getBoundingClientRect();const x=(event.clientX-r.left)/r.width-.5;const y=(event.clientY-r.top)/r.height-.5;moveX(x*22);moveY(y*18);tags.forEach((tag,i)=>{gsap.to(tag,{x:x*(12+i*7),y:y*(8+i*5),duration:.5,overwrite:'auto'})})};
-    const enter=()=>gsap.to(img,{scale:1.10,duration:.85,ease:'power3.out'});
-    const leave=()=>{moveX(0);moveY(0);gsap.to(img,{scale:1,duration:.9,ease:'power3.out'});gsap.to(tags,{x:0,y:0,duration:.5,overwrite:'auto'})};
-    portrait.addEventListener('pointermove',onMove);portrait.addEventListener('pointerenter',enter);portrait.addEventListener('pointerleave',leave);
-    cleanups.push(()=>{portrait.removeEventListener('pointermove',onMove);portrait.removeEventListener('pointerenter',enter);portrait.removeEventListener('pointerleave',leave);gsap.set([img,...tags],{clearProps:'transform'})});
-  });
-  return ()=>cleanups.forEach(fn=>fn());
 });
 const stage=document.querySelector<HTMLElement>('[data-crest-stage]');
 
@@ -250,4 +238,51 @@ window.addEventListener('scroll',hidePreview,{passive:true});
 .crest-reviewed .crest-name{color:#755222}
 @media(max-width:700px){.people-history{padding:54px 6vw 44px}.people-history-heading{margin-bottom:24px}.crest-controls{padding:0 6vw 7px;font-size:12px}.crest-lane{padding:20px 0 23px;mask-image:linear-gradient(to right,transparent,#000 2%,#000 98%,transparent)}.crest-cycle{gap:16px;padding-inline-end:16px}.crest-medal{width:148px;height:152px;padding:11px 9px 9px!important;border-radius:18px;grid-template-rows:minmax(0,1fr) 29px 14px;gap:4px!important}.crest-disc img{padding:3px 9px!important}.crest-name{font-size:11px}.crest-review-label{font-size:10px}.has-kinetic-depth .crest-medal:hover{transform:translateY(calc((1 - var(--crest-depth))*7px)) rotateY(var(--crest-turn)) scale(calc(.91 + var(--crest-depth)*.09))}.crest-reviewed:active{scale:.97}}
 @media(prefers-reduced-motion:reduce){.crest-lane{touch-action:auto;mask-image:none}.crest-track{width:100%;transform:none!important}.crest-cycle{gap:12px;justify-content:center;flex-wrap:wrap}.crest-cycle[aria-hidden=true]{display:none}.crest-medal{opacity:1;transform:none!important}}
+
+/* Editorial team: no cursor tracking or floating chips over faces. */
+.people-intro{grid-template-columns:1.55fr .65fr;align-items:end;padding-bottom:clamp(55px,8vw,108px)}
+.people-intro h1{font-size:clamp(56px,8.5vw,142px);letter-spacing:-.055em;line-height:.92;overflow-wrap:normal}
+.people-intro-copy p{margin:0 0 24px}
+.people-intro-link{display:inline-flex;align-items:center;gap:14px;color:#765323;font-weight:700;font-size:15px}
+.people-intro-link span{font-size:21px}
+.people-team-opening{display:grid;grid-template-columns:1.3fr .7fr;align-items:end;gap:6vw;padding:clamp(45px,7vw,100px) 7vw;background:#f6f3ed}
+.people-team-opening h2{font-size:clamp(43px,6.6vw,92px);line-height:.98;letter-spacing:-.045em;margin:0}
+.people-team-opening em,.people-experience em{color:#a47b44;font-style:normal}
+.people-team-opening p{font-size:clamp(16px,1.55vw,21px);line-height:1.7;max-width:40ch;margin:0}
+.people-lead{padding-top:clamp(48px,7vw,110px);grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:7vw}
+.people-lead-photo{background:#fff}
+.people-lead-photo img{height:auto;aspect-ratio:4/4.7;object-fit:cover}
+.people-lead-copy h2{font-size:clamp(48px,6.4vw,91px)}
+.people-lead-copy>p:not(.people-role),.people-member>div>p:not(.people-role){max-width:60ch;font-size:clamp(15px,1.18vw,18px)}
+.people-lead-quote{font-size:clamp(24px,3vw,42px);line-height:1.15;letter-spacing:-.035em;color:#94672f;margin:24px 0 0;font-weight:600}
+.people-roster{padding-top:clamp(35px,5vw,75px);padding-bottom:clamp(50px,7vw,100px)}
+.people-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(45px,7vw,105px) 6vw}
+.people-member:nth-child(n){margin:0;width:100%;justify-self:stretch}
+.people-member:nth-child(even){margin-top:5vw}
+.people-portrait{background:#fff;border-radius:20px;aspect-ratio:1;overflow:hidden}
+.people-portrait img,.people-member:nth-child(n) .people-portrait img{width:100%;height:100%;aspect-ratio:1;object-fit:contain;object-position:center;transform:none!important;transition:none!important}
+.people-member:hover h3{color:inherit}
+.people-lead-photo img{transform:none!important;transition:none!important}
+.people-role{display:flex;width:fit-content;max-width:100%;align-items:center;gap:10px;border-radius:12px;padding:12px 15px!important;background:linear-gradient(115deg,#f7efdF,#f4f0e9);font-size:clamp(13px,1.4vw,18px)!important;font-weight:700;letter-spacing:-.015em;line-height:1.28;color:#6e4c20!important}
+.role-symbol{font-size:19px;color:#9c7139;flex:none}
+.portrait-mobile-tags{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 16px}
+.portrait-mobile-tags span{font-size:12px;font-weight:600;color:#56534c;background:#f3f3f1;padding:7px 11px;border-radius:8px}
+.portrait-cristopher img{clip-path:polygon(15% 100%,15% 96%,9% 96%,6% 94%,4% 91%,4% 85%,4% 75%,4% 65%,5% 59%,7% 54%,12% 49%,19% 44%,24% 40%,27% 34%,29% 30%,30% 29%,30% 25%,28% 22%,27.2% 16%,29% 11%,33% 7%,38% 4%,43% 3.6%,47% 4.8%,48% 6.5%,50% 9%,50.6% 13%,50.5% 21%,51% 24%,49% 29%,48% 32%,51% 34%,54.6% 37%,53% 39%,60% 44%,65% 49%,68% 55%,70% 66%,74% 66%,80% 66%,86% 69%,90% 74%,92% 79%,92% 82%,91% 87%,89% 91%,86% 94%,82% 96%,77% 97%,71% 97%,68% 97%,64% 96%,64% 100%);background:transparent}
+.people-network{background:#20211e;color:white;padding:clamp(65px,10vw,145px) 7vw;position:relative;overflow:hidden}
+.people-network-inner{display:grid;grid-template-columns:1.25fr .75fr;gap:7vw;align-items:center}
+.people-network h2{font-size:clamp(59px,9vw,140px);line-height:.91;letter-spacing:-.055em;margin:0;max-width:10ch}
+.people-network em{font-style:normal;color:#dfbd82}
+.people-network-copy h3{font-size:clamp(20px,2.1vw,30px);line-height:1.15;margin:0 0 12px;color:#fff}
+.people-network-copy p{font-size:clamp(15px,1.3vw,19px);line-height:1.7;color:#d4d2cb;margin:0 0 34px}
+.people-network-copy p:last-child{margin:0}
+.people-experience{display:grid;grid-template-columns:.9fr 1.1fr;gap:7vw;align-items:center;padding:clamp(50px,8vw,110px) 7vw;background:#f6f3ed}
+.people-experience-number strong{display:block;color:#9c7139;font-size:clamp(100px,20vw,300px);line-height:.77;letter-spacing:-.09em}
+.people-experience-number strong span{font-size:.46em;vertical-align:top;letter-spacing:0}
+.people-experience-number p{font-size:clamp(16px,2vw,27px);margin:22px 0 0;font-weight:600}
+.people-experience-copy h2{font-size:clamp(42px,6vw,88px);line-height:.94;letter-spacing:-.04em;margin:0 0 18px}
+.people-experience-copy p{font-size:clamp(16px,1.4vw,20px);line-height:1.7;max-width:45ch}
+.people-close{display:grid;grid-template-columns:1.2fr .8fr;gap:20px 6vw;align-items:center}
+.people-close h2{grid-row:span 2;margin:0;font-size:clamp(55px,8.4vw,115px)}
+.people-close .cta{justify-self:start}
+@media(max-width:700px){.people-intro,.people-team-opening,.people-lead,.people-network-inner,.people-experience,.people-close{grid-template-columns:1fr;gap:20px}.people-intro{padding:130px 6vw 44px}.people-intro h1{font-size:clamp(46px,11vw,76px)}.people-team-opening{padding:40px 6vw}.people-team-opening h2{font-size:clamp(41px,10vw,66px)}.people-lead{padding:44px 6vw 36px}.people-lead-photo img{aspect-ratio:4/4.7}.people-roster{padding:36px 6vw 55px}.people-list{grid-template-columns:1fr;gap:38px}.people-member:nth-child(even){margin:0}.people-portrait{border-radius:16px}.people-member h3{margin-top:12px}.people-role{font-size:14px!important;padding:10px 12px!important}.people-network{padding:54px 6vw}.people-network h2{font-size:clamp(57px,13vw,90px)}.people-network-copy p{margin-bottom:20px}.people-experience{padding:53px 6vw;gap:30px}.people-experience-number strong{font-size:clamp(115px,36vw,190px)}.people-close{padding:50px 6vw}.people-close h2{grid-row:auto}}
 </style>
