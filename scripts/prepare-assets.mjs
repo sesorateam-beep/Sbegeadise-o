@@ -1,0 +1,10 @@
+import { readdir, mkdir, copyFile, rm } from 'node:fs/promises';
+import { resolve } from 'node:path';
+const root = process.cwd();
+const dest = resolve(root,'.astro-public');
+await rm(dest,{recursive:true,force:true});
+await mkdir(dest,{recursive:true});
+const assets = (await readdir(root,{withFileTypes:true})).filter(f=>f.isFile() && /\.(png|jpe?g|webp|avif|gif|svg|ico|mp4|webm|woff2?)$/i.test(f.name));
+if (!assets.length) throw new Error('No original static assets found');
+await Promise.all(assets.map(f=>copyFile(resolve(root,f.name),resolve(dest,f.name))));
+console.log('Copied '+assets.length+' original assets');

@@ -1,0 +1,6 @@
+---
+import { headerFor } from '../lib/legacy.mjs';
+interface Props { active: string }
+const { active } = Astro.props;
+---
+<Fragment set:html={headerFor(active)} />
