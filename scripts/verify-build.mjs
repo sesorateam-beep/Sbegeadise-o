@@ -28,7 +28,8 @@ for(const slug of routes) {
 for(const asset of readdirSync('.astro-public')) if(!existsSync(resolve('dist',asset))) throw new Error('Missing asset: '+asset);
 const about = readFileSync('dist/sobre-nosotros/index.html','utf8');
 for (const name of ['joana','cayetano','santi','cristopher','alex']) if (!about.includes('/team-'+name+'.webp')) throw new Error('Missing team portrait '+name);
-for (const marker of ['data-team-pass','data-pass-fallback','data-pass-canvas','data-pass-select']) if (!about.includes(marker)) throw new Error('Missing team accreditation: '+marker);
+for (const marker of ['data-team-collage','hero-team-frame','people-intro-copy']) if (!about.includes(marker)) throw new Error('Missing editorial team hero: '+marker);
+if (about.includes('data-team-pass')) throw new Error('Accreditation should not appear in the team hero');
 const mtc = readFileSync('dist/mtc-system/index.html','utf8');
 for (const marker of ['animacion-ia-esfera-2.mp4','mtc-crm-onboarding-04.png','mtc-film']) if(!mtc.includes(marker)) throw new Error('Missing MTC media '+marker);
 console.log('9 routes, original fragments and curated assets checked. Browser tests still required.');
