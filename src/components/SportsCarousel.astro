@@ -1,0 +1,76 @@
+---
+const items=[
+ {src:'/file_0000000051988210ae6ef6385795d37d.png',alt:'La pasión nos mueve',title:'La pasión nos mueve',subtitle:'El esfuerzo de cada día y la emoción de competir'},
+ {src:'/file_00000000e614821088b78e176eae8878.png',alt:'La gente nos une',title:'La gente nos une',subtitle:'Las personas que hacen grande a un club'},
+ {src:'/file_000000008e788210b661471cd1c3393b.png',alt:'La visión nos impulsa',title:'La visión nos impulsa',subtitle:'Construir el futuro del deporte'}
+];
+---
+<section id="galeria" class="sport-film" data-sport-film data-items={JSON.stringify(items)} aria-labelledby="sport-film-title">
+ <div class="sport-film-heading"><h2 id="sport-film-title">El deporte se <em>vive</em></h2><p>La pasión, las personas y la visión que hacen crecer a cada club</p></div>
+ <div class="sport-film-stage">
+  <div class="sport-film-fallback" data-film-fallback>{items.map(item=><figure><img src={item.src} alt={item.alt} loading="lazy" decoding="async"/><figcaption>{item.title}<small>{item.subtitle}</small></figcaption></figure>)}</div>
+  <div data-film-canvas class="sport-film-canvas" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Galería deportiva, usa las flechas para navegar" hidden></div>
+ </div>
+ <div class="sport-film-controls" data-film-controls hidden>
+  <button type="button" data-film-prev aria-label="Imagen anterior">←</button>
+  <div class="sport-film-caption" aria-live="polite"><strong data-film-title>{items[0].title}</strong><span data-film-subtitle>{items[0].subtitle}</span></div>
+  <button type="button" data-film-next aria-label="Imagen siguiente">→</button>
+ </div>
+ <p class="sport-film-hint" data-film-hint hidden>Desliza, arrastra o selecciona una imagen</p>
+</section>
+<script>
+document.querySelectorAll<HTMLElement>('[data-sport-film]').forEach(root=>{
+ const stage=root.querySelector<HTMLElement>('[data-film-canvas]')!;
+ const fallback=root.querySelector<HTMLElement>('[data-film-fallback]')!;
+ const controls=root.querySelector<HTMLElement>('[data-film-controls]')!;
+ const hint=root.querySelector<HTMLElement>('[data-film-hint]')!;
+ const title=root.querySelector<HTMLElement>('[data-film-title]')!;
+ const subtitle=root.querySelector<HTMLElement>('[data-film-subtitle]')!;
+ const items=JSON.parse(root.dataset.items||'[]');
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let cleanup:(()=>void)|undefined,started=false,token=0,visible=false;
+ function reset(){token++;cleanup?.();cleanup=undefined;stage.hidden=true;controls.hidden=true;hint.hidden=true;fallback.hidden=false;started=false}
+ async function mount(){if(started||!visible||motion.matches)return;started=true;const id=++token;
+  try{
+   const engine=await import('../lib/sports-carousel.js');
+   if(id!==token||motion.matches)return;
+   stage.hidden=false;
+   const dispose=engine.mountSportsCarousel(stage,{items,preset:'arch',intro:'bloom',fit:'landscape',cardHeight:.63,gap:18,radius:20,bend:.17,dispersion:.035,reach:.46,squeeze:.07,followCursor:false,focusOnClick:true,autoplay:false,captureWheel:false,onChange:(_index:number,item:{title:string;subtitle:string})=>{title.textContent=item.title;subtitle.textContent=item.subtitle},onReveal:(ready:boolean)=>{if(ready&&id===token){fallback.hidden=true;stage.classList.add('is-revealed');controls.hidden=false;hint.hidden=false}}});
+   if(typeof dispose!=='function'){reset();return}cleanup=dispose;
+  }catch{reset()}
+ }
+ function move(key:string){stage.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}))}
+ root.querySelector('[data-film-prev]')?.addEventListener('click',()=>move('ArrowLeft'));
+ root.querySelector('[data-film-next]')?.addEventListener('click',()=>move('ArrowRight'));
+ if('IntersectionObserver'in window){const obs=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)mount()},{rootMargin:'150px'});obs.observe(root)}else{visible=true;mount()}
+ motion.addEventListener('change',()=>{reset();if(!motion.matches)mount()});
+ window.addEventListener('pagehide',reset,{once:true});
+});
+</script>
+<style>
+.sport-film{position:relative;padding:clamp(45px,6vw,95px) 0 clamp(45px,6vw,85px);overflow:hidden;background:#f5f3ed;color:#171915}
+.sport-film-heading{display:flex;align-items:end;justify-content:space-between;gap:25px;padding:0 6vw}
+.sport-film-heading h2{font-size:clamp(50px,7vw,104px);max-width:12ch;line-height:.95}
+.sport-film-heading em{font-style:normal;color:#a27c43}
+.sport-film-heading p{max-width:30ch;line-height:1.55;font-size:clamp(15px,1.3vw,19px)}
+.sport-film-stage{position:relative;height:clamp(310px,38vw,550px);margin-top:20px}
+.sport-film-fallback{height:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;align-items:center;padding:0 6vw}
+.sport-film-fallback figure{position:relative;overflow:hidden;border-radius:20px;margin:0;aspect-ratio:4/3;background:#252925;color:white}
+.sport-film-fallback figure:nth-child(2){transform:translateY(-20px)}
+.sport-film-fallback img{width:100%;height:100%;object-fit:cover}
+.sport-film-fallback figcaption{position:absolute;inset:auto 0 0;padding:40px 18px 18px;background:linear-gradient(transparent,#101210dd);font-weight:750;font-size:clamp(15px,1.7vw,25px)}
+.sport-film-fallback small{display:block;font-size:12px;font-weight:400;margin-top:5px}
+.sport-film-canvas{position:absolute;inset:0;opacity:0;cursor:grab;touch-action:pan-y;user-select:none;transition:opacity .4s}
+.sport-film-canvas.is-revealed{opacity:1}.sport-film-canvas[data-dragging]{cursor:grabbing}
+.sport-film-canvas[data-hover=open]{cursor:zoom-in}.sport-film-canvas[data-hover=close]{cursor:zoom-out}
+.sport-film-canvas:focus-visible{outline:2px solid #a27c43;outline-offset:-4px}
+.sport-film-controls{display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,48px);padding:0 6vw}
+.sport-film-controls button{border:0;border-radius:50%;width:46px;height:46px;background:#d9b677;color:#171915;cursor:pointer;font:500 22px Manrope,sans-serif;flex:none}
+.sport-film-controls button:focus-visible{outline:2px solid #171915;outline-offset:3px}
+.sport-film-caption{display:flex;flex-direction:column;text-align:center;gap:4px;min-width:0;width:min(460px,66vw)}
+.sport-film-caption strong{font-size:clamp(19px,2.1vw,30px);letter-spacing:-.04em}
+.sport-film-caption span{font-size:13px;color:#53534d}.sport-film-hint{text-align:center;font-size:12px;color:#65645e;margin:13px 0 0}
+.sport-film [hidden]{display:none!important}
+@media(max-width:700px){.sport-film-heading{display:block}.sport-film-heading h2{max-width:none}.sport-film-heading p{margin:12px 0 0}.sport-film-stage{height:clamp(270px,78vw,430px);margin-top:8px}.sport-film-fallback{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.sport-film-fallback figure{flex:0 0 82%;scroll-snap-align:center}.sport-film-fallback figure:nth-child(2){transform:none}.sport-film-controls button{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){.sport-film *{transition:none!important}}
+</style>
