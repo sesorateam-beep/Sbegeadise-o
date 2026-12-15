@@ -1,6 +1,5 @@
 ---
 import MtcFilm from '../components/MtcFilm';
-import SportsCarousel from '../components/SportsCarousel.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { routes, getPage } from '../lib/legacy.mjs';
 export function getStaticPaths() {
@@ -8,13 +7,9 @@ export function getStaticPaths() {
 }
 const { slug } = Astro.props;
 const {head,active,hasSharedFooter,main,tail}=getPage(slug);
-const home = !slug;
-const galleryStart = home ? main.indexOf('<section class="gallery" id="galeria">') : -1;
-const galleryEnd = galleryStart >= 0 ? main.indexOf('</section>',galleryStart) + '</section>'.length : -1;
-if (home && (galleryStart < 0 || galleryEnd <= galleryStart)) throw new Error('Home gallery insertion point missing');
-const cut = slug === 'mtc-system' ? main.indexOf('<div class="ai-demo">') : galleryStart;
+const cut = slug === 'mtc-system' ? main.indexOf('<div class="ai-demo">') : -1;
 if(slug === 'mtc-system' && cut < 0) throw new Error('MTC film insertion point missing');
 const before = cut < 0 ? main : main.slice(0,cut);
-const afterMain = cut < 0 ? '' : main.slice(home ? galleryEnd : cut);
+const afterMain = cut < 0 ? '' : main.slice(cut);
 ---
-<SiteLayout {head} {active} {hasSharedFooter} main={before} {afterMain} {tail}>{home && <SportsCarousel />}{slug === "mtc-system" && <MtcFilm client:visible />}</SiteLayout>
+<SiteLayout {head} {active} {hasSharedFooter} main={before} {afterMain} {tail}>{slug === "mtc-system" && <MtcFilm client:visible />}</SiteLayout>
