@@ -1,4 +1,4 @@
-import { readdir, mkdir, copyFile, rm } from 'node:fs/promises';
+import { readdir, mkdir, copyFile, rm, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 const root = process.cwd();
 const dest = resolve(root,'.astro-public');
@@ -8,3 +8,13 @@ const assets = (await readdir(root,{withFileTypes:true})).filter(f=>f.isFile() &
 if (!assets.length) throw new Error('No original static assets found');
 await Promise.all(assets.map(f=>copyFile(resolve(root,f.name),resolve(dest,f.name))));
 console.log('Copied '+assets.length+' original assets');
+
+import { createHash } from 'node:crypto';
+const filmParts = resolve(root,'assets-source/home-film');
+const partNames = (await readdir(filmParts)).filter(name=>name.endsWith('.b64')).sort();
+const encoded = (await Promise.all(partNames.map(name=>readFile(resolve(filmParts,name),'utf8')))).join('');
+const film=Buffer.from(encoded,'base64');
+const gitHash=createHash('sha1').update('blob '+film.length+'\0').update(film).digest('hex');
+if(gitHash!=='242cba0656a08917ebcef18cd289b2c7857f1bbd')throw new Error('Home hero video integrity check failed');
+await writeFile(resolve(dest,'video-principal-sbegea.mp4'),film);
+console.log('Verified and reconstructed original home film');
