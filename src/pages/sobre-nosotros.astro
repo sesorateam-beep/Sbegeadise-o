@@ -3,6 +3,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import {getPage} from '../lib/legacy.mjs';
 const head = getPage('').head.replace(/<title>[^<]*<\/title>/,'<title>Sobre nosotros | SB&amp;EGEA</title>');
+const crests = [{"file":"crest-03-fc-barcelona.png","name":"FC Barcelona"},{"file":"crest-01-real-betis.png","name":"Real Betis Balompié"},{"file":"crest-10-girona-fc.png","name":"Girona FC"},{"file":"crest-02-cd-leganes.png","name":"CD Leganés"},{"file":"crest-06-alicante-cf.png","name":"Alicante CF"},{"file":"crest-08-gcd-sant-joan.png","name":"Sant Joan d'Alacant"},{"file":"crest-04-sudeporte.png","name":"Sudeporte"},{"file":"crest-05-adesp-uc3m.png","name":"ADESP · UC3M"},{"file":"crest-07-ucam-cf.png","name":"UCAM CF"},{"file":"crest-09-pyrenees-cup.png","name":"Pyrenees Cup"}];
 const members = [
   {name:'Joana Egea Rubio',role:'Socia directora y CEO',photo:'team-joana.webp',copy:'Estrategia, profesionalización y acompañamiento para convertir las necesidades de cada entidad en un plan de acción.'},
   {name:'Cayetano Sánchez Butrón',role:'Socio · Responsable de Asuntos Legales',photo:'team-cayetano.webp',copy:'Derecho deportivo, cumplimiento normativo y gestión contractual.'},
@@ -18,6 +19,13 @@ const members = [
 <section class="people-intro" data-people-reveal><h1>El deporte<br/><em>lo hacen las personas</em></h1><p>Un equipo que conecta conocimiento, experiencia y distintas formas de mirar el mismo reto: que tu club avance con criterio.</p></section>
 <section class="people-lead" aria-label="Dirección" data-people-reveal><div class="people-lead-photo"><img src={'/'+members[0].photo} alt={members[0].name} fetchpriority="high"/></div><div class="people-lead-copy"><h2>{members[0].name}</h2><p class="people-role">{members[0].role}</p><p>{members[0].copy}</p></div></section>
 <section class="people-roster" aria-labelledby="team-title"><div class="people-roster-heading" data-people-reveal><h2 id="team-title">Distintas miradas<br/><em>Un mismo equipo</em></h2><p>Especialidades que se complementan para acompañar a las entidades deportivas desde una perspectiva integral.</p></div><div class="people-list">{members.slice(1).map(member=><article class="people-member" data-people-reveal><div class="people-portrait"><img src={'/'+member.photo} alt={member.name} loading="lazy" decoding="async"/></div><div><h3>{member.name}</h3><p class="people-role">{member.role}</p><p>{member.copy}</p></div></article>)}</div></section>
+<section class="people-history" aria-labelledby="people-history-title">
+<div class="people-history-heading" data-people-reveal><h2 id="people-history-title">Una trayectoria<br/><em>que habla por sí sola</em></h2><p>Una selección de clubes, entidades y proyectos deportivos en los que miembros del equipo han participado a lo largo de su trayectoria profesional.</p></div>
+<div class="people-crest-gallery" aria-label="Trabajos anteriores">{crests.map((crest,index)=><figure class="people-crest" data-people-reveal><img src={'/'+crest.file} alt={crest.name} loading="lazy" decoding="async" width="160" height="160"/><figcaption>{crest.name}</figcaption></figure>)}</div>
+<div class="people-reviews" aria-label="Reseñas">
+<article class="people-review" data-people-reveal><img src="/crest-10-girona-fc.png" alt="Girona FC" width="72" height="72" loading="lazy"/><blockquote>“Aportan criterio, rigor y una visión muy práctica de lo que necesita un club para crecer con orden.”</blockquote><p><strong>Delfí Geli</strong><span>Presidente del Girona FC</span></p></article>
+<article class="people-review" data-people-reveal><img src="/crest-04-sudeporte.png" alt="Sudeporte" width="112" height="72" loading="lazy"/><blockquote>“Buen asesoramiento y gestión, no dudo en continuar trabajando con ellos.”</blockquote><p><strong>David García Sánchez</strong><span>CEO Sudeporte</span></p></article>
+</div></section>
 <section class="people-close" data-people-reveal><h2>El valor está<br/><em>en sumar</em></h2><p>Las decisiones de un club rara vez pertenecen a una única área. Conectamos estrategia, gestión, derecho, comunicación y experiencia deportiva para abordar cada reto en conjunto.</p><a class="cta" href="/contacta/">Hablemos de tu club <span aria-hidden="true">↗</span></a></section>
 </main><SiteFooter/>
 <script is:inline>(()=>{const b=document.querySelector('.menu-trigger'),p=document.querySelector('#menu-panel');if(!b||!p)return;const set=open=>{b.setAttribute('aria-expanded',String(open));p.hidden=!open};b.addEventListener('click',()=>set(p.hidden));p.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){set(false);b.focus()}});document.addEventListener('click',e=>{if(!e.target.closest('.floating-nav'))set(false)});document.querySelector('#footer-cta-form')?.addEventListener('submit',e=>{e.preventDefault();location.href='/contacta/'})})()</script>
@@ -66,4 +74,23 @@ mm.add('(prefers-reduced-motion: no-preference)',()=>{
 @media(hover:hover) and (pointer:fine){.people-member:hover .people-portrait img,.people-lead-photo:hover img{transform:scale(1.055)}.people-member:hover h3{color:#a47b44}}
 @media(max-width:700px){.people-intro,.people-lead,.people-roster-heading{grid-template-columns:1fr;gap:22px}.people-intro{padding:135px 6vw 45px}.people-intro h1{font-size:clamp(50px,13vw,96px);overflow-wrap:normal}.people-lead{padding:0 6vw 55px}.people-lead-photo img{height:auto;aspect-ratio:4/5}.people-roster{padding:60px 6vw}.people-list{grid-template-columns:1fr;gap:46px}.people-member:nth-child(even){margin-top:0}.people-member:nth-child(3){width:100%}.people-member:nth-child(n) .people-portrait img{aspect-ratio:4/4.7}.people-member h3{font-size:clamp(32px,9vw,48px)}.people-close{padding:65px 6vw}}
 @media(prefers-reduced-motion:reduce){.people-portrait img,.people-lead-photo img,.people-member h3{transition:none!important}}
+
+.people-history{padding:clamp(70px,10vw,145px) 7vw;background:#faf8f3;color:#171915}
+.people-history-heading{display:grid;grid-template-columns:1.55fr .65fr;gap:6vw;align-items:end;margin-bottom:clamp(35px,6vw,80px)}
+.people-history-heading h2{font-size:clamp(47px,7.4vw,108px);line-height:.96;letter-spacing:-.06em;margin:0}
+.people-history-heading em{font-style:normal;color:#a47b44}
+.people-history-heading p{font-size:clamp(17px,1.6vw,22px);line-height:1.7;max-width:37ch;margin:0}
+.people-crest-gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2.1vw,30px);align-items:stretch}
+.people-crest{margin:0;display:grid;place-items:center;align-content:center;gap:14px;padding:clamp(14px,2vw,28px) 8px;min-width:0;min-height:clamp(130px,15vw,220px);background:#fff;border-radius:26px;transition:transform .35s ease,background .35s ease}
+.people-crest img{display:block;width:min(100%,150px);height:clamp(70px,9vw,125px);object-fit:contain;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.people-crest figcaption{font-size:clamp(11px,1vw,15px);font-weight:600;text-align:center;line-height:1.25;color:#494640}
+.people-reviews{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(25px,6vw,80px);margin-top:clamp(55px,9vw,120px);align-items:start}
+.people-review{min-width:0;padding:clamp(25px,4vw,55px);background:#eee9df;border-radius:30px}
+.people-review:nth-child(2){margin-top:4vw;background:#f0e2ca}
+.people-review img{width:auto;max-width:125px;height:66px;object-fit:contain;display:block;margin-bottom:20px}
+.people-review blockquote{margin:0;font-size:clamp(24px,3vw,44px);line-height:1.2;letter-spacing:-.035em;font-weight:600}
+.people-review p{margin:28px 0 0;display:grid;gap:4px;line-height:1.4}.people-review p span{color:#625747;font-size:15px}
+@media(hover:hover) and (pointer:fine){.people-crest:hover img{transform:scale(1.09) rotate(-3deg)}.people-crest:hover{background:#f2e7d2}}
+@media(max-width:700px){.people-history{padding:65px 6vw}.people-history-heading,.people-reviews{grid-template-columns:1fr;gap:22px}.people-crest-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.people-crest{min-height:140px;border-radius:18px}.people-review:nth-child(2){margin-top:0}.people-review{border-radius:22px}}
+@media(prefers-reduced-motion:reduce){.people-crest,.people-crest img{transition:none!important}}
 </style>
