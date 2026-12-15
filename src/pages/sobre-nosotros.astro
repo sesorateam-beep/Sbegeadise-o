@@ -27,7 +27,7 @@ const members = [
 <section class="people-history" aria-labelledby="people-history-title">
 <div class="people-history-heading" data-people-reveal><h2 id="people-history-title">Una trayectoria<br/><em>que habla por sí sola</em></h2><p>Una selección de clubes, entidades y proyectos deportivos en los que miembros del equipo han participado a lo largo de su trayectoria profesional.</p></div>
 <div class="crest-stage" data-crest-stage aria-label="Trabajos anteriores">
-<div class="crest-controls"><p>Descubre las opiniones en los escudos destacados</p><button class="crest-pause" type="button" aria-pressed="false" data-crest-pause><span aria-hidden="true">Ⅱ</span> Pausar movimiento</button></div>
+<div class="crest-controls"><p>Las opiniones de quienes han compartido camino con nuestro equipo</p></div>
 {[crests.slice(0,5),crests.slice(5)].map((lane,laneIndex)=><div class:list={['crest-lane',{'crest-lane-reverse':laneIndex===1}]}><div class="crest-track">{[false,true,true,true].map(duplicate=><div class="crest-cycle" aria-hidden={duplicate?'true':undefined}>{lane.map(crest=>{const review=reviews[crest.file as keyof typeof reviews];return review?<button type="button" class="crest-medal crest-reviewed" data-review={review.key} tabindex={duplicate?-1:0} aria-label={'Leer reseña de '+review.name+' · '+crest.name} aria-haspopup="dialog"><span class="crest-disc"><img src={'/'+crest.file} alt="" width="140" height="140" decoding="async"/><span class="crest-review-mark" aria-hidden="true">↗</span></span><span class="crest-name">{crest.name}</span><span class="crest-review-label">Ver reseña <span aria-hidden="true">↗</span></span></button>:<figure class="crest-medal"><span class="crest-disc"><img src={'/'+crest.file} alt="" width="140" height="140" decoding="async"/></span><figcaption class="crest-name">{crest.name}</figcaption></figure>})}</div>)}</div></div>)}
 </div>
 <div class="crest-preview" data-crest-preview hidden aria-hidden="true"><img alt="" width="58" height="58"/><blockquote></blockquote><strong></strong><span></span></div>
@@ -65,11 +65,9 @@ mm.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-prefe
   return ()=>cleanups.forEach(fn=>fn());
 });
 const stage=document.querySelector<HTMLElement>('[data-crest-stage]');
-const pause=document.querySelector<HTMLButtonElement>('[data-crest-pause]');
+
 const preview=document.querySelector<HTMLElement>('[data-crest-preview]');
-let manualPause=false;
-const syncPause=()=>{stage?.classList.toggle('is-paused',manualPause||!!document.querySelector('.crest-dialog[open]'));if(pause){pause.setAttribute('aria-pressed',String(manualPause));pause.innerHTML=manualPause?'▶ Reanudar movimiento':'Ⅱ Pausar movimiento'}};
-pause?.addEventListener('click',()=>{manualPause=!manualPause;syncPause()});
+const syncPause=()=>{stage?.classList.toggle('is-paused',!!document.querySelector('.crest-dialog[open]'))};
 const hidePreview=()=>{if(preview)preview.hidden=true};
 const movePreviewX=preview?gsap.quickTo(preview,'x',{duration:.32,ease:'power3.out'}):null;
 const movePreviewY=preview?gsap.quickTo(preview,'y',{duration:.32,ease:'power3.out'}):null;
@@ -78,12 +76,45 @@ let lastPointerX=0;
 const positionPreview=(event:PointerEvent,immediate=false)=>{if(!preview||preview.hidden)return;const w=preview.offsetWidth,h=preview.offsetHeight;let x=event.clientX+25;if(x+w>window.innerWidth-14)x=event.clientX-w-25; x=Math.max(12,Math.min(window.innerWidth-w-12,x));const y=Math.max(12,Math.min(window.innerHeight-h-12,event.clientY-h*.35));if(immediate){gsap.set(preview,{x,y,rotation:-1});lastPointerX=event.clientX}else{movePreviewX?.(x);movePreviewY?.(y);rotatePreview?.(Math.max(-3,Math.min(3,(event.clientX-lastPointerX)*.12)));lastPointerX=event.clientX}};
 mm.add('(prefers-reduced-motion: no-preference)',()=>{
   if(!stage)return;
-  const tracks=Array.from(stage.querySelectorAll<HTMLElement>('.crest-track'));
-  let currentRate=1,targetRate=1;
-  const trigger=ScrollTrigger.create({trigger:stage,start:'top bottom',end:'bottom top',onUpdate:self=>{targetRate=1+Math.min(1.8,Math.abs(self.getVelocity())*.00085)}});
-  const tick=()=>{targetRate+=(1-targetRate)*.065;currentRate+=(targetRate-currentRate)*.12;tracks.forEach(track=>{const animation=track.getAnimations()[0];if(animation?.playState==='running'&&Math.abs(animation.playbackRate-currentRate)>.015)animation.updatePlaybackRate(currentRate)})};
+  const lanes=Array.from(stage.querySelectorAll<HTMLElement>('.crest-lane'));
+  const mobile=matchMedia('(max-width: 700px), (pointer: coarse)');
+  let lastScroll=window.scrollY,velocity=0,active=false;
+  const states=lanes.map((lane,index)=>({lane,index,track:lane.querySelector<HTMLElement>('.crest-track')!,cards:Array.from(lane.querySelectorAll<HTMLElement>('.crest-medal')),offset:0,dragging:false,lastTouch:0,cycle:0,quick:new Map<HTMLElement,number>()}));
+  const measure=()=>states.forEach(s=>{s.cycle=s.track.firstElementChild?.getBoundingClientRect().width||0;if(s.index===1&&s.offset===0)s.offset=s.cycle*.43});
+  const trigger=ScrollTrigger.create({trigger:stage,start:'top bottom',end:'bottom top',onToggle:self=>{active=self.isActive;if(!active)velocity=0},onUpdate:self=>{active=self.isActive;const next=window.scrollY;velocity=gsap.utils.clamp(-28,28,velocity+(next-lastScroll)*.13);lastScroll=next}});
+  const disposers:(()=>void)[]=[];
+  states.forEach(s=>{
+    const down=(e:PointerEvent)=>{if(e.pointerType==='mouse')return;s.dragging=true;s.lastTouch=e.clientX;s.lane.classList.add('is-touching')};
+    const move=(e:PointerEvent)=>{if(!s.dragging)return;const dx=s.lastTouch-e.clientX;s.lastTouch=e.clientX;s.offset+=dx;};
+    const up=()=>{s.dragging=false;s.lane.classList.remove('is-touching')};
+    s.lane.addEventListener('pointerdown',down,{passive:true});s.lane.addEventListener('pointermove',move,{passive:true});s.lane.addEventListener('pointerup',up);s.lane.addEventListener('pointercancel',up);s.lane.addEventListener('pointerleave',up);
+    disposers.push(()=>{s.lane.removeEventListener('pointerdown',down);s.lane.removeEventListener('pointermove',move);s.lane.removeEventListener('pointerup',up);s.lane.removeEventListener('pointercancel',up);s.lane.removeEventListener('pointerleave',up)});
+  });
+  const tick=()=>{
+    if(!active)return;
+    velocity*=.91;
+    const modal=!!document.querySelector('.crest-dialog[open]');
+    states.forEach(s=>{
+      if(!s.cycle)return;
+      const hover=!mobile.matches&&s.lane.matches(':hover');
+      if(!modal&&!hover&&!s.dragging&&!s.lane.matches(':focus-within'))s.offset+=(s.index===0?1:-1)*velocity*.65;
+      s.offset=((s.offset%s.cycle)+s.cycle)%s.cycle;
+      s.track.style.transform='translate3d('+(-s.offset)+'px,0,0)';
+      const bounds=s.lane.getBoundingClientRect(),center=bounds.left+bounds.width/2;
+      for(const card of s.cards){
+        const rect=card.getBoundingClientRect();
+        if(rect.right<bounds.left-160||rect.left>bounds.right+160)continue;
+        const distance=(rect.left+rect.width/2-center)/Math.max(1,bounds.width*.56);
+        const focus=Math.max(0,1-Math.abs(distance));
+        card.style.setProperty('--crest-depth',focus.toFixed(3));
+        card.style.setProperty('--crest-turn',(-gsap.utils.clamp(-1,1,distance)*(mobile.matches?9:5)).toFixed(2)+'deg');
+      }
+    });
+  };
+  stage.classList.add('has-kinetic-depth');measure();active=trigger.isActive;tick();
+  const resize=new ResizeObserver(()=>{measure();if(active)tick()});lanes.forEach(lane=>resize.observe(lane));
   gsap.ticker.add(tick);
-  return ()=>{trigger.kill();gsap.ticker.remove(tick)};
+  return ()=>{trigger.kill();resize.disconnect();gsap.ticker.remove(tick);disposers.forEach(fn=>fn());stage.classList.remove('has-kinetic-depth');states.forEach(s=>{s.track.style.removeProperty('transform');s.cards.forEach(card=>{card.style.removeProperty('--crest-depth');card.style.removeProperty('--crest-turn')})})};
 });
 document.querySelectorAll<HTMLButtonElement>('[data-review]').forEach(button=>{
  const dialog=document.querySelector<HTMLDialogElement>('[data-review-dialog="'+button.dataset.review+'"]');if(!dialog)return;
@@ -198,4 +229,25 @@ window.addEventListener('scroll',hidePreview,{passive:true});
 @media(hover:hover) and (pointer:fine){.crest-lane:has(.crest-medal:hover) .crest-medal:not(:hover){opacity:.52;transform:scale(.97)}.crest-medal:hover{transform:translateY(-7px) scale(1.035);z-index:2;box-shadow:0 18px 38px #211b1118}.crest-medal:hover img{transform:translateY(-2px) scale(1.19);filter:drop-shadow(0 7px 9px #23190c14)}.crest-reviewed:hover{background:#fcf5e8}}
 @media(max-width:700px){.crest-medal{width:166px;height:135px;padding:12px 10px;gap:9px;border-radius:16px}.crest-disc{height:61px}.crest-lane{padding:12px 0 16px}.crest-review-label{bottom:6px}.crest-review-mark{font-size:16px;top:-4px}}
 @media(prefers-reduced-motion:reduce){.crest-medal{transition:none!important}.crest-track{animation:none!important}}
+
+/* Rebuilt crest layout: fixed-size logo slot, separate title and real depth on touch screens. */
+.people-history{padding-bottom:clamp(48px,6vw,88px);background:#f8f7f4}
+.people-history-heading{margin-bottom:clamp(24px,4vw,48px)}
+.crest-controls{padding:0 7vw 12px;display:block;font-size:13px}
+.crest-stage{padding-bottom:0}
+.crest-lane{padding:25px 0 29px;perspective:900px;touch-action:pan-y;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
+.crest-track{animation:none!important;align-items:center;transform-style:preserve-3d}
+.crest-cycle{gap:clamp(18px,2.4vw,34px);padding-inline-end:clamp(18px,2.4vw,34px);align-items:center}
+.crest-medal{--crest-depth:.65;--crest-turn:0deg;box-sizing:border-box!important;width:clamp(172px,18vw,246px);height:clamp(154px,14vw,200px);padding:14px 12px 12px!important;display:grid!important;grid-template-rows:minmax(0,1fr) 32px 16px;justify-items:center;align-items:center;align-content:stretch;gap:4px!important;overflow:hidden;border-radius:20px;isolation:isolate;background:#fff;box-shadow:0 3px 5px #33260f05,0 13px 24px #33260f0c}
+.crest-disc{display:grid!important;place-items:center;position:relative;width:100%!important;height:100%!important;min-height:0!important;min-width:0!important;max-height:100%!important;overflow:hidden;aspect-ratio:auto!important;background:transparent!important;border-radius:0!important}
+.crest-disc img{display:block!important;box-sizing:border-box!important;position:static!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;min-width:0!important;min-height:0!important;object-fit:contain!important;object-position:center!important;aspect-ratio:auto!important;margin:0!important;padding:5px 12px!important;transform:none!important;filter:none}
+.crest-name{grid-row:2;display:grid;place-items:center;width:100%;height:100%;margin:0!important;padding:0 3px;white-space:normal!important;text-align:center;line-height:1.15;font-size:clamp(11px,1vw,14px);overflow-wrap:anywhere;align-self:center}
+.crest-review-label{position:static!important;grid-row:3;align-self:center;line-height:1;font-size:10px;font-weight:650;opacity:1}
+.crest-review-mark{display:none!important}
+.crest-reviewed{background:linear-gradient(145deg,#fff 20%,#f7eddb 100%)}
+.has-kinetic-depth .crest-medal{transform:translateY(calc((1 - var(--crest-depth))*7px)) rotateY(var(--crest-turn)) scale(calc(.91 + var(--crest-depth)*.09));opacity:calc(.72 + var(--crest-depth)*.28);box-shadow:0 3px 5px #33260f06,0 calc(5px + 18px*var(--crest-depth)) calc(12px + 21px*var(--crest-depth)) rgb(52 40 22 / calc(.045 + .075*var(--crest-depth)));transition:background .3s ease}
+.has-kinetic-depth .crest-medal:hover,.has-kinetic-depth .crest-medal:focus-visible{opacity:1;transform:translateY(-5px) scale(1.025);box-shadow:0 13px 30px #33260f19}
+.crest-reviewed .crest-name{color:#755222}
+@media(max-width:700px){.people-history{padding:54px 6vw 44px}.people-history-heading{margin-bottom:24px}.crest-controls{padding:0 6vw 7px;font-size:12px}.crest-lane{padding:20px 0 23px;mask-image:linear-gradient(to right,transparent,#000 2%,#000 98%,transparent)}.crest-cycle{gap:16px;padding-inline-end:16px}.crest-medal{width:148px;height:152px;padding:11px 9px 9px!important;border-radius:18px;grid-template-rows:minmax(0,1fr) 29px 14px;gap:4px!important}.crest-disc img{padding:3px 9px!important}.crest-name{font-size:11px}.crest-review-label{font-size:10px}.has-kinetic-depth .crest-medal:hover{transform:translateY(calc((1 - var(--crest-depth))*7px)) rotateY(var(--crest-turn)) scale(calc(.91 + var(--crest-depth)*.09))}.crest-reviewed:active{scale:.97}}
+@media(prefers-reduced-motion:reduce){.crest-lane{touch-action:auto;mask-image:none}.crest-track{width:100%;transform:none!important}.crest-cycle{gap:12px;justify-content:center;flex-wrap:wrap}.crest-cycle[aria-hidden=true]{display:none}.crest-medal{opacity:1;transform:none!important}}
 </style>
