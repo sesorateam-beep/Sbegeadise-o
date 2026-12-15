@@ -1,0 +1,24 @@
+# SB&EGEA — Release review
+
+Updated: 2026-12-15. Baseline: `astro-lanyard-preview` at `66a30724dc541216b8f6432d9c02dedcbd4eac83`.
+
+## Working agreement
+- Develop on `astro-release-review` in larger batches, with no automatic Vercel deployment from this branch. Leave the existing public site and original branches unchanged.
+- Astro static output, Node 22. Existing interactive islands are retained. Run `npm run build` (includes asset preparation and route verification).
+- GitHub Actions builds this branch and provides a downloadable `sbegea-dist` artifact; this is not a deployment. Netlify configuration is provided as an alternative. Extract the artifact and upload its contents (index.html at root) to a separate Netlify test site if needed. Do not overwrite the old site.
+
+## Visual direction
+- Premium sports editorial design, black/white and brand gold, emotion and authentic sports photography. Each section has its own composition; no repetitive card layouts or decorative separator lines. No aggressive crops, reused photographs, cursor flashlight, or horizontal overflow. Prefer restrained intentional animation, responsive composition and reduced-motion support.
+- Preserve the clean restored home gallery and editorial team hero. Use public-facing reference assets only; no archival group photos. Retain the shared navigation and footer; no methodology menu item.
+
+## Verified baseline and open items
+- Latest source revision refines the five Services sections. Visual approval in desktop/mobile is still pending; no fresh deployment was verified.
+- Legacy source repository: `crisgan88fibbo/web-mejora-tu-club`. Its main index references `/assets/video-principal-sbegea.mp4` (Git blob SHA `242cba0656a08917ebcef18cd289b2c7857f1bbd`), which matches the reconstruction script already in the new repo. However, the prior video was rejected, and the published Netlify home could not be independently accessed. Keep the current image until the actual live film is confirmed. Do not silently restore the rejected video.
+- Check the home and team gallery, Services (five sections), MTC System, Contact, Blog and article pages in desktop/mobile. Verify exact original Splash behavior instead of substituting a generic effect.
+- Contact currently uses mailto; footer may redirect to Contact. Confirm real submission/delivery requirements before claiming lead capture is operational.
+- Review copy, media uniqueness, keyboard navigation, reduced motion, accessibility, SEO and route links before final release. Check form delivery and hosting before production.
+
+## Publish
+1. Review the build on GitHub Actions and download the artifact.
+2. Open a separate preview in Netlify or deploy a specific Git ref in Vercel when available.
+3. Approve visual and functional QA, then decide when to publish. Do not merge or replace the original production website without approval.
