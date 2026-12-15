@@ -1,0 +1,130 @@
+---
+interface Member { name: string; role: string; photo: string; copy: string }
+interface Props { members: Member[] }
+const {members} = Astro.props;
+const tones = [
+  {color:'#d9b677',light:'#f2e4c9',dark:'#47351c',metal:'gold'},
+  {color:'#f5f4f0',light:'#ffffff',dark:'#242726',metal:'silver'},
+  {color:'#a9afb5',light:'#e5e8eb',dark:'#24292e',metal:'silver'},
+  {color:'#d9b677',light:'#f4e9d4',dark:'#47351c',metal:'gold'}
+];
+const data = members.map((member,index)=>({...member,...tones[index%tones.length]}));
+---
+<div class="team-pass" data-team-pass data-members={JSON.stringify(data)} style={`--pass-tone:${data[0]?.light||'#f1eee8'}`}>
+  <div class="team-pass-scene" data-pass-scene>
+    <div class="team-pass-halo" aria-hidden="true"></div>
+    <div class="team-pass-fallback" data-pass-fallback aria-hidden="true">
+      <span class="team-pass-strap">SB&amp;EGEA</span>
+      <div class="team-pass-card">
+        <div class="team-pass-brand">SB<span>&amp;</span>EGEA</div>
+        <img src={'/'+data[0].photo} alt="" width="360" height="420" data-pass-photo/>
+        <strong data-pass-name>{data[0].name}</strong>
+      </div>
+    </div>
+    <div class="team-pass-webgl" data-pass-canvas aria-hidden="true"></div>
+  </div>
+  <div class="team-pass-control">
+    <div class="team-pass-selection" role="group" aria-label="Seleccionar integrante del equipo">
+      {data.map((member,index)=><button type="button" data-pass-select={index} aria-pressed={index===0?'true':'false'}>{member.name.split(' ')[0]}</button>)}
+    </div>
+    <p class="team-pass-description" data-pass-description aria-live="polite">{data[0].name} · {data[0].role}</p>
+    <p class="team-pass-hint" data-pass-hint hidden>Arrastra la acreditación o tócala para girarla</p>
+  </div>
+</div>
+
+<script>
+const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+const loadPortrait=(src:string)=>new Promise<HTMLImageElement|null>(resolve=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>resolve(null);img.src=src});
+type PassMember={name:string;role:string;photo:string;color:string;light:string;dark:string;metal:string};
+function wrap(ctx:CanvasRenderingContext2D,value:string,x:number,y:number,width:number,lineHeight:number){
+  let line='';
+  for(const word of value.split(' ')){const next=line?line+' '+word:word;if(line&&ctx.measureText(next).width>width){ctx.fillText(line,x,y);y+=lineHeight;line=word}else line=next}
+  if(line)ctx.fillText(line,x,y);
+  return y+lineHeight;
+}
+function artwork(member:PassMember,portrait:HTMLImageElement|null,back=false){
+  const c=document.createElement('canvas');c.width=1024;c.height=1440;
+  const ctx=c.getContext('2d');if(!ctx)return '';
+  const grad=ctx.createLinearGradient(0,0,1024,1440);grad.addColorStop(0,member.light);grad.addColorStop(.55,member.color);grad.addColorStop(1,member.light);
+  ctx.fillStyle=grad;ctx.fillRect(0,0,1024,1440);
+  ctx.fillStyle=member.dark;ctx.font='800 52px Arial, sans-serif';ctx.fillText('SB&EGEA',72,200);
+  ctx.font='600 23px Arial, sans-serif';ctx.fillText('MEJORA TU CLUB',73,241);
+  if(!back&&portrait){
+    const x=72,y=300,w=880,h=680;const scale=Math.max(w/portrait.naturalWidth,h/portrait.naturalHeight);const dw=portrait.naturalWidth*scale,dh=portrait.naturalHeight*scale;
+    ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(portrait,x+(w-dw)/2,y+(h-dh)/2,dw,dh);ctx.restore();
+    const shade=ctx.createLinearGradient(0,y+h-130,0,y+h);shade.addColorStop(0,'#00000000');shade.addColorStop(1,'#00000024');ctx.fillStyle=shade;ctx.fillRect(x,y+h-130,w,130);
+  } else {
+    ctx.globalAlpha=.12;ctx.font='900 730px Arial, sans-serif';ctx.fillText('&',35,930);ctx.globalAlpha=1;
+    ctx.font='800 94px Arial, sans-serif';wrap(ctx,'EL DEPORTE NOS UNE',72,420,870,100);
+  }
+  ctx.fillStyle=member.dark;ctx.font='800 58px Arial, sans-serif';const y=wrap(ctx,member.name,72,1090,875,65);
+  ctx.font='500 33px Arial, sans-serif';wrap(ctx,member.role,73,y+30,870,42);
+  return c.toDataURL('image/png');
+}
+function bandArt(member:PassMember){
+  const c=document.createElement('canvas');c.width=768;c.height=192;const ctx=c.getContext('2d');if(!ctx)return '';
+  ctx.fillStyle=member.dark;ctx.fillRect(0,0,768,192);ctx.fillStyle=member.light;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='800 61px Arial,sans-serif';ctx.fillText('SB&EGEA',384,96);return c.toDataURL();
+}
+document.querySelectorAll<HTMLElement>('[data-team-pass]').forEach(root=>{
+  const members:PassMember[]=JSON.parse(root.dataset.members||'[]');if(!members.length)return;
+  const stage=root.querySelector<HTMLElement>('[data-pass-canvas]')!;
+  const fallback=root.querySelector<HTMLElement>('[data-pass-fallback]')!;
+  const image=root.querySelector<HTMLImageElement>('[data-pass-photo]')!;
+  const name=root.querySelector<HTMLElement>('[data-pass-name]')!;
+  const description=root.querySelector<HTMLElement>('[data-pass-description]')!;
+  const hint=root.querySelector<HTMLElement>('[data-pass-hint]')!;
+  const buttons=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-pass-select]'));
+  let selected=0, generation=0, visible=false, dispose:(()=>void)|undefined;
+  const cache=new Map<number,Promise<HTMLImageElement|null>>();
+  function stop(){generation++;dispose?.();dispose=undefined;fallback.hidden=false;hint.hidden=true;stage.classList.remove('is-live')}
+  async function activate(){
+    stop();if(!visible||motion.matches)return;
+    const token=generation;const member=members[selected];let task=cache.get(selected);if(!task){task=loadPortrait('/'+member.photo);cache.set(selected,task)}
+    try{
+      const [portrait,engine]=await Promise.all([task,import('../lib/team-lanyard.js')]);
+      if(!portrait||token!==generation||!visible||motion.matches)return;
+      const front=artwork(member,portrait),back=artwork(member,null,true),strap=bandArt(member);
+      const cleanup=engine.mountLanyard(stage,{frontImage:front,backImage:back,strapImage:strap,cardColor:member.color,strapColor:member.dark,metal:member.metal,finish:'glossy',cornerRadius:.18,size:.62,strapLength:.33,strapWidth:.68,gravity:.83,damping:.73,elasticity:.44,breeze:.08,intro:true,interactive:true});
+      if(typeof cleanup!=='function')return;
+      dispose=cleanup;stage.classList.add('is-live');fallback.hidden=true;hint.hidden=false;
+    }catch{stop()}
+  }
+  function select(index:number){
+    if(!members[index]||selected===index)return;
+    selected=index;const member=members[index];root.style.setProperty('--pass-tone',member.light);root.style.setProperty('--pass-card-color',member.color);root.style.setProperty('--pass-card-ink',member.dark);
+    image.src='/'+member.photo;name.textContent=member.name;description.textContent=member.name+' · '+member.role;
+    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));activate();
+  }
+  buttons.forEach((button,index)=>button.addEventListener('click',()=>select(index)));
+  if('IntersectionObserver'in window){const observer=new IntersectionObserver(([entry])=>{if(visible===entry.isIntersecting)return;visible=entry.isIntersecting;if(visible)activate();else stop()},{rootMargin:'100px'});observer.observe(root)}
+  else{visible=true;activate()}
+  motion.addEventListener('change',()=>activate());
+  window.addEventListener('pagehide',()=>stop(),{once:true});
+});
+</script>
+
+<style>
+.team-pass{--pass-card-color:#d9b677;--pass-card-ink:#47351c;position:relative;min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center;isolation:isolate;font-family:Manrope,Arial,sans-serif}
+.team-pass-scene{position:relative;height:clamp(370px,39vw,540px);overflow:hidden;isolation:isolate;border-radius:32px;background:radial-gradient(ellipse at 50% 42%,#fff 0%,var(--pass-tone) 68%,#f1eee8 100%);transition:background .5s}
+.team-pass-halo{position:absolute;width:72%;aspect-ratio:1;left:14%;top:9%;border-radius:50%;background:#fff8;filter:blur(40px);pointer-events:none}
+.team-pass-webgl{position:absolute;inset:0;opacity:0;transition:opacity .35s}
+.team-pass-webgl.is-live{opacity:1}
+.team-pass-webgl :global(canvas){display:block;width:100%;height:100%;touch-action:pan-y}
+.team-pass-fallback{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.team-pass-fallback[hidden]{display:none}
+.team-pass-card{position:relative;width:min(51%,240px);aspect-ratio:1/1.41;background:var(--pass-card-color);color:var(--pass-card-ink);padding:17px;border-radius:9px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 48px #30291f30;transform:rotate(-5deg)}
+.team-pass-brand{font-size:18px;font-weight:850;letter-spacing:-.08em}
+.team-pass-brand span{color:inherit}
+.team-pass-card img{width:100%;height:0;flex:1;min-height:0;object-fit:cover}
+.team-pass-card strong{font-size:clamp(12px,1.3vw,19px);line-height:1.04;font-weight:800;letter-spacing:-.035em}
+.team-pass-strap{position:absolute;height:34%;top:-4%;left:calc(50% - 13px);width:26px;background:#232724;color:#e5c28a;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;transform:rotate(-5deg);letter-spacing:.04em}
+.team-pass-control{text-align:center;padding:13px 0 0}
+.team-pass-selection{display:flex;justify-content:center;gap:5px;flex-wrap:wrap}
+.team-pass-selection button{font:650 12px Manrope,Arial,sans-serif;border:0;background:#f1eee8;color:#383832;padding:9px 13px;border-radius:30px;cursor:pointer;transition:background .25s,color .25s}
+.team-pass-selection button[aria-pressed=true]{background:#222520;color:white}
+.team-pass-selection button:focus-visible{outline:2px solid #927341;outline-offset:3px}
+.team-pass-description{font-size:12px;line-height:1.5;margin:10px 0 0;color:#3b3d38}
+.team-pass-hint{font-size:11px;color:#686962;margin:4px 0 0}
+@media(max-width:700px){.team-pass-scene{height:clamp(340px,100vw,450px);border-radius:23px}.team-pass-card{width:min(54%,225px)}}
+@media(prefers-reduced-motion:reduce){.team-pass *{transition:none!important}}
+</style>
