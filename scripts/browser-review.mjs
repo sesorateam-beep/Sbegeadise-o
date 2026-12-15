@@ -1,0 +1,84 @@
+import { chromium } from 'playwright';
+import { createServer } from 'node:http';
+import { readFile, stat, mkdir, writeFile } from 'node:fs/promises';
+import { resolve, extname, sep } from 'node:path';
+
+const root = resolve('dist');
+const mime = { '.html':'text/html; charset=utf-8', '.js':'text/javascript', '.mjs':'text/javascript', '.css':'text/css', '.svg':'image/svg+xml', '.png':'image/png', '.webp':'image/webp', '.avif':'image/avif', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.mp4':'video/mp4', '.webm':'video/webm', '.woff2':'font/woff2' };
+const server = createServer(async (req,res) => {
+  try {
+    let path=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
+    if(path!==root&&!path.startsWith(root+sep)){res.writeHead(403).end();return}
+    if((await stat(path)).isDirectory())path=resolve(path,'index.html');
+    const data=await readFile(path);res.writeHead(200,{'Content-Type':mime[extname(path)]||'application/octet-stream'});res.end(data);
+  } catch { res.writeHead(404).end('Not found'); }
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const base='http://127.0.0.1:'+server.address().port;
+const routes=['/','/servicios/','/mtc-system/','/sobre-nosotros/','/contacta/','/blog/','/blog/ia-analitica-gestion-club/','/blog/patrocinio-partner-estrategico/','/blog/profesionalizar-estructura-club/'];
+const profiles=[{name:'desktop',viewport:{width:1440,height:900},reducedMotion:'no-preference'},{name:'mobile',viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:'no-preference'},{name:'reduced-motion',viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:'reduce'}];
+await mkdir('browser-review',{recursive:true});
+const browser=await chromium.launch({headless:true});
+const report=[];
+try {
+  for(const profile of profiles){
+    const {name,...options}=profile;
+    const context=await browser.newContext(options);
+    for(const route of routes){
+      const page=await context.newPage();
+      const entry={profile:name,route,issues:[],warnings:[]};
+      const issue=m=>{if(!entry.issues.includes(m))entry.issues.push(m)};
+      const warn=m=>{if(!entry.warnings.includes(m))entry.warnings.push(m)};
+      const slug=route.split('/').filter(Boolean).join('-')||'home';
+      page.on('pageerror',e=>issue('JavaScript: '+e.message));
+      page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)issue('HTTP '+r.status()+': '+new URL(r.url()).pathname)});
+      try {
+        const response=await page.goto(base+route,{waitUntil:'domcontentloaded',timeout:30000});
+        if(response?.status()!==200)issue('Page response: '+response?.status());
+        await page.waitForTimeout(1000);
+        const metrics=()=>page.evaluate(()=>({width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,height:document.documentElement.scrollHeight,h1:document.querySelectorAll('h1').length,title:document.title,main:!!document.querySelector('main')}));
+        entry.initial=await metrics();
+        if(entry.initial.h1!==1)warn('Expected one h1; found '+entry.initial.h1);
+        if(!entry.initial.main)warn('Missing main landmark');
+        if(!entry.initial.title)issue('Missing page title');
+        const menu=page.locator('.menu-trigger').first();
+        if(await menu.isVisible()){
+          await menu.click();
+          if(await menu.getAttribute('aria-expanded')!=='true')warn('Menu does not expose open state');
+          await page.keyboard.press('Escape');
+          if(await menu.getAttribute('aria-expanded')==='true')await menu.click();
+          if(await menu.getAttribute('aria-expanded')==='true')warn('Menu remains open');
+        }
+        await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+        await page.waitForTimeout(650);
+        if(name!=='reduced-motion')await page.screenshot({path:'browser-review/'+name+'-'+slug+'-top.png',timeout:15000});
+        // Scroll gradually to exercise IntersectionObserver, lazy loading and scroll-driven effects.
+        let maxOverflow=0;
+        for(let y=0,steps=0;steps<55;y+=Math.round(options.viewport.height*.8),steps++){
+          await page.evaluate(y=>window.scrollTo({top:y,behavior:'instant'}),y);
+          await page.waitForTimeout(100);
+          const m=await metrics();
+          maxOverflow=Math.max(maxOverflow,m.scrollWidth-m.width,m.bodyWidth-m.width);
+          if(y>=m.height-options.viewport.height)break;
+        }
+        entry.maxHorizontalOverflow=maxOverflow;
+        if(maxOverflow>3)issue('Horizontal overflow: '+maxOverflow+'px');
+        await page.evaluate(async()=>{for(const img of document.images)img.loading='eager';await Promise.race([Promise.allSettled([...document.images].map(img=>img.decode())),new Promise(r=>setTimeout(r,3500))])});
+        const broken=await page.evaluate(()=>[...document.images].filter(i=>i.complete&&i.naturalWidth===0&&i.getAttribute('src')).map(i=>i.getAttribute('src')).filter(x=>!x.startsWith('data:')));
+        for(const src of broken)issue('Broken image: '+src);
+        if(name!=='reduced-motion'){
+          await page.evaluate(()=>window.scrollTo({top:Math.max(0,(document.documentElement.scrollHeight-innerHeight)*.5),behavior:'instant'}));
+          await page.waitForTimeout(900);
+          await page.screenshot({path:'browser-review/'+name+'-'+slug+'-middle.png',timeout:15000});
+        }
+      } catch(e){issue(e.message)}
+      finally{report.push(entry);await page.close()}
+    }
+    await context.close();
+  }
+} finally{
+  await browser.close();await new Promise(r=>server.close(r));
+  await writeFile('browser-review/report.json',JSON.stringify(report,null,2));
+  for(const x of report)console.log(x.profile+' '+x.route+': '+(x.issues.length?'FAIL '+x.issues.join('; '):'PASS')+(x.warnings.length?' | '+x.warnings.join('; '):''));
+}
+if(report.some(x=>x.issues.length))process.exitCode=1;

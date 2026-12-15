@@ -22,3 +22,7 @@ Updated: 2026-12-15. Baseline: `astro-lanyard-preview` at `66a30724dc541216b8f64
 1. Review the build on GitHub Actions and download the artifact.
 2. Open a separate preview in Netlify or deploy a specific Git ref in Vercel when available.
 3. Approve visual and functional QA, then decide when to publish. Do not merge or replace the original production website without approval.
+
+## 2026-12-15 — Build and browser review
+- GitHub Actions run 49531237478 passed with the SEO changes and generated sbegea-dist (63,091,425 bytes compressed). Vite dependency was pinned after a registry 404.
+- Added automated Chromium review on all nine routes at desktop and mobile widths, plus reduced motion. The artifact includes screenshots and a JSON report. These tests are not a substitute for human visual approval. Results pending for this revision.
