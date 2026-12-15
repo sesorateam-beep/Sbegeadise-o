@@ -4,6 +4,11 @@ import SiteFooter from '../components/SiteFooter.astro';
 import {getPage} from '../lib/legacy.mjs';
 const head = getPage('').head.replace(/<title>[^<]*<\/title>/,'<title>Sobre nosotros | SB&amp;EGEA</title>');
 const crests = [{"file":"crest-03-fc-barcelona.png","name":"FC Barcelona"},{"file":"crest-01-real-betis.png","name":"Real Betis Balompié"},{"file":"crest-10-girona-fc.png","name":"Girona FC"},{"file":"crest-02-cd-leganes.png","name":"CD Leganés"},{"file":"crest-06-alicante-cf.png","name":"Alicante CF"},{"file":"crest-08-gcd-sant-joan.png","name":"Sant Joan d'Alacant"},{"file":"crest-04-sudeporte.png","name":"Sudeporte"},{"file":"crest-05-adesp-uc3m.png","name":"ADESP · UC3M"},{"file":"crest-07-ucam-cf.png","name":"UCAM CF"},{"file":"crest-09-pyrenees-cup.png","name":"Pyrenees Cup"}];
+const reviews = {
+  'crest-10-girona-fc.png': {key:'girona',quote:'Aportan criterio, rigor y una visión muy práctica de lo que necesita un club para crecer con orden.',name:'Delfí Geli',role:'Presidente del Girona FC'},
+  'crest-04-sudeporte.png': {key:'sudeporte',quote:'Buen asesoramiento y gestión, no dudo en continuar trabajando con ellos.',name:'David García Sánchez',role:'CEO Sudeporte'}
+};
+const specialties = [['Dirección','Profesionalización','Estrategia'],['Derecho deportivo','Contratos','Cumplimiento'],['Estrategia','Crecimiento','Modelos de negocio'],['Marketing','Comunicación','Negocio'],['Scouting','Captación','Gestión deportiva']];
 const members = [
   {name:'Joana Egea Rubio',role:'Socia directora y CEO',photo:'team-joana.webp',copy:'Estrategia, profesionalización y acompañamiento para convertir las necesidades de cada entidad en un plan de acción.'},
   {name:'Cayetano Sánchez Butrón',role:'Socio · Responsable de Asuntos Legales',photo:'team-cayetano.webp',copy:'Derecho deportivo, cumplimiento normativo y gestión contractual.'},
@@ -17,15 +22,17 @@ const members = [
 <body><SiteHeader active="/sobre-nosotros/"/>
 <main class="people-page">
 <section class="people-intro" data-people-reveal><h1>El deporte<br/><em>lo hacen las personas</em></h1><p>Un equipo que conecta conocimiento, experiencia y distintas formas de mirar el mismo reto: que tu club avance con criterio.</p></section>
-<section class="people-lead" aria-label="Dirección" data-people-reveal><div class="people-lead-photo"><img src={'/'+members[0].photo} alt={members[0].name} fetchpriority="high"/></div><div class="people-lead-copy"><h2>{members[0].name}</h2><p class="people-role">{members[0].role}</p><p>{members[0].copy}</p></div></section>
-<section class="people-roster" aria-labelledby="team-title"><div class="people-roster-heading" data-people-reveal><h2 id="team-title">Distintas miradas<br/><em>Un mismo equipo</em></h2><p>Especialidades que se complementan para acompañar a las entidades deportivas desde una perspectiva integral.</p></div><div class="people-list">{members.slice(1).map(member=><article class="people-member" data-people-reveal><div class="people-portrait"><img src={'/'+member.photo} alt={member.name} loading="lazy" decoding="async"/></div><div><h3>{member.name}</h3><p class="people-role">{member.role}</p><p>{member.copy}</p></div></article>)}</div></section>
+<section class="people-lead" aria-label="Dirección" data-people-reveal><div class="people-lead-photo people-interactive" data-portrait><img src={'/'+members[0].photo} alt={members[0].name} fetchpriority="high"/><div class="portrait-tags" aria-hidden="true">{specialties[0].map((tag,i)=><span style={'--tag-index:'+i}>{tag}</span>)}</div></div><div class="people-lead-copy"><h2>{members[0].name}</h2><p class="people-role"><span class="role-dot"></span>{members[0].role}</p><div class="portrait-mobile-tags" aria-label="Especialidades">{specialties[0].map(tag=><span>{tag}</span>)}</div><p>{members[0].copy}</p></div></section>
+<section class="people-roster" aria-labelledby="team-title"><div class="people-roster-heading" data-people-reveal><h2 id="team-title">Distintas miradas<br/><em>Un mismo equipo</em></h2><p>Especialidades que se complementan para acompañar a las entidades deportivas desde una perspectiva integral.</p></div><div class="people-list">{members.slice(1).map((member,index)=><article class="people-member" data-people-reveal><div class="people-portrait people-interactive" data-portrait><img src={'/'+member.photo} alt={member.name} loading="lazy" decoding="async"/><div class="portrait-tags" aria-hidden="true">{specialties[index+1].map((tag,i)=><span style={'--tag-index:'+i}>{tag}</span>)}</div></div><div><h3>{member.name}</h3><p class="people-role"><span class="role-dot"></span>{member.role}</p><div class="portrait-mobile-tags" aria-label="Especialidades">{specialties[index+1].map(tag=><span>{tag}</span>)}</div><p>{member.copy}</p></div></article>)}</div></section>
 <section class="people-history" aria-labelledby="people-history-title">
 <div class="people-history-heading" data-people-reveal><h2 id="people-history-title">Una trayectoria<br/><em>que habla por sí sola</em></h2><p>Una selección de clubes, entidades y proyectos deportivos en los que miembros del equipo han participado a lo largo de su trayectoria profesional.</p></div>
-<div class="people-crest-gallery" aria-label="Trabajos anteriores">{crests.map((crest,index)=><figure class="people-crest" data-people-reveal><img src={'/'+crest.file} alt={crest.name} loading="lazy" decoding="async" width="160" height="160"/><figcaption>{crest.name}</figcaption></figure>)}</div>
-<div class="people-reviews" aria-label="Reseñas">
-<article class="people-review" data-people-reveal><img src="/crest-10-girona-fc.png" alt="Girona FC" width="72" height="72" loading="lazy"/><blockquote>“Aportan criterio, rigor y una visión muy práctica de lo que necesita un club para crecer con orden.”</blockquote><p><strong>Delfí Geli</strong><span>Presidente del Girona FC</span></p></article>
-<article class="people-review" data-people-reveal><img src="/crest-04-sudeporte.png" alt="Sudeporte" width="112" height="72" loading="lazy"/><blockquote>“Buen asesoramiento y gestión, no dudo en continuar trabajando con ellos.”</blockquote><p><strong>David García Sánchez</strong><span>CEO Sudeporte</span></p></article>
-</div></section>
+<div class="crest-stage" data-crest-stage aria-label="Trabajos anteriores">
+<div class="crest-controls"><p>Descubre las opiniones en los escudos destacados</p><button class="crest-pause" type="button" aria-pressed="false" data-crest-pause><span aria-hidden="true">Ⅱ</span> Pausar movimiento</button></div>
+{[crests.slice(0,5),crests.slice(5)].map((lane,laneIndex)=><div class:list={['crest-lane',{'crest-lane-reverse':laneIndex===1}]}><div class="crest-track">{[false,true].map(duplicate=><div class="crest-cycle" aria-hidden={duplicate?'true':undefined}>{lane.map(crest=>{const review=reviews[crest.file as keyof typeof reviews];return review?<button type="button" class="crest-medal crest-reviewed" data-review={review.key} tabindex={duplicate?-1:0} aria-label={'Leer reseña de '+review.name+' · '+crest.name} aria-haspopup="dialog"><span class="crest-disc"><img src={'/'+crest.file} alt="" width="140" height="140" decoding="async"/><span class="crest-review-mark" aria-hidden="true">“</span></span><span class="crest-name">{crest.name}</span><span class="crest-review-label">Ver reseña <span aria-hidden="true">↗</span></span></button>:<figure class="crest-medal"><span class="crest-disc"><img src={'/'+crest.file} alt="" width="140" height="140" decoding="async"/></span><figcaption class="crest-name">{crest.name}</figcaption></figure>})}</div>)}</div></div>)}
+</div>
+<div class="crest-preview" data-crest-preview hidden aria-hidden="true"><img alt="" width="58" height="58"/><blockquote></blockquote><strong></strong><span></span></div>
+{Object.entries(reviews).map(([file,review])=><dialog class="crest-dialog" data-review-dialog={review.key} aria-labelledby={'review-title-'+review.key}><div class="crest-dialog-body"><button class="crest-close" type="button" aria-label="Cerrar reseña" data-review-close>×</button><img src={'/'+file} alt="" width="100" height="100"/><blockquote>“{review.quote}”</blockquote><h3 id={'review-title-'+review.key}>{review.name}</h3><p>{review.role}</p></div></dialog>)}
+</section>
 <section class="people-close" data-people-reveal><h2>El valor está<br/><em>en sumar</em></h2><p>Las decisiones de un club rara vez pertenecen a una única área. Conectamos estrategia, gestión, derecho, comunicación y experiencia deportiva para abordar cada reto en conjunto.</p><a class="cta" href="/contacta/">Hablemos de tu club <span aria-hidden="true">↗</span></a></section>
 </main><SiteFooter/>
 <script is:inline>(()=>{const b=document.querySelector('.menu-trigger'),p=document.querySelector('#menu-panel');if(!b||!p)return;const set=open=>{b.setAttribute('aria-expanded',String(open));p.hidden=!open};b.addEventListener('click',()=>set(p.hidden));p.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){set(false);b.focus()}});document.addEventListener('click',e=>{if(!e.target.closest('.floating-nav'))set(false)});document.querySelector('#footer-cta-form')?.addEventListener('submit',e=>{e.preventDefault();location.href='/contacta/'})})()</script>
@@ -42,6 +49,37 @@ mm.add('(prefers-reduced-motion: no-preference)',()=>{
   });
   return ()=>{};
 });
+mm.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',()=>{
+  const cleanups: (()=>void)[]=[];
+  document.querySelectorAll<HTMLElement>('[data-portrait]').forEach(portrait=>{
+    const img=portrait.querySelector('img');if(!img)return;
+    const moveX=gsap.quickTo(img,'x',{duration:.65,ease:'power3.out'});
+    const moveY=gsap.quickTo(img,'y',{duration:.65,ease:'power3.out'});
+    const tags=portrait.querySelectorAll<HTMLElement>('.portrait-tags span');
+    const onMove=(event:PointerEvent)=>{const r=portrait.getBoundingClientRect();const x=(event.clientX-r.left)/r.width-.5;const y=(event.clientY-r.top)/r.height-.5;moveX(x*22);moveY(y*18);tags.forEach((tag,i)=>{gsap.to(tag,{x:x*(12+i*7),y:y*(8+i*5),duration:.5,overwrite:'auto'})})};
+    const enter=()=>gsap.to(img,{scale:1.10,duration:.85,ease:'power3.out'});
+    const leave=()=>{moveX(0);moveY(0);gsap.to(img,{scale:1,duration:.9,ease:'power3.out'});gsap.to(tags,{x:0,y:0,duration:.5,overwrite:'auto'})};
+    portrait.addEventListener('pointermove',onMove);portrait.addEventListener('pointerenter',enter);portrait.addEventListener('pointerleave',leave);
+    cleanups.push(()=>{portrait.removeEventListener('pointermove',onMove);portrait.removeEventListener('pointerenter',enter);portrait.removeEventListener('pointerleave',leave);gsap.set([img,...tags],{clearProps:'transform'})});
+  });
+  return ()=>cleanups.forEach(fn=>fn());
+});
+const stage=document.querySelector<HTMLElement>('[data-crest-stage]');
+const pause=document.querySelector<HTMLButtonElement>('[data-crest-pause]');
+const preview=document.querySelector<HTMLElement>('[data-crest-preview]');
+let manualPause=false;
+const syncPause=()=>{stage?.classList.toggle('is-paused',manualPause||!!document.querySelector('.crest-dialog[open]'));if(pause){pause.setAttribute('aria-pressed',String(manualPause));pause.innerHTML=manualPause?'▶ Reanudar movimiento':'Ⅱ Pausar movimiento'}};
+pause?.addEventListener('click',()=>{manualPause=!manualPause;syncPause()});
+const hidePreview=()=>{if(preview)preview.hidden=true};
+const positionPreview=(event:PointerEvent)=>{if(!preview)return;const w=preview.offsetWidth,h=preview.offsetHeight;preview.style.left=Math.max(12,Math.min(window.innerWidth-w-12,event.clientX+22))+'px';preview.style.top=Math.max(12,Math.min(window.innerHeight-h-12,event.clientY+18))+'px'};
+document.querySelectorAll<HTMLButtonElement>('[data-review]').forEach(button=>{
+ const dialog=document.querySelector<HTMLDialogElement>('[data-review-dialog="'+button.dataset.review+'"]');if(!dialog)return;
+ button.addEventListener('pointerenter',event=>{if(!preview||!matchMedia('(hover: hover) and (pointer: fine)').matches||document.querySelector('.crest-dialog[open]'))return;const img=dialog.querySelector('img');const pimg=preview.querySelector('img');if(img&&pimg)pimg.src=img.src;for(const [target,source] of [['blockquote','blockquote'],['strong','h3'],['span','p']]){const dest=preview.querySelector(target);if(dest)dest.textContent=dialog.querySelector(source)?.textContent||''}preview.hidden=false;positionPreview(event)});
+ button.addEventListener('pointermove',positionPreview);button.addEventListener('pointerleave',hidePreview);
+ button.addEventListener('click',()=>{hidePreview();if(!dialog.open){dialog.showModal();syncPause()}});
+});
+document.querySelectorAll<HTMLDialogElement>('.crest-dialog').forEach(dialog=>{dialog.querySelector('[data-review-close]')?.addEventListener('click',()=>dialog.close());dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});dialog.addEventListener('close',()=>{syncPause();hidePreview()})});
+window.addEventListener('scroll',hidePreview,{passive:true});
 </script>
 </body></html>
 <style is:global>
@@ -80,17 +118,50 @@ mm.add('(prefers-reduced-motion: no-preference)',()=>{
 .people-history-heading h2{font-size:clamp(47px,7.4vw,108px);line-height:.96;letter-spacing:-.06em;margin:0}
 .people-history-heading em{font-style:normal;color:#a47b44}
 .people-history-heading p{font-size:clamp(17px,1.6vw,22px);line-height:1.7;max-width:37ch;margin:0}
-.people-crest-gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2.1vw,30px);align-items:stretch}
-.people-crest{margin:0;display:grid;place-items:center;align-content:center;gap:14px;padding:clamp(14px,2vw,28px) 8px;min-width:0;min-height:clamp(130px,15vw,220px);background:#fff;border-radius:26px;transition:transform .35s ease,background .35s ease}
-.people-crest img{display:block;width:min(100%,150px);height:clamp(70px,9vw,125px);object-fit:contain;transition:transform .6s cubic-bezier(.16,1,.3,1)}
-.people-crest figcaption{font-size:clamp(11px,1vw,15px);font-weight:600;text-align:center;line-height:1.25;color:#494640}
-.people-reviews{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(25px,6vw,80px);margin-top:clamp(55px,9vw,120px);align-items:start}
-.people-review{min-width:0;padding:clamp(25px,4vw,55px);background:#eee9df;border-radius:30px}
-.people-review:nth-child(2){margin-top:4vw;background:#f0e2ca}
-.people-review img{width:auto;max-width:125px;height:66px;object-fit:contain;display:block;margin-bottom:20px}
-.people-review blockquote{margin:0;font-size:clamp(24px,3vw,44px);line-height:1.2;letter-spacing:-.035em;font-weight:600}
-.people-review p{margin:28px 0 0;display:grid;gap:4px;line-height:1.4}.people-review p span{color:#625747;font-size:15px}
-@media(hover:hover) and (pointer:fine){.people-crest:hover img{transform:scale(1.09) rotate(-3deg)}.people-crest:hover{background:#f2e7d2}}
-@media(max-width:700px){.people-history{padding:65px 6vw}.people-history-heading,.people-reviews{grid-template-columns:1fr;gap:22px}.people-crest-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.people-crest{min-height:140px;border-radius:18px}.people-review:nth-child(2){margin-top:0}.people-review{border-radius:22px}}
-@media(prefers-reduced-motion:reduce){.people-crest,.people-crest img{transition:none!important}}
+/* Kinetic, accessible crest lanes */
+.people-page,.people-roster,.people-history{background:#fff}
+.people-interactive{background:#f4f3f0}
+.people-interactive img{will-change:transform;transition:none}
+.people-role{display:inline-flex;align-items:center;gap:8px;background:#f6f1e7;border-radius:999px;padding:9px 14px;font-size:clamp(12px,1.3vw,16px);line-height:1.35;color:#765323}
+.role-dot{width:7px;height:7px;border-radius:50%;background:#a47b44;flex:none}
+.portrait-tags{position:absolute;inset:auto 16px 18px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none;align-items:flex-end}
+.portrait-tags span{background:#fff;color:#1b1b19;padding:11px 16px;border-radius:999px;font-weight:650;font-size:clamp(12px,1.25vw,16px);box-shadow:0 6px 24px #00000014;opacity:0;translate:0 20px;transition:opacity .32s ease,translate .65s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--tag-index)*65ms)}
+.portrait-mobile-tags{display:none}
+@media(hover:hover) and (pointer:fine){.people-interactive:hover .portrait-tags span{opacity:1;translate:0 0}.people-interactive:hover img{transform:none}}
+@media(hover:none),(pointer:coarse){.portrait-mobile-tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.portrait-mobile-tags span{font-size:12px;padding:6px 10px;background:#f3f3f1;border-radius:999px}}
+.crest-stage{margin-inline:-7vw;position:relative;padding:0 0 12px}
+.crest-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 7vw 24px;color:#625b50;font-size:14px}
+.crest-controls p{margin:0}
+.crest-pause{font:inherit;white-space:nowrap;cursor:pointer;background:#f4f2ee;color:#29241c;border:0;padding:10px 15px;border-radius:999px}
+.crest-lane{overflow:hidden;padding:15px 0 20px;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
+.crest-track{display:flex;width:max-content;animation:crest-flow 38s linear infinite;will-change:transform}
+.crest-lane-reverse .crest-track{animation-direction:reverse;animation-duration:43s}
+.crest-cycle{display:flex;gap:clamp(24px,4.4vw,70px);padding-inline-end:clamp(24px,4.4vw,70px)}
+.crest-medal{width:clamp(150px,18vw,245px);flex:none;display:flex;flex-direction:column;align-items:center;gap:10px;margin:0;padding:0;background:none;color:#181917;border:0;font:inherit;text-align:center;position:relative}
+.crest-disc{width:clamp(132px,16vw,212px);aspect-ratio:1;display:grid;place-items:center;position:relative;border-radius:50%;background:#f8f7f4;transition:background .4s ease,transform .6s cubic-bezier(.16,1,.3,1)}
+.crest-disc img{width:67%;height:67%;object-fit:contain;display:block;transition:transform .65s cubic-bezier(.16,1,.3,1)}
+.crest-name{font-size:clamp(12px,1.15vw,15px);font-weight:650;line-height:1.25}
+.crest-reviewed{cursor:pointer}
+.crest-reviewed .crest-disc{background:#f4ead8}
+.crest-review-mark{position:absolute;right:4%;bottom:4%;width:35px;height:35px;display:grid;place-items:center;border-radius:50%;background:#9c7139;color:#fff;font-family:Georgia,serif;font-size:32px;line-height:1;padding-top:7px;box-shadow:0 5px 16px #92682b30}
+.crest-review-label{font-size:12px;font-weight:700;color:#805a29}
+.crest-stage.is-paused .crest-track,.crest-lane:hover .crest-track,.crest-lane:focus-within .crest-track{animation-play-state:paused}
+.crest-medal:focus-visible,.crest-pause:focus-visible,.crest-close:focus-visible{outline:2px solid #9c7139;outline-offset:5px}
+@keyframes crest-flow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(hover:hover) and (pointer:fine){.crest-medal:hover .crest-disc{background:#f2e7d4;transform:scale(1.055)}.crest-medal:hover img{transform:scale(1.08)}}
+.crest-preview{position:fixed;z-index:1000;width:min(340px,calc(100vw - 24px));padding:20px;background:#fff;border-radius:22px;box-shadow:0 15px 70px #0003;pointer-events:none;display:grid;gap:9px}
+.crest-preview[hidden]{display:none}
+.crest-preview img,.crest-dialog img{object-fit:contain;display:block}
+.crest-preview blockquote{margin:0;font-size:18px;line-height:1.35;letter-spacing:-.02em}
+.crest-preview strong{font-size:14px}.crest-preview>span{font-size:12px;color:#625b50}
+.crest-dialog{position:fixed;inset:0;margin:auto;padding:0;border:0;border-radius:30px;width:min(560px,calc(100vw - 30px));max-height:calc(100dvh - 30px);overflow:auto;background:#fff;color:#171915;box-shadow:0 24px 100px #0003}
+.crest-dialog::backdrop{background:#17191566;backdrop-filter:blur(7px)}
+.crest-dialog-body{position:relative;padding:clamp(24px,5vw,52px)}
+.crest-dialog[open]{animation:crest-dialog-in .4s cubic-bezier(.16,1,.3,1)}
+@keyframes crest-dialog-in{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.crest-close{position:absolute;right:15px;top:15px;background:#f4f2ee;border:0;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:26px;color:#171915}
+.crest-dialog blockquote{margin:24px 0;font-size:clamp(23px,3vw,36px);line-height:1.23;letter-spacing:-.035em;font-weight:600}
+.crest-dialog h3{margin:0;font-size:19px}.crest-dialog p{margin:5px 0 0;color:#625b50}
+@media(max-width:700px){.people-history{padding:65px 6vw}.people-history-heading{grid-template-columns:1fr;gap:22px}.crest-stage{margin-inline:-6vw}.crest-controls{padding-inline:6vw;align-items:flex-start;font-size:12px}.crest-pause{padding:8px 10px}.crest-lane{mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent)}.crest-review-mark{width:30px;height:30px;font-size:27px}}
+@media(prefers-reduced-motion:reduce){.crest-track{animation:none!important;transform:none!important;width:100%}.crest-cycle{flex-wrap:wrap;justify-content:center;padding:0;width:100%}.crest-cycle[aria-hidden=true]{display:none}.crest-lane{mask-image:none}.crest-pause{display:none}.crest-disc,.crest-disc img,.portrait-tags span{transition:none!important}.portrait-tags span{opacity:1;translate:none}.crest-dialog[open]{animation:none}}
 </style>
