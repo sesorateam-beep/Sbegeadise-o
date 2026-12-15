@@ -21,21 +21,21 @@ const members = [
 <html lang="es"><head><Fragment set:html={head}/><meta name="description" content="Conoce al equipo multidisciplinar de SB&EGEA y su experiencia en gestión deportiva."/></head>
 <body><SiteHeader active="/sobre-nosotros/"/>
 <main class="people-page">
-<section class="people-intro" data-nav-tone="light" data-people-reveal><div class="people-intro-type"><h1>Un equipo especializado<br/><em>para cada reto</em></h1></div><div class="people-intro-copy"><p>Combinamos experiencia en dirección, finanzas, estrategia, derecho, recursos humanos, marketing, digitalización y desarrollo de negocio para mirar cada entidad con perspectiva y criterio.</p><a class="people-intro-link" href="/contacta/">Hablemos de tu club <span aria-hidden="true">↗</span></a></div></section>
+<section class="people-intro" data-nav-tone="light"><div class="people-hero-mark" aria-hidden="true">SB<span>&amp;</span></div><div class="people-intro-type"><h1><span class="intro-line"><span>Un equipo</span></span><span class="intro-line"><span>especializado</span></span><span class="intro-line"><em>para cada reto</em></span></h1></div><div class="people-intro-copy"><p>Combinamos experiencia en dirección, finanzas, estrategia, derecho, recursos humanos, marketing, digitalización y desarrollo de negocio para mirar cada entidad con perspectiva y criterio.</p><a class="people-intro-link" href="/contacta/">Hablemos de tu club <span aria-hidden="true">↗</span></a></div></section>
 <section class="people-team-opening" data-people-reveal><h2>Detrás de cada decisión hay <em>personas reales</em></h2><p>Conocemos las alegrías de cada temporada, las tensiones del fin de semana y la responsabilidad diaria de las directivas. Estas son las personas que se sientan a tu lado para impulsar el proyecto del club.</p></section>
-<section class="people-lead" aria-label="Dirección" data-people-reveal><div class="people-lead-photo people-interactive" data-portrait><img src={'/'+members[0].photo} alt={members[0].name} fetchpriority="high"/></div><div class="people-lead-copy"><h2>{members[0].name}</h2><p class="people-role"><span class="role-symbol" aria-hidden="true">✳</span>{members[0].role}</p><div class="portrait-mobile-tags" aria-label="Especialidades">{specialties[0].map(tag=><span>{tag}</span>)}</div><p>{members[0].copy}</p><p>Su experiencia se centra especialmente en asesoramiento financiero, gestión de equipos, digitalización, labor social, turismo deportivo y desarrollo de negocio. Ayuda a identificar prioridades y transformar una necesidad en un plan de acción realista.</p><blockquote class="people-lead-quote">“Si tus sueños son grandes es porque tienes capacidad para alcanzarlos.”</blockquote></div></section>
-<section class="people-roster" aria-labelledby="team-title"><div class="people-roster-heading" data-people-reveal><h2 id="team-title">Distintas miradas<br/><em>Un mismo equipo</em></h2><p>Especialidades que se complementan para acompañar a las entidades deportivas desde una perspectiva integral.</p></div><div class="people-list">{members.slice(1).map((member,index)=><article class="people-member" data-people-reveal><div class:list={["people-portrait","people-interactive",{"portrait-cristopher":member.photo==="team-cristopher.webp"}]} data-portrait><img src={'/'+member.photo} alt={member.name} loading="lazy" decoding="async"/></div><div><h3>{member.name}</h3><p class="people-role"><span class="role-symbol" aria-hidden="true">✳</span>{member.role}</p><div class="portrait-mobile-tags" aria-label="Especialidades">{specialties[index+1].map(tag=><span>{tag}</span>)}</div><p>{member.copy}</p></div></article>)}</div></section>
-<section class="people-network" data-nav-tone="dark" aria-labelledby="people-network-title"><div class="people-network-inner" data-people-reveal><h2 id="people-network-title">El valor está en trabajar <em>en equipo</em></h2><div class="people-network-copy"><h3>Una necesidad rara vez pertenece a una sola área</h3><p>Impulsar una nueva línea de negocio o profesionalizar el club une estrategia, financiación, contratos, personas, tecnología y comunicación.</p><h3>Conocimiento conectado en un mismo equipo</h3><p>Conectamos especialistas para abordar el club como una organización completa, no como una colección de servicios sueltos.</p></div></div></section>
+<section class="people-lead" aria-label="Dirección"><div class="people-lead-photo people-interactive" data-portrait data-portrait-reveal><img src={'/'+members[0].photo} alt={members[0].name} fetchpriority="high"/></div><div class="people-lead-copy" data-people-reveal><h2>{members[0].name}</h2><p class="people-role">{members[0].role}</p><div class="portrait-mobile-tags" aria-label="Especialidades">{specialties[0].map(tag=><span>{tag}</span>)}</div><p>{members[0].copy}</p><p>Su experiencia se centra especialmente en asesoramiento financiero, gestión de equipos, digitalización, labor social, turismo deportivo y desarrollo de negocio. Ayuda a identificar prioridades y transformar una necesidad en un plan de acción realista.</p><blockquote class="people-lead-quote">“Si tus sueños son grandes es porque tienes capacidad para alcanzarlos.”</blockquote></div></section>
+<section class="people-roster" aria-labelledby="team-title"><div class="people-roster-heading" data-people-reveal><h2 id="team-title">Distintas miradas<br/><em>Un mismo equipo</em></h2><p>Especialidades que se complementan para acompañar a las entidades deportivas desde una perspectiva integral.</p></div><div class="people-list" data-team-grid>{members.slice(1).map((member,index)=><article class="people-member" data-member><div class:list={["people-portrait","people-interactive",{"portrait-cristopher":member.photo==="team-cristopher.webp"}]} data-portrait data-portrait-reveal><img src={'/'+member.photo} alt={member.name} loading="lazy" decoding="async"/></div><div class="people-member-copy" data-people-reveal><h3>{member.name}</h3><p class="people-role">{member.role}</p><div class="portrait-mobile-tags" aria-label="Especialidades">{specialties[index+1].map(tag=><span>{tag}</span>)}</div><p>{member.copy}</p></div></article>)}</div></section>
+<section class="people-network" data-nav-tone="dark" aria-labelledby="people-network-title"><div class="network-type" aria-hidden="true">EQUIPO</div><div class="people-network-inner" data-people-reveal><h2 id="people-network-title">El valor está en trabajar <em>en equipo</em></h2><div class="people-network-copy"><h3>Una necesidad rara vez pertenece a una sola área</h3><p>Impulsar una nueva línea de negocio o profesionalizar el club une estrategia, financiación, contratos, personas, tecnología y comunicación.</p><h3>Conocimiento conectado en un mismo equipo</h3><p>Conectamos especialistas para abordar el club como una organización completa, no como una colección de servicios sueltos.</p></div></div></section>
 <section class="people-history" data-nav-tone="light" aria-labelledby="people-history-title">
 <div class="people-history-heading" data-people-reveal><h2 id="people-history-title">Una trayectoria<br/><em>que habla por sí sola</em></h2><p>Una selección de clubes, entidades y proyectos deportivos en los que miembros del equipo han participado a lo largo de su trayectoria profesional.</p></div>
 <div class="crest-stage" data-crest-stage aria-label="Trabajos anteriores">
-<div class="crest-controls"><p>Las opiniones de quienes han compartido camino con nuestro equipo</p></div>
+<div class="crest-controls"><p>Desliza para descubrir nuestra trayectoria y toca los escudos destacados para leer sus reseñas</p><button class="crest-motion-control" type="button" aria-pressed="false" data-motion-control>Detener movimiento</button></div>
 {[crests.slice(0,5),crests.slice(5)].map((lane,laneIndex)=><div class:list={['crest-lane',{'crest-lane-reverse':laneIndex===1}]}><div class="crest-track">{[false,true,true,true].map(duplicate=><div class="crest-cycle" aria-hidden={duplicate?'true':undefined}>{lane.map(crest=>{const review=reviews[crest.file as keyof typeof reviews];return review?<button type="button" class="crest-medal crest-reviewed" data-review={review.key} tabindex={duplicate?-1:0} aria-label={'Leer reseña de '+review.name+' · '+crest.name} aria-haspopup="dialog"><span class="crest-disc"><img src={'/'+crest.file} alt="" width="140" height="140" decoding="async"/><span class="crest-review-mark" aria-hidden="true">↗</span></span><span class="crest-name">{crest.name}</span><span class="crest-review-label">Ver reseña <span aria-hidden="true">↗</span></span></button>:<figure class="crest-medal"><span class="crest-disc"><img src={'/'+crest.file} alt="" width="140" height="140" decoding="async"/></span><figcaption class="crest-name">{crest.name}</figcaption></figure>})}</div>)}</div></div>)}
 </div>
 <div class="crest-preview" data-crest-preview hidden aria-hidden="true"><img alt="" width="58" height="58"/><blockquote></blockquote><strong></strong><span></span></div>
 {Object.entries(reviews).map(([file,review])=><dialog class="crest-dialog" data-review-dialog={review.key} aria-labelledby={'review-title-'+review.key}><div class="crest-dialog-body"><button class="crest-close" type="button" aria-label="Cerrar reseña" data-review-close>×</button><img src={'/'+file} alt="" width="100" height="100"/><blockquote>“{review.quote}”</blockquote><h3 id={'review-title-'+review.key}>{review.name}</h3><p>{review.role}</p></div></dialog>)}
 </section>
-<section class="people-experience" data-people-reveal><div class="people-experience-number"><strong>25<span>+</span></strong><p>Años de experiencia</p></div><div class="people-experience-copy"><h2>En el corazón <em>del deporte</em></h2><p>Desde el deporte profesional y amateur hasta la cantera social y el alto rendimiento. Sabemos lo que hacemos porque lo hemos vivido.</p><p>Conocemos la realidad de las directivas y de las estructuras deportivas de distintas categorías, y el trabajo que hay detrás de cada decisión.</p></div></section>
+<section class="people-experience" data-people-reveal><div class="people-experience-number"><strong><span class="experience-count" data-count>25</span><span>+</span></strong><p>Años de experiencia</p></div><div class="people-experience-copy"><h2>En el corazón <em>del deporte</em></h2><p>Desde el deporte profesional y amateur hasta la cantera social y el alto rendimiento. Sabemos lo que hacemos porque lo hemos vivido.</p><p>Conocemos la realidad de las directivas y de las estructuras deportivas de distintas categorías, y el trabajo que hay detrás de cada decisión.</p></div></section>
 <section class="people-close" data-people-reveal><h2>Hablemos de<br/><em>tu entidad</em></h2><p>Nos encantará escuchar la historia de tu club, conocer sus inquietudes y explorar juntos cómo dar el siguiente salto.</p><a class="cta" href="/contacta/">Contactar con el equipo <span aria-hidden="true">↗</span></a></section>
 </main><SiteFooter/>
 <script is:inline>(()=>{const b=document.querySelector('.menu-trigger'),p=document.querySelector('#menu-panel');if(!b||!p)return;const set=open=>{b.setAttribute('aria-expanded',String(open));p.hidden=!open};b.addEventListener('click',()=>set(p.hidden));p.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){set(false);b.focus()}});document.addEventListener('click',e=>{if(!e.target.closest('.floating-nav'))set(false)});document.querySelector('#footer-cta-form')?.addEventListener('submit',e=>{e.preventDefault();location.href='/contacta/'})})()</script>
@@ -45,12 +45,24 @@ import {ScrollTrigger} from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 const mm=gsap.matchMedia();
 mm.add('(prefers-reduced-motion: no-preference)',()=>{
-  const elements=gsap.utils.toArray<HTMLElement>('[data-people-reveal]');
-  elements.forEach((element,index)=>{
-    const targets=element.matches('.people-member')?Array.from(element.children):[element];
-    gsap.fromTo(targets,{opacity:0,y:index%2===0?36:24},{opacity:1,y:0,duration:1.05,stagger:.13,ease:'power3.out',scrollTrigger:{trigger:element,start:'top 92%',once:true}});
+  const hero=gsap.timeline({defaults:{ease:'power4.out'}});
+  hero.fromTo('.intro-line > *',{yPercent:112},{yPercent:0,duration:1.15,stagger:.13});
+  hero.fromTo('.people-intro-copy',{opacity:0,y:22},{opacity:1,y:0,duration:.85},'-=.65');
+  gsap.to('.people-hero-mark',{xPercent:-9,yPercent:12,rotation:-5,scrollTrigger:{trigger:'.people-intro',start:'top top',end:'bottom top',scrub:1}});
+  document.querySelectorAll<HTMLElement>('[data-portrait-reveal]').forEach((el,index)=>{
+    const image=el.querySelector('img');if(!image)return;
+    const tl=gsap.timeline({scrollTrigger:{trigger:el,start:'top 94%',once:true}});
+    tl.fromTo(el,{clipPath:index%2?'inset(0 100% 0 0)':'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)',duration:.95,ease:'power3.inOut',clearProps:'clipPath'});
+    tl.fromTo(image,{scale:1.075},{scale:1,duration:1.25,ease:'power3.out',clearProps:'transform'},0);
   });
-  return ()=>{};
+  document.querySelectorAll<HTMLElement>('[data-people-reveal]').forEach(el=>{
+    const targets=el.matches('.people-member-copy,.people-network-inner,.people-team-opening')?Array.from(el.children):[el];
+    gsap.fromTo(targets,{opacity:0,y:25},{opacity:1,y:0,duration:.8,stagger:.1,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:el,start:'top 94%',once:true}});
+  });
+  gsap.fromTo('.network-type',{xPercent:12},{xPercent:-9,ease:'none',scrollTrigger:{trigger:'.people-network',start:'top bottom',end:'bottom top',scrub:1}});
+  const counter=document.querySelector<HTMLElement>('[data-count]');
+  if(counter){const state={n:0};gsap.to(state,{n:25,duration:1.25,ease:'power2.out',onUpdate:()=>{counter.textContent=String(Math.round(state.n))},scrollTrigger:{trigger:counter,start:'top 90%',once:true}})}
+  return ()=>{if(counter)counter.textContent='25'};
 });
 const stage=document.querySelector<HTMLElement>('[data-crest-stage]');
 
@@ -62,126 +74,140 @@ const movePreviewY=preview?gsap.quickTo(preview,'y',{duration:.32,ease:'power3.o
 const rotatePreview=preview?gsap.quickTo(preview,'rotation',{duration:.45,ease:'power3.out'}):null;
 let lastPointerX=0;
 const positionPreview=(event:PointerEvent,immediate=false)=>{if(!preview||preview.hidden)return;const w=preview.offsetWidth,h=preview.offsetHeight;let x=event.clientX+25;if(x+w>window.innerWidth-14)x=event.clientX-w-25; x=Math.max(12,Math.min(window.innerWidth-w-12,x));const y=Math.max(12,Math.min(window.innerHeight-h-12,event.clientY-h*.35));if(immediate){gsap.set(preview,{x,y,rotation:-1});lastPointerX=event.clientX}else{movePreviewX?.(x);movePreviewY?.(y);rotatePreview?.(Math.max(-3,Math.min(3,(event.clientX-lastPointerX)*.12)));lastPointerX=event.clientX}};
+let suppressReviewUntil=0;
 mm.add('(prefers-reduced-motion: no-preference)',()=>{
   if(!stage)return;
   const lanes=Array.from(stage.querySelectorAll<HTMLElement>('.crest-lane'));
+  const motionButton=stage.querySelector<HTMLButtonElement>('[data-motion-control]');
   const mobile=matchMedia('(max-width: 700px), (pointer: coarse)');
-  let lastScroll=window.scrollY,velocity=0,active=false;
-  const states=lanes.map((lane,index)=>({lane,index,track:lane.querySelector<HTMLElement>('.crest-track')!,cards:Array.from(lane.querySelectorAll<HTMLElement>('.crest-medal')),offset:0,dragging:false,lastTouch:0,cycle:0,quick:new Map<HTMLElement,number>()}));
-  const measure=()=>states.forEach(s=>{s.cycle=s.track.firstElementChild?.getBoundingClientRect().width||0;if(s.index===1&&s.offset===0)s.offset=s.cycle*.43});
-  const trigger=ScrollTrigger.create({trigger:stage,start:'top bottom',end:'bottom top',onToggle:self=>{active=self.isActive;if(!active)velocity=0},onUpdate:self=>{active=self.isActive;const next=window.scrollY;velocity=gsap.utils.clamp(-28,28,velocity+(next-lastScroll)*.13);lastScroll=next}});
+  let active=false,manual=false,scrollImpulse=0;
+  const states=lanes.map((lane,index)=>({lane,index,track:lane.querySelector<HTMLElement>('.crest-track')!,cards:Array.from(lane.querySelectorAll<HTMLElement>('.crest-medal')),offset:0,velocity:0,cycle:0,width:0,origin:0,pointer:null as number|null,startX:0,startY:0,lastX:0,lastT:0,drag:false,positions:[] as {card:HTMLElement,x:number,w:number}[]}));
+  const measure=()=>states.forEach(s=>{s.cycle=s.track.firstElementChild?.getBoundingClientRect().width||0;s.width=s.lane.clientWidth;s.positions=s.cards.map(card=>({card,x:card.offsetLeft,w:card.offsetWidth}));if(s.index===1&&s.offset===0)s.offset=s.cycle*.43});
+  const trigger=ScrollTrigger.create({trigger:stage,start:'top bottom',end:'bottom top',onToggle:self=>{active=self.isActive;if(!active)scrollImpulse=0},onUpdate:self=>{scrollImpulse=gsap.utils.clamp(-4,4,self.getVelocity()*.0015)}});
   const disposers:(()=>void)[]=[];
+  const toggleMotion=()=>{manual=!manual;if(motionButton){motionButton.setAttribute('aria-pressed',String(manual));motionButton.textContent=manual?'Reanudar movimiento':'Detener movimiento'}};
+  motionButton?.addEventListener('click',toggleMotion);
   states.forEach(s=>{
-    const down=(e:PointerEvent)=>{if(e.pointerType==='mouse')return;s.dragging=true;s.lastTouch=e.clientX;s.lane.classList.add('is-touching')};
-    const move=(e:PointerEvent)=>{if(!s.dragging)return;const dx=s.lastTouch-e.clientX;s.lastTouch=e.clientX;s.offset+=dx;};
-    const up=()=>{s.dragging=false;s.lane.classList.remove('is-touching')};
-    s.lane.addEventListener('pointerdown',down,{passive:true});s.lane.addEventListener('pointermove',move,{passive:true});s.lane.addEventListener('pointerup',up);s.lane.addEventListener('pointercancel',up);s.lane.addEventListener('pointerleave',up);
-    disposers.push(()=>{s.lane.removeEventListener('pointerdown',down);s.lane.removeEventListener('pointermove',move);s.lane.removeEventListener('pointerup',up);s.lane.removeEventListener('pointercancel',up);s.lane.removeEventListener('pointerleave',up)});
+    const down=(e:PointerEvent)=>{if(e.button!==0)return;s.pointer=e.pointerId;s.startX=s.lastX=e.clientX;s.startY=e.clientY;s.lastT=performance.now();s.velocity=0;s.drag=false};
+    const move=(e:PointerEvent)=>{if(s.pointer!==e.pointerId)return;const totalX=e.clientX-s.startX,totalY=e.clientY-s.startY;if(!s.drag){if(Math.abs(totalY)>12&&Math.abs(totalY)>Math.abs(totalX)){s.pointer=null;return}if(Math.abs(totalX)<8)return;s.drag=true;s.lane.setPointerCapture(e.pointerId);s.lane.classList.add('is-touching')}const now=performance.now(),dx=s.lastX-e.clientX;s.offset+=dx;s.velocity=gsap.utils.clamp(-28,28,dx/Math.max(8,now-s.lastT)*16.67);s.lastX=e.clientX;s.lastT=now};
+    const up=(e:PointerEvent)=>{if(s.pointer!==e.pointerId)return;if(s.drag){suppressReviewUntil=performance.now()+350;if(performance.now()-s.lastT>100)s.velocity=0}if(s.lane.hasPointerCapture(e.pointerId))s.lane.releasePointerCapture(e.pointerId);s.pointer=null;s.drag=false;s.lane.classList.remove('is-touching')};
+    const focus=(e:FocusEvent)=>{const target=e.target as HTMLElement;if(!target.matches('[data-review]')||!s.cycle)return;const pos=s.positions.find(p=>p.card===target);if(pos)s.offset=Math.max(0,Math.min(s.cycle-1,pos.x+pos.w/2-s.width/2))};
+    s.lane.addEventListener('pointerdown',down,{passive:true});s.lane.addEventListener('pointermove',move,{passive:true});s.lane.addEventListener('pointerup',up);s.lane.addEventListener('pointercancel',up);s.lane.addEventListener('focusin',focus);
+    disposers.push(()=>{s.lane.removeEventListener('pointerdown',down);s.lane.removeEventListener('pointermove',move);s.lane.removeEventListener('pointerup',up);s.lane.removeEventListener('pointercancel',up);s.lane.removeEventListener('focusin',focus)});
   });
   const tick=()=>{
     if(!active)return;
-    velocity*=.91;
+    const dt=Math.min(2,gsap.ticker.deltaRatio(60));scrollImpulse*=Math.pow(.92,dt);
     const modal=!!document.querySelector('.crest-dialog[open]');
     states.forEach(s=>{
-      if(!s.cycle)return;
+      if(!s.cycle||!s.width)return;
       const hover=!mobile.matches&&s.lane.matches(':hover');
-      if(!modal&&!hover&&!s.dragging&&!s.lane.matches(':focus-within'))s.offset+=(s.index===0?1:-1)*velocity*.65;
+      if(!modal&&!s.drag&&s.pointer===null){
+        const auto=manual||hover||s.lane.matches(':focus-within')?0:(mobile.matches?.24:.48);
+        s.offset+=(s.velocity+(auto+(!manual&&!hover?Math.abs(scrollImpulse):0))*(s.index===0?1:-1))*dt;
+        s.velocity*=Math.pow(.91,dt);
+      }
       s.offset=((s.offset%s.cycle)+s.cycle)%s.cycle;
       s.track.style.transform='translate3d('+(-s.offset)+'px,0,0)';
-      const bounds=s.lane.getBoundingClientRect(),center=bounds.left+bounds.width/2;
-      for(const card of s.cards){
-        const rect=card.getBoundingClientRect();
-        if(rect.right<bounds.left-160||rect.left>bounds.right+160)continue;
-        const distance=(rect.left+rect.width/2-center)/Math.max(1,bounds.width*.56);
-        const focus=Math.max(0,1-Math.abs(distance));
-        card.style.setProperty('--crest-depth',focus.toFixed(3));
-        card.style.setProperty('--crest-turn',(-gsap.utils.clamp(-1,1,distance)*(mobile.matches?9:5)).toFixed(2)+'deg');
+      for(const p of s.positions){
+        const mid=p.x-s.offset+p.w/2;if(mid<-p.w||mid>s.width+p.w)continue;
+        const distance=gsap.utils.clamp(-1,1,(mid-s.width/2)/(s.width*.55));
+        const focus=Math.pow(Math.max(0,1-Math.abs(distance)),.75);
+        p.card.style.setProperty('--crest-depth',focus.toFixed(3));p.card.style.setProperty('--crest-turn',(-distance*(mobile.matches?15:10)).toFixed(2)+'deg');
       }
     });
   };
   stage.classList.add('has-kinetic-depth');measure();active=trigger.isActive;tick();
-  const resize=new ResizeObserver(()=>{measure();if(active)tick()});lanes.forEach(lane=>resize.observe(lane));
-  gsap.ticker.add(tick);
-  return ()=>{trigger.kill();resize.disconnect();gsap.ticker.remove(tick);disposers.forEach(fn=>fn());stage.classList.remove('has-kinetic-depth');states.forEach(s=>{s.track.style.removeProperty('transform');s.cards.forEach(card=>{card.style.removeProperty('--crest-depth');card.style.removeProperty('--crest-turn')})})};
+  const resize=new ResizeObserver(()=>{measure();if(active)tick()});lanes.forEach(lane=>resize.observe(lane));gsap.ticker.add(tick);
+  return ()=>{trigger.kill();resize.disconnect();gsap.ticker.remove(tick);motionButton?.removeEventListener('click',toggleMotion);disposers.forEach(fn=>fn());stage.classList.remove('has-kinetic-depth');states.forEach(s=>{s.track.style.removeProperty('transform');s.cards.forEach(card=>{card.style.removeProperty('--crest-depth');card.style.removeProperty('--crest-turn')})})};
 });
 document.querySelectorAll<HTMLButtonElement>('[data-review]').forEach(button=>{
  const dialog=document.querySelector<HTMLDialogElement>('[data-review-dialog="'+button.dataset.review+'"]');if(!dialog)return;
  button.addEventListener('pointerenter',event=>{if(!preview||!matchMedia('(hover: hover) and (pointer: fine)').matches||document.querySelector('.crest-dialog[open]'))return;const img=dialog.querySelector('img');const pimg=preview.querySelector('img');if(img&&pimg)pimg.src=img.src;for(const [target,source] of [['blockquote','blockquote'],['strong','h3'],['span','p']]){const dest=preview.querySelector(target);if(dest)dest.textContent=dialog.querySelector(source)?.textContent||''}preview.hidden=false;positionPreview(event,true);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)gsap.fromTo(preview,{opacity:0,scale:.94},{opacity:1,scale:1,duration:.32,ease:'power3.out',overwrite:'auto'})});
  button.addEventListener('pointermove',event=>positionPreview(event));button.addEventListener('pointerleave',hidePreview);
- button.addEventListener('click',()=>{hidePreview();if(!dialog.open){dialog.showModal();syncPause()}});
+ button.addEventListener('click',()=>{if(performance.now()<suppressReviewUntil)return;hidePreview();if(!dialog.open){dialog.showModal();syncPause()}});
 });
 document.querySelectorAll<HTMLDialogElement>('.crest-dialog').forEach(dialog=>{dialog.querySelector('[data-review-close]')?.addEventListener('click',()=>dialog.close());dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});dialog.addEventListener('close',()=>{syncPause();hidePreview()})});
 window.addEventListener('scroll',hidePreview,{passive:true});
 </script>
 </body></html>
 <style is:global>
-.people-page{background:#f5f3ed;color:#171915;overflow:hidden}
-.people-intro{padding:clamp(145px,17vw,235px) 7vw clamp(55px,9vw,120px);display:grid;grid-template-columns:1.45fr .65fr;gap:5vw;align-items:end}
-.people-intro h1{font-size:clamp(64px,10.6vw,158px);line-height:.91;letter-spacing:-.065em}
-.people-intro h1 em,.people-close em,.people-roster-heading em{font-style:normal;color:#a47b44}
-.people-intro p,.people-close p,.people-roster-heading p{max-width:37ch;line-height:1.7;font-size:clamp(17px,1.65vw,22px)}
-.people-lead{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:7vw;padding:0 7vw 8vw}
-.people-lead-photo,.people-portrait{position:relative;overflow:hidden;background:#e6ded1;border-radius:clamp(14px,2.4vw,36px);min-width:0;isolation:isolate}
-.people-lead-photo img{width:100%;height:clamp(420px,49vw,680px);object-fit:cover;object-position:center 30%;display:block;transition:transform 1s cubic-bezier(.16,1,.3,1)}
-.people-lead-copy h2{font-size:clamp(48px,7vw,100px);line-height:.96;letter-spacing:-.05em}
-.people-lead-copy p,.people-member p{max-width:42ch;line-height:1.7}
-.people-role{color:#8e6633;font-weight:700}
-.people-roster{background:#eee9df;color:#171915;padding:clamp(66px,8vw,125px) 7vw clamp(70px,10vw,145px)}
-.people-roster-heading{display:grid;grid-template-columns:1.55fr .65fr;gap:6vw;align-items:end;margin-bottom:clamp(40px,7vw,95px)}
-.people-roster-heading h2{font-size:clamp(52px,7.8vw,116px);line-height:.94;letter-spacing:-.06em;max-width:17ch;margin:0}
-.people-roster-heading p{margin:0}
-.people-list{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(44px,7vw,105px) 8vw;align-items:start}
-.people-member{min-width:0}
-.people-member:nth-child(even){margin-top:7vw}
-.people-member:nth-child(3){width:92%;justify-self:end}
-.people-portrait img{width:100%;aspect-ratio:4/4.7;object-fit:cover;object-position:center 30%;display:block;transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
-.people-member:nth-child(even) .people-portrait img{aspect-ratio:4/4.25}
-.people-member h3{margin:23px 0 0;font-size:clamp(31px,4.1vw,66px);line-height:1;letter-spacing:-.045em;transition:color .35s ease}
-.people-member .people-role{color:#8e6633;margin:10px 0}
-.people-member p{color:#494640}
-.people-close{padding:clamp(70px,10vw,150px) 7vw}
-.people-close h2{font-size:clamp(58px,9vw,136px);line-height:.95;letter-spacing:-.055em}
-@media(hover:hover) and (pointer:fine){.people-member:hover .people-portrait img,.people-lead-photo:hover img{transform:scale(1.055)}.people-member:hover h3{color:#a47b44}}
-@media(max-width:700px){.people-intro,.people-lead,.people-roster-heading{grid-template-columns:1fr;gap:22px}.people-intro{padding:135px 6vw 45px}.people-intro h1{font-size:clamp(50px,13vw,96px);overflow-wrap:normal}.people-lead{padding:0 6vw 55px}.people-lead-photo img{height:auto;aspect-ratio:4/5}.people-roster{padding:60px 6vw}.people-list{grid-template-columns:1fr;gap:46px}.people-member:nth-child(even){margin-top:0}.people-member:nth-child(3){width:100%}.people-member:nth-child(n) .people-portrait img{aspect-ratio:4/4.7}.people-member h3{font-size:clamp(32px,9vw,48px)}.people-close{padding:65px 6vw}}
-@media(prefers-reduced-motion:reduce){.people-portrait img,.people-lead-photo img,.people-member h3{transition:none!important}}
-
-.people-history{padding:clamp(70px,10vw,145px) 7vw;background:#faf8f3;color:#171915}
-.people-history-heading{display:grid;grid-template-columns:1.55fr .65fr;gap:6vw;align-items:end;margin-bottom:clamp(35px,6vw,80px)}
-.people-history-heading h2{font-size:clamp(47px,7.4vw,108px);line-height:.96;letter-spacing:-.06em;margin:0}
-.people-history-heading em{font-style:normal;color:#a47b44}
-.people-history-heading p{font-size:clamp(17px,1.6vw,22px);line-height:1.7;max-width:37ch;margin:0}
-/* Kinetic, accessible crest lanes */
-.people-page,.people-roster,.people-history{background:#fff}
-.people-interactive{background:#f4f3f0}
-.people-interactive img{will-change:transform;transition:none}
-.people-role{display:inline-flex;align-items:center;gap:8px;background:#f6f1e7;border-radius:999px;padding:9px 14px;font-size:clamp(12px,1.3vw,16px);line-height:1.35;color:#765323}
-.role-dot{width:7px;height:7px;border-radius:50%;background:#a47b44;flex:none}
-.portrait-tags{position:absolute;inset:auto 16px 18px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none;align-items:flex-end}
-.portrait-tags span{background:#fff;color:#1b1b19;padding:11px 16px;border-radius:999px;font-weight:650;font-size:clamp(12px,1.25vw,16px);box-shadow:0 6px 24px #00000014;opacity:0;translate:0 20px;transition:opacity .32s ease,translate .65s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--tag-index)*65ms)}
-.portrait-mobile-tags{display:none}
-@media(hover:hover) and (pointer:fine){.people-interactive:hover .portrait-tags span{opacity:1;translate:0 0}.people-interactive:hover img{transform:none}}
-@media(hover:none),(pointer:coarse){.portrait-mobile-tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.portrait-mobile-tags span{font-size:12px;padding:6px 10px;background:#f3f3f1;border-radius:999px}}
-.crest-stage{margin-inline:-7vw;position:relative;padding:0 0 12px}
-.crest-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 7vw 24px;color:#625b50;font-size:14px}
-.crest-controls p{margin:0}
-.crest-pause{font:inherit;white-space:nowrap;cursor:pointer;background:#f4f2ee;color:#29241c;border:0;padding:10px 15px;border-radius:999px}
-.crest-lane{overflow:hidden;padding:15px 0 20px;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
-.crest-track{display:flex;width:max-content;animation:crest-flow 38s linear infinite;will-change:transform}
-.crest-lane-reverse .crest-track{animation-direction:reverse;animation-duration:43s}
-.crest-cycle{display:flex;gap:clamp(24px,4.4vw,70px);padding-inline-end:clamp(24px,4.4vw,70px)}
-.crest-medal{width:clamp(150px,18vw,245px);flex:none;display:flex;flex-direction:column;align-items:center;gap:10px;margin:0;padding:0;background:none;color:#181917;border:0;font:inherit;text-align:center;position:relative}
-.crest-disc{width:clamp(132px,16vw,212px);aspect-ratio:1;display:grid;place-items:center;position:relative;border-radius:50%;background:#f8f7f4;transition:background .4s ease,transform .6s cubic-bezier(.16,1,.3,1)}
-.crest-disc img{width:67%;height:67%;object-fit:contain;display:block;transition:transform .65s cubic-bezier(.16,1,.3,1)}
-.crest-name{font-size:clamp(12px,1.15vw,15px);font-weight:650;line-height:1.25}
+.people-page{background:#fff;color:#171915;overflow:clip;--ink:#171915;--gold:#a47b44;--warm:#f6f3ed}
+.people-page *{box-sizing:border-box}
+.people-page h1,.people-page h2,.people-page h3{margin:0;line-height:.98;letter-spacing:-.045em}
+.people-page h1 em,.people-page h2 em{font-style:normal;color:var(--gold)}
+.people-page p{line-height:1.7}
+.people-intro{min-height:min(850px,90svh);display:grid;grid-template-columns:1.5fr .65fr;align-items:end;gap:4vw;padding:clamp(140px,18vw,235px) 7vw clamp(60px,10vw,140px);position:relative;isolation:isolate;overflow:hidden;background:#fff}
+.people-intro-type,.people-intro-copy{position:relative;z-index:1;min-width:0}
+.people-intro h1{font-size:clamp(68px,10.8vw,164px);line-height:.88;letter-spacing:-.065em}
+.intro-line{display:block;overflow:hidden;padding:.04em 0 .11em;margin-bottom:-.07em}
+.intro-line>span,.intro-line>em{display:block}
+.people-hero-mark{position:absolute;z-index:0;right:-5vw;top:3%;font-size:clamp(270px,49vw,830px);font-weight:900;letter-spacing:-.14em;line-height:1;color:#f5f1e9;pointer-events:none;user-select:none;transform:rotate(-8deg)}
+.people-hero-mark span{font-size:.48em;color:#f0e7d8}
+.people-intro-copy p{font-size:clamp(16px,1.65vw,22px);max-width:35ch;margin:0 0 24px}
+.people-intro-link{display:inline-flex;align-items:center;gap:24px;padding:13px 18px;background:#d9b677;color:#171915;border-radius:999px;font-weight:700;font-size:14px;transition:background .3s ease}
+.people-intro-link:hover{background:#ebd1a2}
+.people-team-opening{display:grid;grid-template-columns:1.3fr .7fr;align-items:end;gap:6vw;padding:clamp(52px,8vw,105px) 7vw;background:var(--warm)}
+.people-team-opening h2{font-size:clamp(44px,6.6vw,92px);max-width:16ch}
+.people-team-opening p{font-size:clamp(16px,1.5vw,20px);max-width:40ch;margin:0}
+.people-lead{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:7vw;padding:clamp(55px,9vw,135px) 7vw}
+.people-lead-photo{position:relative;overflow:hidden;background:#f4f2ee;border-radius:26px 26px 90px 26px}
+.people-lead-photo img{width:100%;height:auto;aspect-ratio:4/4.7;object-fit:cover;display:block}
+.people-lead-copy{min-width:0}
+.people-lead-copy h2{font-size:clamp(48px,6.5vw,100px)}
+.people-role{display:block!important;width:fit-content;max-width:100%;margin:16px 0!important;padding:0!important;background:none!important;color:#95692e!important;font-size:clamp(18px,2.1vw,30px)!important;font-weight:650;line-height:1.17!important;letter-spacing:-.035em;text-wrap:pretty}
+.portrait-mobile-tags{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 20px}
+.portrait-mobile-tags span{font-size:12px;font-weight:600;color:#5a5040;background:#f5f0e7;padding:8px 13px;border-radius:100px;line-height:1.25;transition:transform .4s ease,background .4s ease}
+.people-lead-copy>p:not(.people-role),.people-member-copy>p:not(.people-role){font-size:clamp(15px,1.25vw,18px);max-width:59ch;color:#4a4944}
+.people-lead-quote{font-size:clamp(23px,3vw,42px);line-height:1.15;letter-spacing:-.035em;color:#95692e;margin:24px 0 0;font-weight:600}
+.people-roster{padding:0 7vw clamp(60px,9vw,130px);background:#fff}
+.people-roster-heading{display:grid;grid-template-columns:1.25fr .75fr;align-items:end;gap:5vw;margin-bottom:clamp(32px,5vw,65px)}
+.people-roster-heading h2{font-size:clamp(48px,7vw,100px)}
+.people-roster-heading p{font-size:clamp(16px,1.45vw,20px);max-width:36ch;margin:0}
+.people-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,100px) 6vw;align-items:start}
+.people-member{min-width:0;position:relative}
+.people-member:nth-child(even){margin-top:5vw}
+.people-portrait{position:relative;overflow:hidden;background:#fff;aspect-ratio:1;border-radius:22px;isolation:isolate}
+.people-portrait img{width:100%;height:100%;max-width:100%;display:block;object-fit:contain;object-position:center}
+.people-portrait::after{content:'';position:absolute;inset:auto 0 0;height:18%;background:linear-gradient(transparent,#fff);pointer-events:none;opacity:.5}
+.people-member-copy{position:relative;margin:-14px 0 0;padding:24px 20px 0 0;z-index:1;background:#fff;border-radius:0 28px 0 0;max-width:96%}
+.people-member h3{font-size:clamp(36px,4.7vw,68px);line-height:.98;transition:color .4s ease}
+.people-member .people-role{font-size:clamp(18px,1.8vw,26px)!important;margin:13px 0!important}
+.portrait-cristopher img{filter:brightness(1.055)}
+@media(hover:hover) and (pointer:fine){.people-member:hover h3{color:#95692e}.people-member:hover .portrait-mobile-tags span:nth-child(2){transform:translateY(-3px);background:#edddbd}.people-member:hover .portrait-mobile-tags span:nth-child(3){transform:translateY(-5px);background:#edddbd}}
+.people-network{background:#20211e;color:white;padding:clamp(68px,11vw,155px) 7vw;position:relative;overflow:hidden;isolation:isolate}
+.network-type{position:absolute;bottom:-.2em;left:-.02em;color:#ffffff08;font-size:clamp(130px,32vw,530px);font-weight:900;letter-spacing:-.09em;line-height:.85;white-space:nowrap;pointer-events:none;z-index:-1}
+.people-network-inner{display:grid;grid-template-columns:1.3fr .7fr;gap:7vw;align-items:center}
+.people-network h2{font-size:clamp(60px,9vw,143px);max-width:11ch}
+.people-network h2 em{color:#dfbd82}
+.people-network-copy h3{font-size:clamp(21px,2.2vw,32px);line-height:1.12;color:#fff;margin:0 0 12px}
+.people-network-copy p{font-size:clamp(16px,1.4vw,20px);color:#dad7cf;margin:0 0 32px}
+.people-network-copy p:last-child{margin:0}
+.people-history{padding:clamp(60px,9vw,130px) 7vw clamp(50px,7vw,100px);background:#f8f6f1}
+.people-history-heading{display:grid;grid-template-columns:1.35fr .65fr;gap:6vw;align-items:end;margin-bottom:clamp(22px,4vw,52px)}
+.people-history-heading h2{font-size:clamp(49px,7.8vw,120px)}
+.people-history-heading p{font-size:clamp(16px,1.55vw,21px);margin:0;max-width:39ch}
+.crest-stage{margin-inline:-7vw;position:relative}
+.crest-controls{padding:0 7vw 8px;position:relative}
+.crest-controls p{margin:0;font-size:13px;color:#625b50}
+.crest-motion-control{position:absolute;top:0;right:7vw;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.crest-motion-control:focus-visible{clip-path:none;width:auto;height:auto;overflow:visible;padding:10px 14px;border:0;border-radius:999px;background:#fff;color:#171915;z-index:5}
+.crest-lane{overflow:hidden;padding:32px 0 38px;perspective:700px;touch-action:pan-y;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);cursor:grab}
+.crest-lane.is-touching{cursor:grabbing;user-select:none}
+.crest-track{display:flex;position:relative;width:max-content;align-items:center;transform-style:preserve-3d;will-change:transform}
+.crest-cycle{display:flex;gap:clamp(18px,2.7vw,42px);padding-inline-end:clamp(18px,2.7vw,42px);align-items:center;flex:none}
+.people-page .crest-medal{--crest-depth:.65;--crest-turn:0deg;position:relative;flex:none;width:clamp(172px,18vw,255px);height:clamp(160px,14vw,205px);display:grid!important;grid-template-rows:minmax(0,1fr) 32px 16px;justify-items:center;align-items:center;gap:5px!important;padding:15px 12px 11px!important;margin:0;background:#fff;color:#171915;border:0;border-radius:22px;overflow:hidden;isolation:isolate;text-align:center;font:inherit;box-shadow:0 10px 30px #30240f0c}
+.people-page .crest-disc{display:grid!important;place-items:center;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;overflow:hidden;position:relative}
+.people-page .crest-disc img{display:block!important;position:static!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;min-width:0!important;min-height:0!important;object-fit:contain!important;object-position:center!important;aspect-ratio:auto!important;margin:0!important;padding:5px 12px!important;filter:none;pointer-events:none}
+.people-page .crest-name{grid-row:2;display:grid;place-items:center;width:100%;height:100%;margin:0!important;white-space:normal!important;text-align:center;line-height:1.15;font-size:clamp(12px,1.1vw,15px);font-weight:650;overflow-wrap:anywhere}
 .crest-reviewed{cursor:pointer}
-.crest-reviewed .crest-disc{background:#f4ead8}
-.crest-review-mark{position:absolute;right:4%;bottom:4%;width:35px;height:35px;display:grid;place-items:center;border-radius:50%;background:#9c7139;color:#fff;font-family:Georgia,serif;font-size:32px;line-height:1;padding-top:7px;box-shadow:0 5px 16px #92682b30}
-.crest-review-label{font-size:12px;font-weight:700;color:#805a29}
-.crest-stage.is-paused .crest-track,.crest-lane:has(.crest-medal:hover) .crest-track,.crest-lane:focus-within .crest-track{animation-play-state:paused}
-.crest-medal:focus-visible,.crest-pause:focus-visible,.crest-close:focus-visible{outline:2px solid #9c7139;outline-offset:5px}
-@keyframes crest-flow{from{transform:translateX(0)}to{transform:translateX(-25%)}}
-@media(hover:hover) and (pointer:fine){.crest-medal:hover .crest-disc{background:#f2e7d4;transform:scale(1.055)}.crest-medal:hover img{transform:scale(1.08)}}
-.crest-preview{position:fixed;z-index:1000;width:min(340px,calc(100vw - 24px));padding:20px;background:#fff;border-radius:22px;box-shadow:0 15px 70px #0003;pointer-events:none;display:grid;gap:9px}
+.people-page .crest-reviewed{background:linear-gradient(145deg,#fff 8%,#f3e5c9 100%)}
+.crest-review-mark{display:none}
+.crest-review-label{grid-row:3;display:block;font-size:11px;font-weight:700;color:#79531e;line-height:1}
+.has-kinetic-depth .crest-medal{transform:translateY(calc((1 - var(--crest-depth))*10px)) rotateY(var(--crest-turn)) scale(calc(.83 + var(--crest-depth)*.17));opacity:calc(.6 + var(--crest-depth)*.4);box-shadow:0 4px 8px #33260f05,0 calc(6px + 17px*var(--crest-depth)) calc(12px + 17px*var(--crest-depth)) rgb(52 40 22 / calc(.045 + .09*var(--crest-depth)))}
+@media(hover:hover) and (pointer:fine){.has-kinetic-depth .crest-medal:hover{opacity:1;transform:translateY(-6px) scale(1.045);box-shadow:0 16px 32px #30240f22;z-index:2}}
+.crest-medal:focus-visible,.crest-close:focus-visible{outline:2px solid #9c7139;outline-offset:3px}
+.crest-preview{position:fixed;top:0;left:0;z-index:1000;width:min(340px,calc(100vw - 24px));padding:20px;background:#fff;border-radius:22px;box-shadow:0 15px 70px #0003;pointer-events:none;display:grid;gap:9px}
 .crest-preview[hidden]{display:none}
 .crest-preview img,.crest-dialog img{object-fit:contain;display:block}
 .crest-preview blockquote{margin:0;font-size:18px;line-height:1.35;letter-spacing:-.02em}
@@ -194,95 +220,38 @@ window.addEventListener('scroll',hidePreview,{passive:true});
 .crest-close{position:absolute;right:15px;top:15px;background:#f4f2ee;border:0;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:26px;color:#171915}
 .crest-dialog blockquote{margin:24px 0;font-size:clamp(23px,3vw,36px);line-height:1.23;letter-spacing:-.035em;font-weight:600}
 .crest-dialog h3{margin:0;font-size:19px}.crest-dialog p{margin:5px 0 0;color:#625b50}
-@media(max-width:700px){.people-history{padding:65px 6vw}.people-history-heading{grid-template-columns:1fr;gap:22px}.crest-stage{margin-inline:-6vw}.crest-controls{padding-inline:6vw;align-items:flex-start;font-size:12px}.crest-pause{padding:8px 10px}.crest-lane{mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent)}.crest-review-mark{width:30px;height:30px;font-size:27px}}
-@media(prefers-reduced-motion:reduce){.crest-track{animation:none!important;transform:none!important;width:100%}.crest-cycle{flex-wrap:wrap;justify-content:center;padding:0;width:100%}.crest-cycle[aria-hidden=true]{display:none}.crest-lane{mask-image:none}.crest-pause{display:none}.crest-disc,.crest-disc img,.portrait-tags span{transition:none!important}.portrait-tags span{opacity:1;translate:none}.crest-dialog[open]{animation:none}}
-
-/* Original kinetic runway language, without circular frames around club marks. */
-.people-history{background:#f8f7f4}
-.crest-stage{padding-bottom:18px}
-.crest-controls{padding-bottom:12px}
-.crest-lane{padding:18px 0 26px;mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
-.crest-cycle{gap:clamp(20px,2.7vw,42px);padding-inline-end:clamp(20px,2.7vw,42px)}
-.crest-track{animation-duration:34s}
-.crest-lane-reverse .crest-track{animation-duration:38s}
-.crest-medal{width:clamp(172px,19vw,265px);height:clamp(146px,13vw,186px);justify-content:center;gap:12px;background:#fff;border-radius:20px;padding:18px 12px;transition:opacity .4s ease,transform .55s cubic-bezier(.16,1,.3,1),box-shadow .45s ease,background .4s ease;box-shadow:0 6px 22px #211b1108}
-.crest-disc{width:100%;height:clamp(67px,7vw,94px);aspect-ratio:auto;background:transparent!important;border-radius:0;transform:none!important;display:grid;place-items:center}
-.crest-disc img{width:auto;height:auto;max-height:100%;max-width:79%;object-fit:contain;filter:none}
-.crest-reviewed{background:linear-gradient(145deg,#fff 20%,#f5eddf);box-shadow:0 7px 25px #a47b4412}
-.crest-reviewed .crest-disc{background:transparent}
-.crest-review-mark{position:absolute;right:4px;top:-9px;bottom:auto;width:auto;height:auto;padding:0;color:#9c7139;background:transparent;box-shadow:none;font-family:inherit;font-size:19px;border-radius:0}
-.crest-review-label{position:absolute;bottom:8px;font-size:10px;font-weight:600;opacity:.8}
-.crest-reviewed .crest-name{margin-bottom:7px}
-.crest-preview{top:0;left:0;transform-origin:center;border-radius:20px}
-@media(hover:hover) and (pointer:fine){.crest-lane:has(.crest-medal:hover) .crest-medal:not(:hover){opacity:.52;transform:scale(.97)}.crest-medal:hover{transform:translateY(-7px) scale(1.035);z-index:2;box-shadow:0 18px 38px #211b1118}.crest-medal:hover img{transform:translateY(-2px) scale(1.19);filter:drop-shadow(0 7px 9px #23190c14)}.crest-reviewed:hover{background:#fcf5e8}}
-@media(max-width:700px){.crest-medal{width:166px;height:135px;padding:12px 10px;gap:9px;border-radius:16px}.crest-disc{height:61px}.crest-lane{padding:12px 0 16px}.crest-review-label{bottom:6px}.crest-review-mark{font-size:16px;top:-4px}}
-@media(prefers-reduced-motion:reduce){.crest-medal{transition:none!important}.crest-track{animation:none!important}}
-
-/* Rebuilt crest layout: fixed-size logo slot, separate title and real depth on touch screens. */
-.people-history{padding-bottom:clamp(48px,6vw,88px);background:#f8f7f4}
-.people-history-heading{margin-bottom:clamp(24px,4vw,48px)}
-.crest-controls{padding:0 7vw 12px;display:block;font-size:13px}
-.crest-stage{padding-bottom:0}
-.crest-lane{padding:25px 0 29px;perspective:900px;touch-action:pan-y;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
-.crest-track{animation:none!important;align-items:center;transform-style:preserve-3d}
-.crest-cycle{gap:clamp(18px,2.4vw,34px);padding-inline-end:clamp(18px,2.4vw,34px);align-items:center}
-.crest-medal{--crest-depth:.65;--crest-turn:0deg;box-sizing:border-box!important;width:clamp(172px,18vw,246px);height:clamp(154px,14vw,200px);padding:14px 12px 12px!important;display:grid!important;grid-template-rows:minmax(0,1fr) 32px 16px;justify-items:center;align-items:center;align-content:stretch;gap:4px!important;overflow:hidden;border-radius:20px;isolation:isolate;background:#fff;box-shadow:0 3px 5px #33260f05,0 13px 24px #33260f0c}
-.crest-disc{display:grid!important;place-items:center;position:relative;width:100%!important;height:100%!important;min-height:0!important;min-width:0!important;max-height:100%!important;overflow:hidden;aspect-ratio:auto!important;background:transparent!important;border-radius:0!important}
-.crest-disc img{display:block!important;box-sizing:border-box!important;position:static!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;min-width:0!important;min-height:0!important;object-fit:contain!important;object-position:center!important;aspect-ratio:auto!important;margin:0!important;padding:5px 12px!important;transform:none!important;filter:none}
-.crest-name{grid-row:2;display:grid;place-items:center;width:100%;height:100%;margin:0!important;padding:0 3px;white-space:normal!important;text-align:center;line-height:1.15;font-size:clamp(11px,1vw,14px);overflow-wrap:anywhere;align-self:center}
-.crest-review-label{position:static!important;grid-row:3;align-self:center;line-height:1;font-size:10px;font-weight:650;opacity:1}
-.crest-review-mark{display:none!important}
-.crest-reviewed{background:linear-gradient(145deg,#fff 20%,#f7eddb 100%)}
-.has-kinetic-depth .crest-medal{transform:translateY(calc((1 - var(--crest-depth))*7px)) rotateY(var(--crest-turn)) scale(calc(.91 + var(--crest-depth)*.09));opacity:calc(.72 + var(--crest-depth)*.28);box-shadow:0 3px 5px #33260f06,0 calc(5px + 18px*var(--crest-depth)) calc(12px + 21px*var(--crest-depth)) rgb(52 40 22 / calc(.045 + .075*var(--crest-depth)));transition:background .3s ease}
-.has-kinetic-depth .crest-medal:hover,.has-kinetic-depth .crest-medal:focus-visible{opacity:1;transform:translateY(-5px) scale(1.025);box-shadow:0 13px 30px #33260f19}
-.crest-reviewed .crest-name{color:#755222}
-@media(max-width:700px){.people-history{padding:54px 6vw 44px}.people-history-heading{margin-bottom:24px}.crest-controls{padding:0 6vw 7px;font-size:12px}.crest-lane{padding:20px 0 23px;mask-image:linear-gradient(to right,transparent,#000 2%,#000 98%,transparent)}.crest-cycle{gap:16px;padding-inline-end:16px}.crest-medal{width:148px;height:152px;padding:11px 9px 9px!important;border-radius:18px;grid-template-rows:minmax(0,1fr) 29px 14px;gap:4px!important}.crest-disc img{padding:3px 9px!important}.crest-name{font-size:11px}.crest-review-label{font-size:10px}.has-kinetic-depth .crest-medal:hover{transform:translateY(calc((1 - var(--crest-depth))*7px)) rotateY(var(--crest-turn)) scale(calc(.91 + var(--crest-depth)*.09))}.crest-reviewed:active{scale:.97}}
-@media(prefers-reduced-motion:reduce){.crest-lane{touch-action:auto;mask-image:none}.crest-track{width:100%;transform:none!important}.crest-cycle{gap:12px;justify-content:center;flex-wrap:wrap}.crest-cycle[aria-hidden=true]{display:none}.crest-medal{opacity:1;transform:none!important}}
-
-/* Editorial team: no cursor tracking or floating chips over faces. */
-.people-intro{grid-template-columns:1.55fr .65fr;align-items:end;padding-bottom:clamp(55px,8vw,108px)}
-.people-intro h1{font-size:clamp(56px,8.5vw,142px);letter-spacing:-.055em;line-height:.92;overflow-wrap:normal}
-.people-intro-copy p{margin:0 0 24px}
-.people-intro-link{display:inline-flex;align-items:center;gap:14px;color:#765323;font-weight:700;font-size:15px}
-.people-intro-link span{font-size:21px}
-.people-team-opening{display:grid;grid-template-columns:1.3fr .7fr;align-items:end;gap:6vw;padding:clamp(45px,7vw,100px) 7vw;background:#f6f3ed}
-.people-team-opening h2{font-size:clamp(43px,6.6vw,92px);line-height:.98;letter-spacing:-.045em;margin:0}
-.people-team-opening em,.people-experience em{color:#a47b44;font-style:normal}
-.people-team-opening p{font-size:clamp(16px,1.55vw,21px);line-height:1.7;max-width:40ch;margin:0}
-.people-lead{padding-top:clamp(48px,7vw,110px);grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:7vw}
-.people-lead-photo{background:#fff}
-.people-lead-photo img{height:auto;aspect-ratio:4/4.7;object-fit:cover}
-.people-lead-copy h2{font-size:clamp(48px,6.4vw,91px)}
-.people-lead-copy>p:not(.people-role),.people-member>div>p:not(.people-role){max-width:60ch;font-size:clamp(15px,1.18vw,18px)}
-.people-lead-quote{font-size:clamp(24px,3vw,42px);line-height:1.15;letter-spacing:-.035em;color:#94672f;margin:24px 0 0;font-weight:600}
-.people-roster{padding-top:clamp(35px,5vw,75px);padding-bottom:clamp(50px,7vw,100px)}
-.people-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(45px,7vw,105px) 6vw}
-.people-member:nth-child(n){margin:0;width:100%;justify-self:stretch}
-.people-member:nth-child(even){margin-top:5vw}
-.people-portrait{background:#fff;border-radius:20px;aspect-ratio:1;overflow:hidden}
-.people-portrait img,.people-member:nth-child(n) .people-portrait img{width:100%;height:100%;aspect-ratio:1;object-fit:contain;object-position:center;transform:none!important;transition:none!important}
-.people-member:hover h3{color:inherit}
-.people-lead-photo img{transform:none!important;transition:none!important}
-.people-role{display:flex;width:fit-content;max-width:100%;align-items:center;gap:10px;border-radius:12px;padding:12px 15px!important;background:linear-gradient(115deg,#f7efdF,#f4f0e9);font-size:clamp(13px,1.4vw,18px)!important;font-weight:700;letter-spacing:-.015em;line-height:1.28;color:#6e4c20!important}
-.role-symbol{font-size:19px;color:#9c7139;flex:none}
-.portrait-mobile-tags{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 16px}
-.portrait-mobile-tags span{font-size:12px;font-weight:600;color:#56534c;background:#f3f3f1;padding:7px 11px;border-radius:8px}
-.portrait-cristopher img{clip-path:polygon(15% 100%,15% 96%,9% 96%,6% 94%,4% 91%,4% 85%,4% 75%,4% 65%,5% 59%,7% 54%,12% 49%,19% 44%,24% 40%,27% 34%,29% 30%,30% 29%,30% 25%,28% 22%,27.2% 16%,29% 11%,33% 7%,38% 4%,43% 3.6%,47% 4.8%,48% 6.5%,50% 9%,50.6% 13%,50.5% 21%,51% 24%,49% 29%,48% 32%,51% 34%,54.6% 37%,53% 39%,60% 44%,65% 49%,68% 55%,70% 66%,74% 66%,80% 66%,86% 69%,90% 74%,92% 79%,92% 82%,91% 87%,89% 91%,86% 94%,82% 96%,77% 97%,71% 97%,68% 97%,64% 96%,64% 100%);background:transparent}
-.people-network{background:#20211e;color:white;padding:clamp(65px,10vw,145px) 7vw;position:relative;overflow:hidden}
-.people-network-inner{display:grid;grid-template-columns:1.25fr .75fr;gap:7vw;align-items:center}
-.people-network h2{font-size:clamp(59px,9vw,140px);line-height:.91;letter-spacing:-.055em;margin:0;max-width:10ch}
-.people-network em{font-style:normal;color:#dfbd82}
-.people-network-copy h3{font-size:clamp(20px,2.1vw,30px);line-height:1.15;margin:0 0 12px;color:#fff}
-.people-network-copy p{font-size:clamp(15px,1.3vw,19px);line-height:1.7;color:#d4d2cb;margin:0 0 34px}
-.people-network-copy p:last-child{margin:0}
-.people-experience{display:grid;grid-template-columns:.9fr 1.1fr;gap:7vw;align-items:center;padding:clamp(50px,8vw,110px) 7vw;background:#f6f3ed}
-.people-experience-number strong{display:block;color:#9c7139;font-size:clamp(100px,20vw,300px);line-height:.77;letter-spacing:-.09em}
-.people-experience-number strong span{font-size:.46em;vertical-align:top;letter-spacing:0}
-.people-experience-number p{font-size:clamp(16px,2vw,27px);margin:22px 0 0;font-weight:600}
-.people-experience-copy h2{font-size:clamp(42px,6vw,88px);line-height:.94;letter-spacing:-.04em;margin:0 0 18px}
-.people-experience-copy p{font-size:clamp(16px,1.4vw,20px);line-height:1.7;max-width:45ch}
-.people-close{display:grid;grid-template-columns:1.2fr .8fr;gap:20px 6vw;align-items:center}
-.people-close h2{grid-row:span 2;margin:0;font-size:clamp(55px,8.4vw,115px)}
+.people-experience{display:grid;grid-template-columns:.9fr 1.1fr;gap:7vw;align-items:center;padding:clamp(64px,9vw,130px) 7vw;background:#fff}
+.people-experience-number strong{display:block;color:#9c7139;font-size:clamp(108px,21vw,310px);line-height:.82;letter-spacing:-.09em;font-variant-numeric:tabular-nums}
+.people-experience-number strong span:last-child{font-size:.46em;vertical-align:top;letter-spacing:0}
+.people-experience-number p{font-size:clamp(17px,2vw,28px);margin:20px 0 0;font-weight:600}
+.people-experience-copy h2{font-size:clamp(48px,6.7vw,98px);margin:0 0 18px}
+.people-experience-copy p{font-size:clamp(16px,1.45vw,20px);max-width:45ch}
+.people-close{display:grid;grid-template-columns:1.2fr .8fr;gap:20px 6vw;align-items:center;background:#f6f3ed;padding:clamp(65px,9vw,130px) 7vw}
+.people-close h2{grid-row:span 2;font-size:clamp(62px,9vw,133px)}
+.people-close p{max-width:35ch;font-size:clamp(16px,1.6vw,21px);margin:0}
 .people-close .cta{justify-self:start}
-@media(max-width:700px){.people-intro,.people-team-opening,.people-lead,.people-network-inner,.people-experience,.people-close{grid-template-columns:1fr;gap:20px}.people-intro{padding:130px 6vw 44px}.people-intro h1{font-size:clamp(46px,11vw,76px)}.people-team-opening{padding:40px 6vw}.people-team-opening h2{font-size:clamp(41px,10vw,66px)}.people-lead{padding:44px 6vw 36px}.people-lead-photo img{aspect-ratio:4/4.7}.people-roster{padding:36px 6vw 55px}.people-list{grid-template-columns:1fr;gap:38px}.people-member:nth-child(even){margin:0}.people-portrait{border-radius:16px}.people-member h3{margin-top:12px}.people-role{font-size:14px!important;padding:10px 12px!important}.people-network{padding:54px 6vw}.people-network h2{font-size:clamp(57px,13vw,90px)}.people-network-copy p{margin-bottom:20px}.people-experience{padding:53px 6vw;gap:30px}.people-experience-number strong{font-size:clamp(115px,36vw,190px)}.people-close{padding:50px 6vw}.people-close h2{grid-row:auto}}
+@media(max-width:700px){
+.people-intro,.people-team-opening,.people-lead,.people-roster-heading,.people-network-inner,.people-history-heading,.people-experience,.people-close{grid-template-columns:1fr;gap:20px}
+.people-intro{min-height:0;padding:136px 6vw 52px}
+.people-intro h1{font-size:clamp(54px,13vw,96px)}
+.people-hero-mark{font-size:clamp(270px,83vw,460px);right:-5vw;top:3%}
+.people-intro-copy p{margin:8px 0 18px}
+.people-team-opening{padding:42px 6vw}.people-team-opening h2{font-size:clamp(42px,10.6vw,69px)}
+.people-lead{padding:38px 6vw 50px;gap:24px}
+.people-lead-photo{border-radius:20px 20px 55px 20px}
+.people-lead-copy h2{font-size:clamp(47px,11vw,73px)}
+.people-roster{padding:0 6vw 54px}.people-roster-heading h2{font-size:clamp(48px,11vw,75px)}
+.people-list{grid-template-columns:1fr;gap:44px}.people-member:nth-child(even){margin:0}
+.people-member h3{font-size:clamp(38px,9.5vw,58px)}.people-member-copy{padding:19px 8px 0 0}.people-role{font-size:20px!important}.people-member .people-role{font-size:19px!important}.portrait-mobile-tags{margin:10px 0 15px}.portrait-mobile-tags span{font-size:11px;padding:7px 10px}
+.people-network{padding:58px 6vw}.people-network h2{font-size:clamp(57px,13.8vw,95px)}.network-type{font-size:42vw}.people-network-copy p{margin-bottom:20px}
+.people-history{padding:52px 6vw 45px}.people-history-heading{margin-bottom:20px}.people-history-heading h2{font-size:clamp(49px,11.8vw,80px)}
+.crest-stage{margin-inline:-6vw}.crest-controls{padding:0 6vw 3px}.crest-controls p{font-size:12px;max-width:35ch}
+.crest-lane{padding:22px 0 26px;perspective:550px;mask-image:linear-gradient(to right,transparent,#000 2%,#000 98%,transparent)}
+.crest-cycle{gap:15px;padding-inline-end:15px}
+.people-page .crest-medal{width:clamp(148px,43vw,185px);height:clamp(153px,43vw,178px);padding:10px 9px 9px!important;border-radius:18px;grid-template-rows:minmax(0,1fr) 27px 14px;gap:4px!important}
+.people-page .crest-disc img{padding:3px 9px!important}.people-page .crest-name{font-size:12px}.crest-review-label{font-size:10px}
+.people-experience{padding:52px 6vw;gap:30px}.people-experience-number strong{font-size:clamp(115px,36vw,190px)}.people-experience-copy h2{font-size:clamp(47px,11vw,72px)}
+.people-close{padding:50px 6vw}.people-close h2{grid-row:auto;font-size:clamp(55px,13vw,85px)}
+}
+@media(prefers-reduced-motion:reduce){.crest-motion-control{display:none}.crest-lane{mask-image:none;touch-action:auto}.crest-track{width:100%;transform:none!important}.crest-cycle{width:100%;padding:0;flex-wrap:wrap;justify-content:center;gap:12px}.crest-cycle[aria-hidden=true]{display:none}.crest-medal{opacity:1!important;transform:none!important}.crest-dialog[open]{animation:none}.people-page *{transition:none!important}}
 </style>
