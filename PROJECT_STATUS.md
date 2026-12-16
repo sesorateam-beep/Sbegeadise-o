@@ -26,3 +26,6 @@ Updated: 2026-12-15. Baseline: `astro-lanyard-preview` at `66a30724dc541216b8f64
 ## 2026-12-15 — Build and browser review
 - GitHub Actions run 49531237478 passed with the SEO changes and generated sbegea-dist (63,091,425 bytes compressed). Vite dependency was pinned after a registry 404.
 - Added automated Chromium review on all nine routes at desktop and mobile widths, plus reduced motion. The artifact includes screenshots and a JSON report. These tests are not a substitute for human visual approval. Results pending for this revision.
+
+## 2026-12-16 — Editorial design revision
+- Home methodology CTA centered. Services: background-only transition wipes with intact headings, calmer type and spacing, distinct hover responses on each service. About: removed duplicate hero portraits, dark Joana feature, two-column portrait cards with white/champagne/grey palettes, original photographs intact. Updated build assertion to require each portrait once. Source comparison against old About page performed. Pending compilation and visual approval; no production deployment.

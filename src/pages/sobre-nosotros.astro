@@ -2,7 +2,7 @@
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import {getPage} from '../lib/legacy.mjs';
-const head = getPage('').head.replace(/<title>[^<]*<\/title>/,'<title>Sobre nosotros | SB&amp;EGEA</title>');
+const head = getPage('').head.replace(/<title>[^<]*<\/title>/,'<title>Sobre nosotros | SB&amp;EGEA</title>').replace(/<meta\s+name="description"[^>]*>/i,'');
 const crests = [{"file":"crest-03-fc-barcelona.png","name":"FC Barcelona"},{"file":"crest-01-real-betis.png","name":"Real Betis Balompié"},{"file":"crest-10-girona-fc.png","name":"Girona FC"},{"file":"crest-02-cd-leganes.png","name":"CD Leganés"},{"file":"crest-06-alicante-cf.png","name":"Alicante CF"},{"file":"crest-08-gcd-sant-joan.png","name":"Sant Joan d'Alacant"},{"file":"crest-04-sudeporte.png","name":"Sudeporte"},{"file":"crest-05-adesp-uc3m.png","name":"ADESP · UC3M"},{"file":"crest-07-ucam-cf.png","name":"UCAM CF"},{"file":"crest-09-pyrenees-cup.png","name":"Pyrenees Cup"}];
 const reviews = {
   'crest-10-girona-fc.png': {key:'girona',quote:'Aportan criterio, rigor y una visión muy práctica de lo que necesita un club para crecer con orden.',name:'Delfí Geli',role:'Presidente del Girona FC'},
@@ -21,7 +21,7 @@ const members = [
 <html lang="es"><head><Fragment set:html={head}/><meta name="description" content="Conoce al equipo multidisciplinar de SB&EGEA y su experiencia en gestión deportiva."/></head>
 <body><SiteHeader active="/sobre-nosotros/"/>
 <main class="people-page">
-<section class="people-intro" data-nav-tone="light"><div class="people-hero-mark" aria-hidden="true">SB<span>&amp;</span></div><div class="hero-portrait-collage" data-team-collage aria-hidden="true">{members.slice(1).map((member,index)=><figure class="hero-team-frame" style={'--team-index:'+index}><img src={'/'+member.photo} alt="" decoding="async"/></figure>)}</div><div class="people-intro-type"><h1><span class="intro-line"><span>Un equipo</span></span><span class="intro-line"><span>especializado</span></span><span class="intro-line"><em>para cada reto</em></span></h1></div><div class="people-intro-copy"><p>Combinamos experiencia en dirección, finanzas, estrategia, derecho, recursos humanos, marketing, digitalización y desarrollo de negocio para mirar cada entidad con perspectiva y criterio.</p><a class="people-intro-link" href="/contacta/">Hablemos de tu club <span aria-hidden="true">↗</span></a></div></section>
+<section class="people-intro" data-nav-tone="light"><div class="people-hero-mark" aria-hidden="true">SB<span>&amp;</span></div><div class="people-intro-type"><h1><span class="intro-line"><span>Un equipo</span></span><span class="intro-line"><span>especializado</span></span><span class="intro-line"><em>para cada reto</em></span></h1></div><div class="people-intro-copy"><p>Combinamos experiencia en dirección, finanzas, estrategia, derecho, recursos humanos, marketing, digitalización y desarrollo de negocio para mirar cada entidad con perspectiva y criterio.</p><a class="people-intro-link" href="/contacta/">Hablemos de tu club <span aria-hidden="true">↗</span></a></div></section>
 <section class="people-team-opening" data-people-reveal><h2>Detrás de cada decisión hay <em>personas reales</em></h2><p>Conocemos las alegrías de cada temporada, las tensiones del fin de semana y la responsabilidad diaria de las directivas. Estas son las personas que se sientan a tu lado para impulsar el proyecto del club.</p></section>
 <section class="people-lead" aria-label="Dirección"><div class="people-lead-photo people-interactive" data-portrait data-portrait-reveal><img src={'/'+members[0].photo} alt={members[0].name} fetchpriority="high"/></div><div class="people-lead-copy" data-people-reveal><h2>{members[0].name}</h2><p class="people-role"><span>{members[0].role}</span></p><div class="portrait-mobile-tags" aria-label="Especialidades">{specialties[0].map(tag=><span>{tag}</span>)}</div><p>{members[0].copy}</p><p>Su experiencia se centra especialmente en asesoramiento financiero, gestión de equipos, digitalización, labor social, turismo deportivo y desarrollo de negocio. Ayuda a identificar prioridades y transformar una necesidad en un plan de acción realista.</p><blockquote class="people-lead-quote">“Si tus sueños son grandes es porque tienes capacidad para alcanzarlos.”</blockquote></div></section>
 <section class="people-roster" aria-labelledby="team-title"><div class="people-roster-heading" data-people-reveal><h2 id="team-title">Distintas miradas<br/><em>Un mismo equipo</em></h2><p>Especialidades que se complementan para acompañar a las entidades deportivas desde una perspectiva integral.</p></div><div class="people-list" data-team-grid>{members.slice(1).map((member,index)=><article class="people-member" data-member><div class:list={["people-portrait","people-interactive",{"portrait-cristopher":member.photo==="team-cristopher.webp"}]} data-portrait data-portrait-reveal><img src={'/'+member.photo} alt={member.name} loading="lazy" decoding="async"/></div><div class="people-member-copy" data-people-reveal><h3>{member.name}</h3><p class="people-role"><span>{member.role}</span></p><div class="portrait-mobile-tags" aria-label="Especialidades">{specialties[index+1].map(tag=><span>{tag}</span>)}</div><p>{member.copy}</p></div></article>)}</div></section>
@@ -50,13 +50,11 @@ mm.add('(prefers-reduced-motion: no-preference)',()=>{
   const hero=gsap.timeline({defaults:{ease:'power4.out'}});
   hero.fromTo('.intro-line > *',{yPercent:112},{yPercent:0,duration:1.15,stagger:.13});
   hero.fromTo('.people-intro-copy',{opacity:0,y:22},{opacity:1,y:0,duration:.85},'-=.65');
-  gsap.fromTo('.hero-team-frame',{y:28,opacity:0},{y:0,opacity:1,duration:.85,stagger:.09,ease:'power3.out',clearProps:'transform,opacity'});
   gsap.to('.people-hero-mark',{xPercent:-9,yPercent:12,rotation:-5,scrollTrigger:{trigger:'.people-intro',start:'top top',end:'bottom top',scrub:1}});
   document.querySelectorAll<HTMLElement>('[data-portrait-reveal]').forEach((el,index)=>{
     const image=el.querySelector('img');if(!image)return;
     const tl=gsap.timeline({scrollTrigger:{trigger:el,start:'top 94%',once:true}});
-    tl.fromTo(el,{clipPath:index%2?'inset(0 100% 0 0)':'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)',duration:.95,ease:'power3.inOut',clearProps:'clipPath'});
-    tl.fromTo(image,{scale:1.075},{scale:1,duration:1.25,ease:'power3.out',clearProps:'transform'},0);
+    tl.fromTo(el,{y:18,opacity:.65},{y:0,opacity:1,duration:.8,ease:'power3.out',clearProps:'transform,opacity'});
   });
   document.querySelectorAll<HTMLElement>('[data-people-reveal]').forEach(el=>{
     const targets=el.matches('.people-member-copy,.people-network-inner,.people-team-opening')?Array.from(el.children):[el];
@@ -296,4 +294,60 @@ window.addEventListener('scroll',hidePreview,{passive:true});
 @media(min-width:851px) and (max-height:780px){.people-intro{padding-top:120px;padding-bottom:50px}.people-intro h1{font-size:clamp(58px,6.5vw,96px)}.hero-portrait-collage{max-width:480px;justify-self:end}}
 @media(max-width:850px){.people-intro{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;padding:125px 6vw 44px;gap:23px}.people-intro-type{grid-column:1;grid-row:1}.people-intro h1{font-size:clamp(53px,11vw,100px)}.hero-portrait-collage{grid-column:1;grid-row:2;max-width:560px;justify-self:center;padding:0 0 13px;gap:9px}.hero-team-frame{aspect-ratio:1.15}.hero-team-frame:nth-child(even){top:12px}.people-intro-copy{grid-column:1;grid-row:3}.people-intro-copy p{margin-bottom:17px}}
 
+
+/* A portrait-free editorial hero; the actual team appears once, below. */
+.people-intro{min-height:clamp(460px,66svh,690px);grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);grid-template-rows:auto;align-items:end;align-content:center;gap:clamp(30px,6vw,90px);padding:clamp(135px,12vw,180px) 7vw clamp(60px,8vw,112px);background:#faf9f6;isolation:isolate}
+.people-intro-type{grid-column:1;grid-row:1;align-self:center;position:relative;z-index:1}
+.people-intro h1{font-size:clamp(64px,8.1vw,122px);line-height:.98;letter-spacing:-.045em}
+.people-intro-copy{grid-column:2;grid-row:1;align-self:end;position:relative;z-index:1}
+.people-intro-copy p{font-size:clamp(17px,1.55vw,22px);max-width:34ch;line-height:1.65}
+.people-hero-mark{color:#e9dfcc;opacity:.38;right:-2vw;top:-16%;font-size:clamp(300px,47vw,750px);z-index:-1}
+.people-hero-mark span{color:#e3d2b0}
+.people-team-opening{background:#fff;padding-block:clamp(48px,6vw,84px)}
+.people-lead{background:#101010;color:#f5f2eb;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(28px,6vw,90px);padding:clamp(38px,6vw,85px) 7vw;align-items:center}
+.people-lead-photo{background:#101010;border-radius:22px;box-shadow:none}
+.people-lead-photo img{height:auto;aspect-ratio:auto;object-fit:contain;display:block;mix-blend-mode:normal}
+.people-lead-copy h2{font-size:clamp(47px,6.1vw,88px);line-height:1.04}
+.people-lead .people-role{color:#dfbd82!important}
+.people-lead .people-role span{background:none;padding:0}
+.people-lead-copy>p:not(.people-role){color:#e0ddd7}
+.people-lead .portrait-mobile-tags span{background:#ffffff12;color:#e9dcc3}
+.people-lead-quote{color:#dfbd82}
+.people-roster{background:#f8f6f1;padding:clamp(55px,7vw,105px) 7vw}
+.people-roster-heading{margin-bottom:clamp(30px,5vw,65px)}
+.people-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,60px);align-items:start}
+.people-member,.people-member:nth-child(n){display:flex;flex-direction:column;align-items:stretch;gap:0;position:relative;min-width:0;margin:0;padding:0;border-radius:24px;overflow:hidden;background:var(--profile-bg,#fff);transition:box-shadow .45s,translate .45s}
+.people-member:nth-child(1){--profile-bg:#fff;--profile-ink:#84602b}
+.people-member:nth-child(2){--profile-bg:#efe2c9;--profile-ink:#76501f;margin-top:clamp(24px,4vw,54px)}
+.people-member:nth-child(3){--profile-bg:#e5e5e5;--profile-ink:#625339}
+.people-member:nth-child(4){--profile-bg:#fff;--profile-ink:#84602b;margin-top:clamp(24px,4vw,54px)}
+.people-portrait,.people-member:nth-child(even) .people-portrait{position:relative;width:100%;aspect-ratio:auto;background:var(--profile-bg);border-radius:0;overflow:hidden;isolation:isolate}
+.people-portrait img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;filter:none;transition:filter .5s ease}
+.people-portrait::after{display:none}
+.people-member-copy,.people-member:nth-child(even) .people-member-copy{flex:1;background:transparent;margin:0;padding:clamp(20px,3vw,38px);max-width:none;border-radius:0}
+.people-member h3{font-size:clamp(36px,4vw,59px);line-height:1.04;text-wrap:balance}
+.people-member .people-role{font-size:clamp(18px,1.8vw,25px)!important;color:var(--profile-ink)!important;margin:11px 0 14px!important;line-height:1.2!important}
+.people-member .people-role span{background:none;padding:0}
+.people-member-copy>p:not(.people-role){line-height:1.65;font-size:clamp(15px,1.12vw,17px)}
+.people-member .portrait-mobile-tags{margin:12px 0 16px;gap:6px}
+.people-member .portrait-mobile-tags span{background:#ffffff9c;color:#554b3c}
+.people-member:nth-child(odd) .portrait-mobile-tags span{background:#f5f1e8}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.people-member:hover{translate:0 -7px;box-shadow:0 22px 65px #372b2016}
+.people-member:hover h3{color:var(--profile-ink)}
+.people-member:hover .people-portrait img{filter:contrast(1.025)}
+}
+@media(max-width:850px){
+.people-intro{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;min-height:0;gap:24px;padding:125px 6vw 55px}
+.people-intro-type{grid-column:1;grid-row:1}.people-intro-copy{grid-column:1;grid-row:2}
+.people-intro h1{font-size:clamp(53px,11vw,98px);line-height:1}
+.people-hero-mark{right:-15%;top:-5%;font-size:clamp(290px,80vw,560px)}
+.people-lead{grid-template-columns:1fr;gap:25px;padding:44px 6vw}
+.people-roster{padding:50px 6vw}
+.people-list{gap:20px}
+.people-member:nth-child(n){margin:0}
+.people-member-copy{padding:21px}
+}
+@media(max-width:600px){.people-list{grid-template-columns:1fr;gap:24px}.people-member h3{font-size:clamp(35px,9.5vw,51px)}.people-lead-copy h2{font-size:clamp(42px,11vw,65px)}}
+@media(prefers-reduced-motion:reduce){.people-member{translate:none!important;transition:none!important}}
 </style>

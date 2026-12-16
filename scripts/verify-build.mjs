@@ -13,7 +13,9 @@ for(const slug of routes) {
 for(const asset of readdirSync('.astro-public')) if(!existsSync(resolve('dist',asset))) throw new Error('Missing asset: '+asset);
 const about = readFileSync('dist/sobre-nosotros/index.html','utf8');
 for (const name of ['joana','cayetano','santi','cristopher','alex']) if (!about.includes('/team-'+name+'.webp')) throw new Error('Missing team portrait '+name);
-for (const marker of ['data-team-collage','hero-team-frame','people-intro-copy']) if (!about.includes(marker)) throw new Error('Missing editorial team hero: '+marker);
+for (const marker of ['people-intro-copy','data-team-grid','people-lead-photo']) if (!about.includes(marker)) throw new Error('Missing editorial team section: '+marker);
+if (about.includes('data-team-collage')) throw new Error('Duplicate team portraits in hero');
+for (const name of ['joana','cayetano','santi','cristopher','alex']) if (about.split('src="/team-'+name+'.webp"').length !== 2) throw new Error('Team portrait should appear once: '+name);
 if (about.includes('data-team-pass')) throw new Error('Accreditation should not appear in the team hero');
 const mtc = readFileSync('dist/mtc-system/index.html','utf8');
 for (const marker of ['animacion-ia-esfera-2.mp4','mtc-crm-onboarding-04.png','mtc-film']) if(!mtc.includes(marker)) throw new Error('Missing MTC media '+marker);
