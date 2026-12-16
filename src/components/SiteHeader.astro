@@ -1,11 +1,22 @@
 ---
+import SectionInk from './SectionInk.jsx';
 import { headerFor } from '../lib/legacy.mjs';
 interface Props { active: string }
 const { active } = Astro.props;
 ---
 <Fragment set:html={headerFor(active)} />
 
+<SectionInk client:idle />
 <script>
+const emblemMotion=matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll<HTMLVideoElement>('video[data-emblem]').forEach(video=>{
+  let visible=false;
+  const sync=()=>{if(visible&&!document.hidden&&!emblemMotion.matches){video.muted=true;void video.play().catch(()=>{})}else video.pause()};
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(video);
+  emblemMotion.addEventListener('change',sync);
+  document.addEventListener('visibilitychange',sync);
+});
+
 const nav=document.querySelector<HTMLElement>('header.floating-nav');
 if(nav){
   let pending=false;
@@ -65,4 +76,13 @@ main .finale-action{aspect-ratio:auto;min-width:0;border-radius:999px;flex-direc
 main .finale-action span:last-child{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font-size:20px;flex:none}
 main button.submit,.footer-submit-btn{align-self:flex-end;justify-self:end;margin-left:auto}
 @media(max-width:850px){main .people-close .cta,main .finale-action{justify-self:center!important;margin-inline:auto!important}main button.submit,.footer-submit-btn{margin-inline:auto;align-self:center}}
+
+header.floating-nav a.brand .sb-signature,footer img.sb-signature{display:block!important;object-fit:contain!important;width:clamp(128px,13vw,177px)!important;height:auto!important;max-width:100%;filter:brightness(0) invert(1);transition:filter .35s,transform .4s}
+header.floating-nav[data-tone="light"] a.brand .sb-signature,footer:is(.signoff,.services-signoff,.footer) .sb-signature{filter:brightness(0)}
+header.floating-nav a.brand:hover .sb-signature{transform:scale(1.035)}
+footer.site-footer .footer-brand-reuse{display:block!important}
+footer.site-footer img.sb-signature{width:min(270px,66vw)!important}
+body footer{position:relative;isolation:isolate}
+body .sb-fluid[data-contained]{position:absolute!important;inset:0!important;overflow:hidden;pointer-events:none!important;mix-blend-mode:screen;opacity:.78}
+footer:not(.site-footer) .sb-fluid[data-contained]{mix-blend-mode:multiply;opacity:.42}
 </style>

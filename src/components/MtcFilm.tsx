@@ -1,17 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import './mtc-film.css';
-import SplashCursor from './SplashCursor.jsx';
+
 
 export default function MtcFilm() {
   const section = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const originalFilm = useRef<HTMLVideoElement>(null);
-  const [splash, setSplash] = useState(false);
-  useEffect(() => {
-    const mq=window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-    const sync=()=>setSplash(mq.matches);sync();mq.addEventListener('change',sync);return()=>mq.removeEventListener('change',sync);
-  },[]);
+
   useEffect(() => {
     const el = section.current, film = video.current;
     if (!el || !film) return;
@@ -31,7 +27,6 @@ export default function MtcFilm() {
       const reveal = new IntersectionObserver(([entry]) => {
         if (!entry.isIntersecting) return;
         gsap.fromTo('.mtc-film__headline', {y:24}, {y:0,duration:1.05,ease:'power3.out'});
-        gsap.fromTo('.mtc-film__screen', {y:24}, {y:0,duration:1.25,ease:'power3.out'});
         reveal.disconnect();
       }, {threshold:.15});
       reveal.observe(el);
@@ -50,7 +45,6 @@ export default function MtcFilm() {
     return()=>{observer.disconnect();film.pause();reduced.removeEventListener('change',sync);document.removeEventListener('visibilitychange',sync)};
   },[]);
   return <section className="mtc-film" ref={section} aria-label="Pregunta al club">
-    {splash && <SplashCursor contained={true} colors={['#9b783e','#d4ad61','#f1d9a1']} rainbow={false} colorSpeed={.65} intensity={.6} size={.74} force={.7} swirl={3.5} trail={1.25} momentum={.9} glow={.12} shading={.75} quality="medium" clickSplash={false} intro={false} theme="dark" zIndex={1} className="mtc-fluid"/>}
     <div className="mtc-film__stage">
       <div className="mtc-film__headline">
         <h3 className="mtc-liquid-title" aria-label="Pregunta al club">
@@ -76,6 +70,6 @@ export default function MtcFilm() {
       <video ref={originalFilm} className="ambient-loop-video" src="/animacion-ia-esfera-2.mp4" autoPlay muted loop playsInline preload="metadata" aria-label="Animación original de la inteligencia artificial de MTC System"/>
       <div className="mtc-film__original-copy" aria-hidden="true">Potente por dentro<br/>Natural al utilizarla</div>
     </div>
-    <figure className="mtc-film__screen"><img src="/mtc-crm-onboarding-04.png" alt="Imagen de la interfaz de MTC System con su asistente" loading="lazy" decoding="async" /><figcaption>Interfaz de MTC System</figcaption></figure>
+
   </section>;
 }

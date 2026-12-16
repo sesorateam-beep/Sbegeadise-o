@@ -9,7 +9,11 @@ function parse(slug) {
   const header = body?.match(/<header\b[\s\S]*?<\/header>/i)?.[0];
   const footer = body?.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0];
   if (head == null || !body || !header || !footer || !body.startsWith(header)) throw new Error('Unsupported legacy page structure: '+slug);
-  return {head,body,header,footer};
+  const logo='<img class="sb-signature" src="/sbegea-logo-negro.webp" width="1024" height="276" alt="SB&amp;EGEA">';
+  const brand=part=>part.replace(/<img class="brand-mark"[^>]+><span class="brand-name">[\s\S]*?<\/small><\/span>/,logo);
+  const signed=brand(footer).replace(/(<a [^>]+>)SB&amp;EGEA<\/a>(?:<p>Mejora tu club<\/p>)?/,'$1'+logo+'</a>');
+  const nav=brand(header);
+  return {head,body:body.replace(header,()=>nav).replace(footer,()=>signed),header:nav,footer:signed};
 }
 const home = parse('');
 export const sharedHeader = home.header;

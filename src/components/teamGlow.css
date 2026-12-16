@@ -1,0 +1,190 @@
+/* ==========================================================================
+   BORDER GLOW — Directional liquid gold perimeter aura on service cards
+   ========================================================================== */
+
+.has-border-glow {
+  --edge-proximity: 0;
+  --cursor-angle: 45deg;
+  --edge-sensitivity: 16;
+  --color-sensitivity: calc(var(--edge-sensitivity) + 12);
+  --cone-spread: 28;
+  --fill-opacity: 0.24;
+  --chamfer: 34px;
+}
+
+.border-glow-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.has-border-glow:hover .border-glow-layer,
+.has-border-glow.is-glow-active .border-glow-layer {
+  opacity: 1;
+  transition: opacity 0.28s ease-out;
+}
+
+.border-glow-cone,
+.border-glow-mist {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.border-glow-cone {
+  -webkit-mask-image: conic-gradient(
+    from var(--cursor-angle) at center,
+    #000 calc(var(--cone-spread) * 1%),
+    transparent calc((var(--cone-spread) + 16) * 1%),
+    transparent calc((100 - var(--cone-spread) - 16) * 1%),
+    #000 calc((100 - var(--cone-spread)) * 1%)
+  );
+  mask-image: conic-gradient(
+    from var(--cursor-angle) at center,
+    #000 calc(var(--cone-spread) * 1%),
+    transparent calc((var(--cone-spread) + 16) * 1%),
+    transparent calc((100 - var(--cone-spread) - 16) * 1%),
+    #000 calc((100 - var(--cone-spread)) * 1%)
+  );
+  opacity: clamp(
+    0,
+    calc((var(--edge-proximity) - var(--color-sensitivity)) / (100 - var(--color-sensitivity))),
+    1
+  );
+}
+
+.border-glow-rim {
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  pointer-events: none;
+  background:
+    var(--gradient-one, radial-gradient(at 80% 55%, #f8eccd 0px, transparent 52%)),
+    var(--gradient-two, radial-gradient(at 69% 34%, #deb763 0px, transparent 52%)),
+    var(--gradient-three, radial-gradient(at 8% 6%, #9c7021 0px, transparent 52%)),
+    var(--gradient-four, radial-gradient(at 41% 38%, #f8eccd 0px, transparent 52%)),
+    var(--gradient-five, radial-gradient(at 86% 85%, #deb763 0px, transparent 52%)),
+    var(--gradient-six, radial-gradient(at 82% 18%, #9c7021 0px, transparent 52%)),
+    var(--gradient-seven, radial-gradient(at 51% 4%, #deb763 0px, transparent 52%)),
+    var(--gradient-base, linear-gradient(#deb763 0 100%));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+/* Match 34px diagonal bevel corners of .area-cinematic-spread */
+.area-cinematic-spread .border-glow-chamfer {
+  position: absolute;
+  width: 52px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(248, 236, 205, 0.92), rgba(222, 183, 99, 0.96), rgba(248, 236, 205, 0.92));
+  box-shadow: 0 0 10px 1px var(--glow-color-60, hsl(39deg 76% 68% / 60%));
+  pointer-events: none;
+}
+
+/* Normal card: bevels at top-right and bottom-left */
+.area-cinematic-spread:not(.is-reversed) .border-glow-chamfer--a {
+  top: 16px;
+  right: -9px;
+  transform: rotate(45deg);
+}
+
+.area-cinematic-spread:not(.is-reversed) .border-glow-chamfer--b {
+  bottom: 16px;
+  left: -9px;
+  transform: rotate(45deg);
+}
+
+/* Reversed card: bevels at top-left and bottom-right */
+.area-cinematic-spread.is-reversed .border-glow-chamfer--a {
+  top: 16px;
+  left: -9px;
+  transform: rotate(-45deg);
+}
+
+.area-cinematic-spread.is-reversed .border-glow-chamfer--b {
+  bottom: 16px;
+  right: -9px;
+  transform: rotate(-45deg);
+}
+
+/* Chamfer edge accents for 26px architectural cards (.about-team-lead-inner, .theater-panel-surface) */
+.about-team-lead-inner .border-glow-chamfer,
+.theater-panel-surface .border-glow-chamfer {
+  position: absolute;
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(248, 236, 205, 0.92), rgba(222, 183, 99, 0.96), rgba(248, 236, 205, 0.92));
+  box-shadow: 0 0 10px 1px var(--glow-color-60, hsl(39deg 76% 68% / 60%));
+  pointer-events: none;
+}
+
+.about-team-lead-inner .border-glow-chamfer--a,
+.theater-panel-surface .border-glow-chamfer--a {
+  top: 12px;
+  right: -7px;
+  transform: rotate(45deg);
+}
+
+.about-team-lead-inner .border-glow-chamfer--b,
+.theater-panel-surface .border-glow-chamfer--b {
+  bottom: 12px;
+  left: -7px;
+  transform: rotate(45deg);
+}
+
+/* Light / porcelain surface variant (Sobre Nosotros portraits & Servicios stage) */
+.has-border-glow--light .border-glow-rim {
+  padding: 2px;
+}
+
+.has-border-glow--light .border-glow-mist {
+  box-shadow:
+    inset 0 0 2px 0 var(--glow-color-60, hsl(38deg 72% 48% / 60%)),
+    inset 0 0 16px 0 var(--glow-color-30, hsl(38deg 72% 48% / 30%)),
+    inset 0 0 34px 2px var(--glow-color-10, hsl(38deg 72% 48% / 10%));
+}
+
+/* Inner perimeter luminescence & warm champagne bleed along the approached edge */
+.border-glow-mist {
+  box-shadow:
+    inset 0 0 2px 0 var(--glow-color-60, hsl(39deg 76% 68% / 60%)),
+    inset 0 0 14px 0 var(--glow-color-40, hsl(39deg 76% 68% / 40%)),
+    inset 0 0 38px 2px var(--glow-color-20, hsl(39deg 76% 68% / 20%)),
+    inset 0 0 68px 4px var(--glow-color-10, hsl(39deg 76% 68% / 10%));
+  -webkit-mask-image: conic-gradient(
+    from var(--cursor-angle) at center,
+    #000 5%,
+    transparent 20%,
+    transparent 80%,
+    #000 95%
+  );
+  mask-image: conic-gradient(
+    from var(--cursor-angle) at center,
+    #000 5%,
+    transparent 20%,
+    transparent 80%,
+    #000 95%
+  );
+  opacity: clamp(
+    0,
+    calc(var(--fill-opacity, 0.24) + (var(--edge-proximity) - var(--edge-sensitivity)) / (100 - var(--edge-sensitivity)) * 0.78),
+    1
+  );
+}
+
+@media (max-width: 768px), (hover: none), (prefers-reduced-motion: reduce) {
+  .border-glow-layer {
+    display: none;
+  }
+}

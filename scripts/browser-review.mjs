@@ -83,7 +83,27 @@ try {
             await page.waitForTimeout(800);
             await page.screenshot({path:'browser-review/'+name+'-'+label+'.jpg',quality:84});
           };
+          const align=async(selector,reference)=>{
+            const delta=await page.evaluate(([sel,ref])=>{
+              const a=document.querySelector(sel).getBoundingClientRect(),b=document.querySelector(ref).getBoundingClientRect();
+              return Math.abs(a.x+a.width/2-b.x-b.width/2);
+            },[selector,reference]);
+            if(delta>4)issue('Off center '+selector+' '+delta);
+          };
+          if(route==='/'){
+            await capture(page.locator('#metodologia a.cta'),'method');
+            await align('#metodologia a.cta','#metodologia');
+          }
+          if(route==='/mtc-system/'){
+            await page.locator('.club-switch button').nth(1).click();
+            await capture(page.locator('.club-display'),'roles');
+            if(!await page.locator('#club-role-1').isVisible())issue('Role switch');
+            await capture(page.locator('.mtc-film__stage'),'ink');
+          }
           if(route==='/sobre-nosotros/'){
+            await capture(page.locator('.heritage-film video'),'heritage');
+            await capture(page.locator('.people-close'),'close');
+            await align('.people-close .cta','.people-close p');
             await capture(page.locator('.people-lead'),'joana');
             for(const [i,portrait] of (await page.locator('.people-portrait').all()).entries())
               await capture(portrait,'portrait-'+i);
@@ -118,6 +138,20 @@ try {
               await page.waitForTimeout(450);
               entry.services.push({label,changed:(await transforms()).filter((value,i)=>value!==before[i]).length});
             }
+          }
+        }
+        if(name==='desktop'&&['/','/mtc-system/'].includes(route)){
+          for(const sel of route==='/'?['footer']:['.ai-editorial']){
+            const section=page.locator(sel);
+            await section.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+            await page.waitForTimeout(1000);
+            await page.mouse.move(110,345);
+            await page.mouse.move(430,470,{steps:10});
+            entry.ink=await section.evaluate(el=>{
+              const box=el.getBoundingClientRect(),canvas=el.querySelector('.sb-fluid canvas')?.getBoundingClientRect();
+              return [box.width,box.height,canvas?.width,canvas?.height];
+            });
+            await page.screenshot({path:'browser-review/'+slug+'-splash.jpg'});
           }
         }
         if(route==='/sobre-nosotros/'&&name!=='reduced-motion'){
