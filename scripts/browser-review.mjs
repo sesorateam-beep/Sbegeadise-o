@@ -96,6 +96,8 @@ try {
           if(route==='/'){
             await capture(page.locator('#metodologia a.cta'),'method');
             await capture(page.locator('#mtc'),'club');
+            await capture(page.locator('#contacto'),'closing');
+            await capture(page.locator('#faq'),'faq');
             await capture(page.locator('#galeria .shot').nth(1),'gallery');
             const links=page.locator('.arena-services a.arena-service');
             if(await links.count()!==5)issue('Service count');
