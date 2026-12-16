@@ -129,7 +129,7 @@ try {
             await capture(film,'sphere');
             const initialTime=await film.evaluate(v=>v.currentTime);
             await page.waitForTimeout(500);
-            if(await film.evaluate(v=>v.paused||v.currentTime===initialTime))issue('Ball playback stalled');
+            if(await film.evaluate((v,start)=>v.paused||v.currentTime===start,initialTime))issue('Ball playback stalled');
             entry.sphere=await film.evaluate(v=>({width:v.videoWidth,time:v.currentTime,paused:v.paused,error:v.error?.code}));
           }
           if(!entry.sphere?.time && route==='/mtc-system/') issue('Original MTC film did not play');
