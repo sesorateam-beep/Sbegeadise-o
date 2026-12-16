@@ -10,7 +10,15 @@ const server = createServer(async (req,res) => {
     let path=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
     if(path!==root&&!path.startsWith(root+sep)){res.writeHead(403).end();return}
     if((await stat(path)).isDirectory())path=resolve(path,'index.html');
-    const data=await readFile(path);res.writeHead(200,{'Content-Type':mime[extname(path)]||'application/octet-stream'});res.end(data);
+    const data=await readFile(path);
+    if(path.endsWith('.mp4') && req.headers.range){
+      const [,start,end]=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range)||[];
+      if(start!==undefined && +start<data.length){
+        const last=end?Math.min(+end,data.length-1):data.length-1;
+        res.writeHead(206,{'Content-Type':'video/mp4','Accept-Ranges':'bytes','Content-Range':`bytes ${start}-${last}/${data.length}`,'Content-Length':last-start+1});res.end(data.subarray(+start,last+1));return;
+      }
+    }
+    res.writeHead(200,{'Content-Type':mime[extname(path)]||'application/octet-stream'});res.end(data);
   } catch { res.writeHead(404).end('Not found'); }
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -18,7 +26,7 @@ const base='http://127.0.0.1:'+server.address().port;
 const routes=['/','/servicios/','/mtc-system/','/sobre-nosotros/','/contacta/','/blog/','/blog/ia-analitica-gestion-club/','/blog/patrocinio-partner-estrategico/','/blog/profesionalizar-estructura-club/'];
 const profiles=[{name:'desktop',viewport:{width:1440,height:900},reducedMotion:'no-preference'},{name:'mobile',viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:'no-preference'},{name:'reduced-motion',viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:'reduce'}];
 await mkdir('browser-review',{recursive:true});
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,...(process.env.GITHUB_ACTIONS ? {channel:'chrome'} : {})});
 const report=[];
 try {
   for(const profile of profiles){
@@ -80,11 +88,15 @@ try {
             for(const [i,portrait] of (await page.locator('.people-portrait').all()).entries())
               await capture(portrait,'portrait-'+i);
           }
+          if(route==='/'){
+            entry.hero=await page.locator('.home-film').evaluate(v=>({width:v.videoWidth,time:v.currentTime,paused:v.paused,error:v.error?.code}));
+          }
           if(route==='/mtc-system/'){
             const film=page.locator('.mtc-film__original video');
             await capture(film,'sphere');
             entry.sphere=await film.evaluate(v=>({width:v.videoWidth,time:v.currentTime,paused:v.paused,error:v.error?.code}));
           }
+          if(!entry.sphere?.time && route==='/mtc-system/') issue('Original MTC film did not play');
           if(route==='/servicios/'){
             entry.services=[];
             for(const story of await page.locator('.story').all()){
