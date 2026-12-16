@@ -89,7 +89,12 @@ try {
               await capture(portrait,'portrait-'+i);
           }
           if(route==='/'){
-            entry.hero=await page.locator('.home-film').evaluate(v=>({width:v.videoWidth,time:v.currentTime,paused:v.paused,error:v.error?.code}));
+            const hero=page.locator('.home-film');
+            await hero.evaluate(v=>v.scrollIntoView({block:'center',behavior:'instant'}));
+            await page.waitForFunction(()=>document.querySelector('.home-film')?.currentTime>0,null,{timeout:8000});
+            entry.hero=await hero.evaluate(v=>({width:v.videoWidth,time:v.currentTime,paused:v.paused,loop:v.loop,controls:v.controls,local:v.currentSrc===location.origin+'/video-header-desktop.mp4'}));
+            if(!entry.hero.loop || entry.hero.controls || !entry.hero.local || entry.hero.paused)issue('Expected local looping home film without controls');
+            await capture(hero,'boot');
           }
           if(route==='/mtc-system/'){
             const film=page.locator('.mtc-film__original video');

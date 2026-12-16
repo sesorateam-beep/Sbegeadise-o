@@ -10,11 +10,11 @@ await Promise.all(assets.map(f=>copyFile(resolve(root,f.name),resolve(dest,f.nam
 console.log('Copied '+assets.length+' original assets');
 
 import { createHash } from 'node:crypto';
-const filmParts = resolve(root,'assets-source/home-film');
+const filmParts = resolve(root,'assets-source/header-film');
 const partNames = (await readdir(filmParts)).filter(name=>name.endsWith('.b64')).sort();
 const encoded = (await Promise.all(partNames.map(name=>readFile(resolve(filmParts,name),'utf8')))).join('');
 const film=Buffer.from(encoded,'base64');
 const gitHash=createHash('sha1').update('blob '+film.length+'\0').update(film).digest('hex');
-if(gitHash!=='242cba0656a08917ebcef18cd289b2c7857f1bbd')throw new Error('Home hero video integrity check failed');
-await writeFile(resolve(dest,'video-principal-sbegea.mp4'),film);
+if(gitHash!=='f9bdf745c95992d1a64774b1329a8a016afd30dc')throw new Error('Home hero video integrity check failed');
+await writeFile(resolve(dest,'video-header-desktop.mp4'),film);
 console.log('Verified and reconstructed original home film');
