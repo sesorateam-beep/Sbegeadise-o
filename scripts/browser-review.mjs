@@ -147,6 +147,23 @@ try {
             await page.waitForTimeout(1000);
             await page.mouse.move(110,345);
             await page.mouse.move(430,470,{steps:10});
+            if(sel==='footer'){
+              const behind=await section.evaluate(el=>{
+                const ink=el.querySelector('.sb-fluid'),content=el.querySelector('.editorial-container');
+                return ink && getComputedStyle(ink).pointerEvents==='none' && Number(getComputedStyle(ink).zIndex)<Number(getComputedStyle(content).zIndex);
+              });
+              if(!behind)issue('Splash must remain behind the form');
+              for(const id of ['nombre','club','email','mensaje']){
+                const field=page.locator('#footer-'+id);
+                await field.click({timeout:3500});
+                await field.pressSequentially('Club');
+                await field.press('Control+a');
+                await field.press('X');
+                if(await field.inputValue()!=='X')issue('Editing failed: '+id);
+                await field.fill('');
+                await field.press('Tab');
+              }
+            }
             entry.ink=await section.evaluate(el=>{
               const box=el.getBoundingClientRect(),canvas=el.querySelector('.sb-fluid canvas')?.getBoundingClientRect();
               return [box.width,box.height,canvas?.width,canvas?.height];

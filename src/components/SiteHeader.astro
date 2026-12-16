@@ -85,4 +85,9 @@ footer.site-footer img.sb-signature{width:min(270px,66vw)!important}
 body footer{position:relative;isolation:isolate}
 body .sb-fluid[data-contained]{position:absolute!important;inset:0!important;overflow:hidden;pointer-events:none!important;mix-blend-mode:screen;opacity:.78}
 footer:not(.site-footer) .sb-fluid[data-contained]{mix-blend-mode:multiply;opacity:.42}
+footer.site-footer > .sb-fluid[data-contained]{z-index:0!important}
+footer.site-footer > .sb-fluid canvas{pointer-events:none!important}
+footer.site-footer > .editorial-container{position:relative;z-index:1}
+footer.site-footer .footer-field :is(input,textarea){background-color:#101010;color:#fff;caret-color:#efd196}
+footer.site-footer .footer-field :is(input,textarea):focus{background-color:#191815}
 </style>
