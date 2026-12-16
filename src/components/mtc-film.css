@@ -21,3 +21,10 @@
 #mtc-ai-example{scroll-margin-top:110px}
 @media(max-width:700px){.mtc-film__stage{min-height:0;padding:52px 6vw 42px}.mtc-film__screen{width:88%}.mtc-film__headline .mtc-film__subhead{margin:12px 0 18px;font-size:17px}.mtc-film__headline .mtc-film__description{font-size:15px}.mtc-title-art{height:auto}.mtc-film__actions{margin-top:24px;gap:16px}}
 @media(prefers-reduced-motion:reduce){.mtc-title-art,.mtc-fluid{display:none}.mtc-title-fallback{position:static;width:auto;height:auto;clip-path:none;display:block;overflow:visible;color:#dfbd82;font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:clamp(38px,7vw,100px);line-height:1.06}.mtc-film__cta,.mtc-film__secondary{transition:none!important;transform:none!important}}
+
+/* Restore the original, uncropped cinematic sphere before the CRM screen. */
+.mtc-film__original{position:relative;z-index:2;width:min(88%,1320px);margin:0 auto clamp(30px,5vw,70px);isolation:isolate;overflow:hidden;border-radius:20px;background:#101210}
+.mtc-film__original video{display:block;width:100%;height:auto;object-fit:contain;filter:none;transform:none}
+.mtc-film__original-copy{position:absolute;inset:auto 5% 7%;font-family:'Barlow Condensed',sans-serif;font-size:clamp(28px,4.7vw,68px);font-weight:500;line-height:1.04;text-transform:uppercase;color:#fff;text-shadow:0 2px 18px #000b;pointer-events:none}
+@media(max-width:700px){.mtc-film__original{border-radius:14px}.mtc-film__original-copy{font-size:clamp(22px,6vw,34px)}}
+@media(prefers-reduced-motion:reduce){.mtc-film__original video{animation:none}}

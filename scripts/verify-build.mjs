@@ -18,5 +18,5 @@ if (about.includes('data-team-collage')) throw new Error('Duplicate team portrai
 for (const name of ['joana','cayetano','santi','cristopher','alex']) if (about.split('src="/team-'+name+'.webp"').length !== 2) throw new Error('Team portrait should appear once: '+name);
 if (about.includes('data-team-pass')) throw new Error('Accreditation should not appear in the team hero');
 const mtc = readFileSync('dist/mtc-system/index.html','utf8');
-for (const marker of ['animacion-ia-esfera-2.mp4','mtc-crm-onboarding-04.png','mtc-film']) if(!mtc.includes(marker)) throw new Error('Missing MTC media '+marker);
+for (const marker of ['animacion-ia-esfera-2.mp4','mtc-crm-onboarding-04.png','mtc-film','data-original-mtc-film','ambient-loop-video']) if(!mtc.includes(marker)) throw new Error('Missing MTC media '+marker);
 console.log('9 routes, original fragments and curated assets checked. Browser tests still required.');

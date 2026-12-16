@@ -6,6 +6,7 @@ import SplashCursor from './SplashCursor.jsx';
 export default function MtcFilm() {
   const section = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
+  const originalFilm = useRef<HTMLVideoElement>(null);
   const [splash, setSplash] = useState(false);
   useEffect(() => {
     const mq=window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
@@ -38,6 +39,16 @@ export default function MtcFilm() {
     }, el);
     return () => { observer.disconnect(); film.pause(); context.revert(); document.removeEventListener('visibilitychange', refresh); reduced.removeEventListener('change', refresh); };
   }, []);
+  useEffect(() => {
+    const film=originalFilm.current;if(!film)return;
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+    let visible=false;
+    const sync=()=>{if(visible&&!reduced.matches&&!document.hidden)void film.play().catch(()=>{});else film.pause()};
+    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()},{threshold:.1});
+    observer.observe(film);sync();
+    reduced.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);
+    return()=>{observer.disconnect();film.pause();reduced.removeEventListener('change',sync);document.removeEventListener('visibilitychange',sync)};
+  },[]);
   return <section className="mtc-film" ref={section} aria-label="Pregunta al club">
     {splash && <SplashCursor contained={true} colors={['#9b783e','#d4ad61','#f1d9a1']} rainbow={false} colorSpeed={.65} intensity={.6} size={.74} force={.7} swirl={3.5} trail={1.25} momentum={.9} glow={.12} shading={.75} quality="medium" clickSplash={false} intro={false} theme="dark" zIndex={1} className="mtc-fluid"/>}
     <div className="mtc-film__stage">
@@ -60,6 +71,10 @@ export default function MtcFilm() {
         <p className="mtc-film__description">Una inteligencia avanzada integrada dentro de MTC System, diseñada para convertir información dispersa en respuestas y acciones útiles sin complicar el trabajo del equipo.</p>
         <div className="mtc-film__actions"><a className="mtc-film__cta" href="/contacta/">Solicitar demo <span aria-hidden="true">↗</span></a><a className="mtc-film__secondary" href="#mtc-ai-example">Ver un ejemplo <span aria-hidden="true">↓</span></a></div>
       </div>
+    </div>
+    <div className="mtc-film__original" data-original-mtc-film>
+      <video ref={originalFilm} className="ambient-loop-video" src="/animacion-ia-esfera-2.mp4" autoPlay muted loop playsInline preload="metadata" aria-label="Animación original de la inteligencia artificial de MTC System"/>
+      <div className="mtc-film__original-copy" aria-hidden="true">Potente por dentro<br/>Natural al utilizarla</div>
     </div>
     <figure className="mtc-film__screen"><img src="/mtc-crm-onboarding-04.png" alt="Imagen de la interfaz de MTC System con su asistente" loading="lazy" decoding="async" /><figcaption>Interfaz de MTC System</figcaption></figure>
   </section>;

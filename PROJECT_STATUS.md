@@ -35,3 +35,6 @@ Updated: 2026-12-15. Baseline: `astro-lanyard-preview` at `66a30724dc541216b8f64
 
 ## 2026-12-16 — Navigation, team and interaction corrections
 - Identical five navigation links on desktop/mobile, desktop no dropdown, mobile only hamburger. Shared gold CTA treatment and centered/right alignment. Real original gold isotipo as About watermark. Restored old team grid, uniform white photo surrounds, retained original photos and dark Joana feature. Removed crest hint text, independent animation loop and drag refresh; added motion assertion. Services restored scroll motion to transitions, headings, photos and items without clipping text. Pending browser validation; no deployment initiated.
+
+## 2026-12-16 — Restore original MTC film
+- Restored the standalone original video from the legacy MTC page, `animacion-ia-esfera-2.mp4`, between the AI headline/actions and the CRM screenshot; keep title texture and splash intact. Video retains intrinsic aspect ratio. Added explicit build marker to prevent accidental removal. No unrelated changes in this commit. Visual confirmation pending.
