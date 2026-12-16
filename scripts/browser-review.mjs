@@ -97,6 +97,8 @@ try {
             await capture(page.locator('#metodologia a.cta'),'method');
             await capture(page.locator('#mtc'),'club');
             await capture(page.locator('#contacto'),'closing');
+            if(await page.locator('#mtc .mtc-action').count()||await page.locator('#contacto a[href="/mtc-system/"]').count()!==1)issue('Product CTA placement');
+            await align('#contacto .mtc-action','#contacto');
             await capture(page.locator('#faq'),'faq');
             const scenes=page.locator('#galeria .shot');
             for(let i=0;i<3;i++)await capture(scenes.nth(i),'gallery'+i);
