@@ -86,9 +86,14 @@ mm.add('(prefers-reduced-motion: no-preference)',()=>{
   const measure=()=>{width=orbit.clientWidth;height=orbit.clientHeight};
   const trigger=ScrollTrigger.create({trigger:orbit,start:'top bottom',end:'bottom top',onUpdate:self=>{scrollForce=gsap.utils.clamp(-.018,.018,self.getVelocity()*.000006)}});
   const toggleMotion=()=>{manual=!manual;if(motionButton){motionButton.setAttribute('aria-pressed',String(manual));motionButton.textContent=manual?'Reanudar movimiento':'Detener movimiento'}};
-  const down=(e:PointerEvent)=>{if(e.button!==0)return;pointer=e.pointerId;startX=lastX=e.clientX;startY=e.clientY;lastT=performance.now();drag=false;speed=0;focusTarget=null};
+  const down=(e:PointerEvent)=>{if(e.button!==0||pointer!==null||!e.isPrimary)return;pointer=e.pointerId;startX=lastX=e.clientX;startY=e.clientY;lastT=performance.now();drag=false;speed=0;focusTarget=null};
   const move=(e:PointerEvent)=>{if(pointer!==e.pointerId)return;const dxTotal=e.clientX-startX,dy=e.clientY-startY;if(!drag){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dxTotal)){pointer=null;return}if(Math.abs(dxTotal)<8)return;drag=true;orbit.setPointerCapture(e.pointerId);orbit.classList.add('is-touching')}const now=performance.now();const dx=e.clientX-lastX;const delta=dx/Math.max(260,width)*3.1;angle+=delta;speed=gsap.utils.clamp(-.085,.085,delta/Math.max(8,now-lastT)*16.67);lastX=e.clientX;lastT=now;tick(1)};
   const up=(e:PointerEvent)=>{if(pointer!==e.pointerId)return;if(drag){suppressReviewUntil=performance.now()+350;if(performance.now()-lastT>100)speed=0}if(orbit.hasPointerCapture(e.pointerId))orbit.releasePointerCapture(e.pointerId);pointer=null;drag=false;orbit.classList.remove('is-touching')};
+  const resetPointer=()=>{pointer=null;drag=false;speed=0;orbit.classList.remove('is-touching')};
+  const lost=(e:PointerEvent)=>{if(e.target===orbit&&pointer===e.pointerId)resetPointer()};
+  window.addEventListener('pointerup',up);
+  window.addEventListener('blur',resetPointer);
+  orbit.addEventListener('lostpointercapture',lost);
   const focus=(e:FocusEvent)=>{const idx=cards.indexOf(e.target as HTMLElement);if(idx<0||pointer!==null)return;const wanted=Math.PI/2-idx*Math.PI*2/cards.length;focusTarget=angle+Math.atan2(Math.sin(wanted-angle),Math.cos(wanted-angle))};
   const tick=(dt=1)=>{
     if(!width||!height)return;
@@ -114,7 +119,7 @@ mm.add('(prefers-reduced-motion: no-preference)',()=>{
   frameId=requestAnimationFrame(frame);
   motionButton?.addEventListener('click',toggleMotion);
   orbit.addEventListener('pointerdown',down,{passive:true});orbit.addEventListener('pointermove',move,{passive:true});orbit.addEventListener('pointerup',up);orbit.addEventListener('pointercancel',up);orbit.addEventListener('focusin',focus);
-  return ()=>{trigger.kill();resize.disconnect();cancelAnimationFrame(frameId);motionButton?.removeEventListener('click',toggleMotion);orbit.removeEventListener('pointerdown',down);orbit.removeEventListener('pointermove',move);orbit.removeEventListener('pointerup',up);orbit.removeEventListener('pointercancel',up);orbit.removeEventListener('focusin',focus);orbit.classList.remove('is-orbital');cards.forEach(card=>{card.removeAttribute('style')})};
+  return ()=>{window.removeEventListener('pointerup',up);window.removeEventListener('blur',resetPointer);orbit.removeEventListener('lostpointercapture',lost);trigger.kill();resize.disconnect();cancelAnimationFrame(frameId);motionButton?.removeEventListener('click',toggleMotion);orbit.removeEventListener('pointerdown',down);orbit.removeEventListener('pointermove',move);orbit.removeEventListener('pointerup',up);orbit.removeEventListener('pointercancel',up);orbit.removeEventListener('focusin',focus);orbit.classList.remove('is-orbital');cards.forEach(card=>{card.removeAttribute('style')})};
 });
 document.querySelectorAll<HTMLButtonElement>('[data-review]').forEach(button=>{
  const dialog=document.querySelector<HTMLDialogElement>('[data-review-dialog="'+button.dataset.review+'"]');if(!dialog)return;

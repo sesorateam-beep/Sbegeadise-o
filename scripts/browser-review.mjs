@@ -129,6 +129,24 @@ try {
           const position=()=>orbit.locator('[data-orbit-card]').first().evaluate(el=>el.style.getPropertyValue('--orbit-x'));
           const before=await position();await page.waitForTimeout(850);const after=await position();
           if(!before||before===after)issue('Crest orbit did not animate');
+          const card=orbit.locator('[data-orbit-card]').first();
+          const point=()=>card.evaluate(el=>{const r=el.getBoundingClientRect();return [r.x,r.y]});
+          const a=await point();
+          await page.waitForTimeout(600);
+          const b=await point();
+          entry.crestTravel=Math.hypot(b[0]-a[0],b[1]-a[1]);
+          if(entry.crestTravel<2)issue('Crests did not move on screen');
+          if(name==='desktop'){
+            const box=await orbit.boundingBox();
+            await page.mouse.move(box.x+box.width*.5,Math.min(box.y+box.height*.5,800));
+            await page.mouse.down();
+            await page.mouse.move(box.x+box.width*.65,Math.min(box.y+box.height*.5,800),{steps:8});
+            await page.mouse.up();
+            await page.mouse.move(1,1);
+            const released=await position();
+            await page.waitForTimeout(700);
+            if(released===await position())issue('Crest orbit stalled after release');
+          }
         }
         const broken=await page.evaluate(()=>[...document.images].filter(i=>i.complete&&i.naturalWidth===0&&i.getAttribute('src')).map(i=>i.getAttribute('src')).filter(x=>!x.startsWith('data:')));
         for(const src of broken)issue('Broken image: '+src);
