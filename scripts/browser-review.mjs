@@ -107,12 +107,11 @@ try {
             await capture(page.locator('#contacto'),'closing');
             if(await page.locator('#mtc .mtc-action').count()||await page.locator('#contacto a[href="/mtc-system/"]').count()!==1)issue('Product CTA placement');
             await align('#contacto .mtc-action','#contacto');
-            await capture(page.locator('.home-people'),'home-people');
-            if(!await page.locator('.home-people img').evaluate(i=>i.complete&&i.naturalWidth>0))issue('Home team portrait');
+            if(await page.locator('.home-people').count())issue('Duplicate team section on home');
             if(!await page.locator('#mtc').evaluate(e=>e.style.getPropertyValue('--cinema-progress')!==''))issue('MTC cinematic scroll');
             await capture(page.locator('#faq'),'faq');
             const scenes=page.locator('#galeria .shot');
-            for(let i=0;i<3;i++)await capture(scenes.nth(i),'gallery'+i);
+            for(let i=0;i<3;i++){await capture(scenes.nth(i),'gallery'+i);if(await scenes.nth(i).locator('picture').evaluate(e=>getComputedStyle(e).clipPath)!=='none')issue('Gallery frame clipping '+i);}
             if(name==='desktop'){
               await scenes.nth(2).locator('picture').hover();
               await page.waitForTimeout(900);
