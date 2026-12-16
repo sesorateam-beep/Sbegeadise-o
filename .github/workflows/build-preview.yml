@@ -32,6 +32,26 @@ jobs:
         run: |
           mkdir -p browser-review
           npm audit --omit=dev --json > browser-review/npm-audit-production.json || true
+      - name: Identify original published hero and candidate film frames
+        continue-on-error: true
+        run: |
+          mkdir -p browser-review/film-identification
+          python - <<'PY'
+          import urllib.request, re
+          try:
+              html=urllib.request.urlopen('https://sbegeaweb.netlify.app/',timeout=20).read().decode('utf-8','replace')
+              print('LIVE HERO VIDEO TAGS',re.findall(r'<(?:video|source)\\b[^>]*>',html,re.I)[:15])
+          except Exception as e:
+              print('LIVE SOURCE UNAVAILABLE',e)
+          PY
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg
+          for name in video-home video-principal-1 video-principal-sbegea video-seccion; do
+            if curl -fsSL --max-time 40 "https://raw.githubusercontent.com/crisgan88fibbo/web-mejora-tu-club/main/public/assets/$name.mp4" -o "/tmp/$name.mp4"; then
+              ffmpeg -loglevel error -y -ss 0.1 -i "/tmp/$name.mp4" -frames:v 1 -vf 'scale=320:-2' "browser-review/film-identification/$name.jpg" || continue
+              echo "FIRST_FRAME $name $(base64 -w0 browser-review/film-identification/$name.jpg)"
+              ffprobe -v error -show_entries format=duration -of default=nw=1 "/tmp/$name.mp4" || true
+            fi
+          done
       - name: Install browser test runner
         run: |
           npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.55.0

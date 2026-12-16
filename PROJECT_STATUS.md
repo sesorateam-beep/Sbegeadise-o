@@ -29,3 +29,6 @@ Updated: 2026-12-15. Baseline: `astro-lanyard-preview` at `66a30724dc541216b8f64
 
 ## 2026-12-16 — Editorial design revision
 - Home methodology CTA centered. Services: background-only transition wipes with intact headings, calmer type and spacing, distinct hover responses on each service. About: removed duplicate hero portraits, dark Joana feature, two-column portrait cards with white/champagne/grey palettes, original photographs intact. Updated build assertion to require each portrait once. Source comparison against old About page performed. Pending compilation and visual approval; no production deployment.
+
+## 2026-12-16 — MTC / Blog phase
+- Full-width MTC film section, contained splash on section, unified gold lettering and retained film texture, demo/contact actions and product screen underneath. Blog photo hero reuses existing home photograph; temporary duplicate until actual boot-opening film is identified. Added CI diagnostic to read live hero source and sample candidate first frames. No unverified film inserted.
