@@ -68,7 +68,7 @@ export default function MtcFilm() {
         </h3>
         <p className="mtc-film__subhead">Obtén contexto y actúa</p>
         <p className="mtc-film__description">Una inteligencia avanzada integrada dentro de MTC System, diseñada para convertir información dispersa en respuestas y acciones útiles sin complicar el trabajo del equipo.</p>
-        <div className="mtc-film__actions"><a className="mtc-film__cta" href="/contacta/">Solicitar demo <span aria-hidden="true">↗</span></a><a className="mtc-film__secondary" href="#mtc-balon">Ver el vídeo <span aria-hidden="true">↓</span></a></div>
+        <div className="mtc-film__actions"><a className="mtc-film__cta" href="/contacta/?tema=mtc#escribenos">Solicitar demo <span aria-hidden="true">↗</span></a></div>
       </div>
     </div>
     <div id="mtc-balon" style={{scrollMarginTop:"90px"}} className="mtc-film__original" data-original-mtc-film>

@@ -68,6 +68,14 @@ try {
         await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
         await page.waitForTimeout(650);
         if(name!=='reduced-motion')await page.screenshot({path:'browser-review/'+name+'-'+slug+'-top.png',timeout:15000});
+        if(route==='/'){
+          await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo({top:430,behavior:'instant'})});
+          await page.waitForTimeout(600);
+          if(await page.locator('header.floating-nav').evaluate(n=>n.getBoundingClientRect().bottom>0))issue('Nav visible going down');
+          await page.evaluate(()=>window.scrollTo({top:260,behavior:'instant'}));
+          await page.waitForTimeout(600);
+          if(await page.locator('header.floating-nav').evaluate(n=>n.getBoundingClientRect().top<0))issue('Nav hidden going up');
+        }
         // Scroll gradually to exercise IntersectionObserver, lazy loading and scroll-driven effects.
         let maxOverflow=0;
         for(let y=0,steps=0;steps<55;y+=Math.round(options.viewport.height*.8),steps++){
@@ -117,9 +125,20 @@ try {
             await align('#metodologia a.cta','#metodologia');
           }
           if(route==='/mtc-system/'){
-            await page.locator('.club-switch button').nth(1).click();
-            await capture(page.locator('.club-display'),'roles');
-            if(!await page.locator('#club-role-1').isVisible())issue('Role switch');
+            const beats=page.locator('.away-copy article');
+            for(const i of [0,2]){
+              await capture(beats.nth(i),'role'+i);
+              if(!await beats.nth(i).evaluate(e=>e.classList.contains('current')))issue('Role timeline '+i);
+            }
+            for(const id of ['module-1','plan-2']){
+              await page.locator('[aria-controls="'+id+'"]').click({timeout:4000});
+              await capture(page.locator('#'+id),id);
+              if(!await page.locator('#'+id).isVisible())issue('Missing '+id);
+            }
+            const action=page.locator('.next-actions summary').nth(1);
+            if(name==='desktop')await action.hover();else await action.click();
+            await capture(page.locator('.ai-demo'),'next');
+            if(!await page.locator('.next-actions details').nth(1).evaluate(d=>d.open))issue('Inscription action');
             await capture(page.locator('.mtc-film__stage'),'ink');
           }
           if(route==='/contacta/'&&name==='desktop'){

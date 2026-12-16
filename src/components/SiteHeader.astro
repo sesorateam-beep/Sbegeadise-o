@@ -24,10 +24,23 @@ if(nav){
     const m=color.match(/[\d.]+/g);if(!m||m.length<3||Number(m[3]??1)<.45)return null;
     const [r,g,b]=m.map(Number);return .2126*r+.7152*g+.0722*b>145;
   };
+  let lastY=Math.max(0,scrollY),travel=0;
+  const showBar=()=>{delete nav.dataset.away;travel=0};
+  nav.addEventListener('focusin',showBar);
+  window.addEventListener('pageshow',()=>{lastY=Math.max(0,scrollY);showBar()});
   const update=()=>{
     pending=false;
+    const pos=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight));
+    const delta=pos-lastY;
+    lastY=pos;
+    if(pos<72||nav.querySelector('[aria-expanded="true"],:focus-visible'))showBar();
+    else if(delta){
+      travel=travel*delta<0?delta:travel+delta;
+      if(travel>23){nav.dataset.away='true';travel=0}
+      if(travel< -8)showBar();
+    }
     const r=nav.getBoundingClientRect();
-    const x=Math.min(innerWidth-2,r.left+r.width*.5),y=Math.min(innerHeight-2,r.top+r.height*.5);
+    const x=Math.min(innerWidth-2,r.left+r.width*.5),y=Math.min(innerHeight-2,nav.offsetTop+r.height*.5);
     const behind=document.elementsFromPoint(x,y).find(el=>!nav.contains(el)&&el!==nav&&el!==document.documentElement&&el!==document.body);
     const section=behind?.closest('section, footer, [data-nav-tone]');
     const forced=section?.getAttribute('data-nav-tone');
@@ -111,4 +124,7 @@ header.floating-nav:not([data-tone="light"]) nav.nav-pill a:is(:hover,[aria-curr
  header.floating-nav button.menu-trigger b{width:20px;background:#fff}
  header.floating-nav[data-tone="light"] button.menu-trigger b{background:#171915}
 }
+body header.floating-nav{transition:translate .34s cubic-bezier(.22,.7,.2,1),background-color .3s,box-shadow .3s}
+body header.floating-nav[data-away="true"]:not(:has([aria-expanded="true"],:focus-visible)){translate:0 calc(-100% - 45px);pointer-events:none}
+@media(prefers-reduced-motion:reduce){body header.floating-nav{transition:none!important}}
 </style>
