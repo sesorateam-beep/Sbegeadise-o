@@ -91,7 +91,12 @@ try {
           if(route==='/'){
             const hero=page.locator('.home-film');
             await hero.evaluate(v=>v.scrollIntoView({block:'center',behavior:'instant'}));
-            await page.waitForFunction(()=>document.querySelector('.home-film')?.currentTime>0,null,{timeout:8000});
+            await page.waitForFunction(()=>{
+              const v=document.querySelector('.home-film');
+              return v && !v.paused && v.readyState>=2 && v.classList.contains('is-playing');
+            },null,{timeout:8000});
+            const start=await hero.evaluate(v=>v.currentTime);
+            await page.waitForFunction(t=>document.querySelector('.home-film').currentTime!==t,start,{timeout:5000});
             entry.hero=await hero.evaluate(v=>({width:v.videoWidth,time:v.currentTime,paused:v.paused,loop:v.loop,controls:v.controls,local:v.currentSrc===location.origin+'/video-header-desktop.mp4'}));
             if(!entry.hero.loop || entry.hero.controls || !entry.hero.local || entry.hero.paused)issue('Expected local looping home film without controls');
             await capture(hero,'boot');
