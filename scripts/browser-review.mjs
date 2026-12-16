@@ -111,7 +111,7 @@ try {
             if(!await page.locator('#mtc').evaluate(e=>e.style.getPropertyValue('--cinema-progress')!==''))issue('MTC cinematic scroll');
             await capture(page.locator('#faq'),'faq');
             const scenes=page.locator('#galeria .shot');
-            for(let i=0;i<3;i++){await capture(scenes.nth(i),'gallery'+i);if(await scenes.nth(i).locator('picture').evaluate(e=>getComputedStyle(e).clipPath)!=='none')issue('Gallery frame clipping '+i);}
+            for(let i=0;i<3;i++){await capture(scenes.nth(i),'gallery'+i);if(await scenes.nth(i).locator('picture').evaluate(e=>getComputedStyle(e).clipPath)!=='none')issue('Gallery frame clipping '+i);if(!await scenes.nth(i).evaluate(e=>e.classList.contains('gallery-arrived')))issue('Gallery reveal '+i);}
             if(name==='desktop'){
               await scenes.nth(2).locator('picture').hover();
               await page.waitForTimeout(900);
