@@ -69,6 +69,35 @@ try {
         entry.maxHorizontalOverflow=maxOverflow;
         if(maxOverflow>3)issue('Horizontal overflow: '+maxOverflow+'px');
         await page.evaluate(async()=>{for(const img of document.images)img.loading='eager';await Promise.race([Promise.allSettled([...document.images].map(img=>img.decode())),new Promise(r=>setTimeout(r,3500))])});
+        if(name!=='reduced-motion'){
+          const capture=async (target,label)=>{
+            await target.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+            await page.waitForTimeout(800);
+            await page.screenshot({path:'browser-review/'+name+'-'+label+'.jpg',quality:84});
+          };
+          if(route==='/sobre-nosotros/'){
+            await capture(page.locator('.people-lead'),'joana');
+            for(const [i,portrait] of (await page.locator('.people-portrait').all()).entries())
+              await capture(portrait,'portrait-'+i);
+          }
+          if(route==='/mtc-system/'){
+            const film=page.locator('.mtc-film__original video');
+            await capture(film,'sphere');
+            entry.sphere=await film.evaluate(v=>({width:v.videoWidth,time:v.currentTime,paused:v.paused,error:v.error?.code}));
+          }
+          if(route==='/servicios/'){
+            entry.services=[];
+            for(const story of await page.locator('.story').all()){
+              const label=await story.evaluate(el=>el.classList[1]);
+              await capture(story,label);
+              const transforms=()=>story.evaluate(el=>Array.from(el.querySelectorAll('*'),node=>getComputedStyle(node).transform));
+              const before=await transforms();
+              await page.evaluate(()=>scrollBy({top:innerHeight*.28,behavior:'instant'}));
+              await page.waitForTimeout(450);
+              entry.services.push({label,changed:(await transforms()).filter((value,i)=>value!==before[i]).length});
+            }
+          }
+        }
         if(route==='/sobre-nosotros/'&&name!=='reduced-motion'){
           const orbit=page.locator('[data-crest-orbit]');
           await orbit.scrollIntoViewIfNeeded();
