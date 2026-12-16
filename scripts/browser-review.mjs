@@ -96,6 +96,12 @@ try {
           if(route==='/'){
             await capture(page.locator('#metodologia a.cta'),'method');
             await capture(page.locator('#mtc'),'club');
+            const links=page.locator('.arena-services a.arena-service');
+            if(await links.count()!==5)issue('Service count');
+            for(let i=0;i<5;i++)if(await links.nth(i).getAttribute('href')!=='/servicios/#servicio-'+(i+1))issue('Service destination');
+            await capture(links.nth(1),'serviceLinks');
+            await capture(page.locator('.method-route'),'progress');
+            if(await page.locator('#blog .cta').count())issue('Duplicate blog action');
             if(await page.locator('video[data-emblem]').count())issue('Duplicate logo video on Home');
             await align('#metodologia a.cta','#metodologia');
           }
@@ -104,6 +110,13 @@ try {
             await capture(page.locator('.club-display'),'roles');
             if(!await page.locator('#club-role-1').isVisible())issue('Role switch');
             await capture(page.locator('.mtc-film__stage'),'ink');
+          }
+          if(route==='/contacta/'&&name==='desktop'){
+            const mark=page.locator('.contact-hero .hero-mark');
+            await mark.hover({timeout:4000});
+            await page.waitForTimeout(800);
+            if(await mark.evaluate(el=>Number(getComputedStyle(el).opacity)<.95))issue('Contact mark hover');
+            await page.screenshot({path:'browser-review/contact-gold.jpg'});
           }
           if(route==='/sobre-nosotros/'){
             await capture(page.locator('.people-intro .heritage-film video'),'heritage');
