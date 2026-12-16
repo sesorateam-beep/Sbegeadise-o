@@ -92,6 +92,8 @@ try {
           };
           if(route==='/'){
             await capture(page.locator('#metodologia a.cta'),'method');
+            await capture(page.locator('#mtc'),'club');
+            if(await page.locator('video[data-emblem]').count())issue('Duplicate logo video on Home');
             await align('#metodologia a.cta','#metodologia');
           }
           if(route==='/mtc-system/'){
@@ -101,7 +103,8 @@ try {
             await capture(page.locator('.mtc-film__stage'),'ink');
           }
           if(route==='/sobre-nosotros/'){
-            await capture(page.locator('.heritage-film video'),'heritage');
+            await capture(page.locator('.people-intro .heritage-film video'),'heritage');
+            if(await page.locator('.heritage-film video').evaluate(v=>v.paused||v.currentTime===0))issue('Logo playback stalled');
             await capture(page.locator('.people-close'),'close');
             await align('.people-close .cta','.people-close p');
             await capture(page.locator('.people-lead'),'joana');
@@ -124,6 +127,9 @@ try {
           if(route==='/mtc-system/'){
             const film=page.locator('.mtc-film__original video');
             await capture(film,'sphere');
+            const initialTime=await film.evaluate(v=>v.currentTime);
+            await page.waitForTimeout(500);
+            if(await film.evaluate(v=>v.paused||v.currentTime===initialTime))issue('Ball playback stalled');
             entry.sphere=await film.evaluate(v=>({width:v.videoWidth,time:v.currentTime,paused:v.paused,error:v.error?.code}));
           }
           if(!entry.sphere?.time && route==='/mtc-system/') issue('Original MTC film did not play');

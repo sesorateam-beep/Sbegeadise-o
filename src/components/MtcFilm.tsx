@@ -38,11 +38,16 @@ export default function MtcFilm() {
     const film=originalFilm.current;if(!film)return;
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
     let visible=false;
-    const sync=()=>{if(visible&&!reduced.matches&&!document.hidden)void film.play().catch(()=>{});else film.pause()};
+    const sync=()=>{
+      if(!visible||reduced.matches||document.hidden){film.pause();return}
+      film.muted=true;
+      if(film.paused)void film.play().catch(()=>{});
+    };
+    film.addEventListener('canplay',sync);
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()},{threshold:.1});
     observer.observe(film);sync();
     reduced.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);
-    return()=>{observer.disconnect();film.pause();reduced.removeEventListener('change',sync);document.removeEventListener('visibilitychange',sync)};
+    return()=>{film.removeEventListener("canplay",sync);observer.disconnect();film.pause();reduced.removeEventListener('change',sync);document.removeEventListener('visibilitychange',sync)};
   },[]);
   return <section className="mtc-film" ref={section} aria-label="Pregunta al club">
     <div className="mtc-film__stage">
@@ -63,11 +68,11 @@ export default function MtcFilm() {
         </h3>
         <p className="mtc-film__subhead">Obtén contexto y actúa</p>
         <p className="mtc-film__description">Una inteligencia avanzada integrada dentro de MTC System, diseñada para convertir información dispersa en respuestas y acciones útiles sin complicar el trabajo del equipo.</p>
-        <div className="mtc-film__actions"><a className="mtc-film__cta" href="/contacta/">Solicitar demo <span aria-hidden="true">↗</span></a><a className="mtc-film__secondary" href="#mtc-ai-example">Ver un ejemplo <span aria-hidden="true">↓</span></a></div>
+        <div className="mtc-film__actions"><a className="mtc-film__cta" href="/contacta/">Solicitar demo <span aria-hidden="true">↗</span></a><a className="mtc-film__secondary" href="#mtc-balon">Ver el vídeo <span aria-hidden="true">↓</span></a></div>
       </div>
     </div>
-    <div className="mtc-film__original" data-original-mtc-film>
-      <video ref={originalFilm} className="ambient-loop-video" src="/animacion-ia-esfera-2.mp4" autoPlay muted loop playsInline preload="metadata" aria-label="Animación original de la inteligencia artificial de MTC System"/>
+    <div id="mtc-balon" style={{scrollMarginTop:"90px"}} className="mtc-film__original" data-original-mtc-film>
+      <video ref={originalFilm} width="1280" height="720" poster="/mtc-ball.webp" className="ambient-loop-video" src="/animacion-ia-esfera-2.mp4" autoPlay muted loop playsInline preload="metadata" aria-label="Animación original de la inteligencia artificial de MTC System"/>
       <div className="mtc-film__original-copy" aria-hidden="true">Potente por dentro<br/>Natural al utilizarla</div>
     </div>
 
