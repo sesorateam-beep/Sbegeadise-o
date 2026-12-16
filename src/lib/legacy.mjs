@@ -18,8 +18,9 @@ function originalHeaderFor(active) {
   return active ? sharedHeader.replaceAll('href="'+active+'"','href="'+active+'" aria-current="page"') : sharedHeader;
 }
 export function headerFor(active) {
-  const header = originalHeaderFor(active === '/sobre-nosotros/' ? '' : active).replaceAll('href="/#nosotros"','href="/sobre-nosotros/"');
-  return active === '/sobre-nosotros/' ? header.replaceAll('href="/sobre-nosotros/"','href="/sobre-nosotros/" aria-current="page"') : header;
+  const links=[['/sobre-nosotros/','Nosotros'],['/servicios/','Servicios'],['/mtc-system/','MTC System'],['/blog/','Blog'],['/contacta/','Contacta']];
+  const items=links.map(([href,label])=>'<a href="'+href+'"'+(active===href?' aria-current="page"':'')+'>'+label+'</a>').join('');
+  return sharedHeader.replace(/(<nav class="nav-pill"[^>]*>)[\s\S]*?(<\/nav>)/,'$1'+items+'$2').replace(/(<div id="menu-panel"[^>]*>)[\s\S]*?(<\/div>)/,'$1'+items+'$2');
 }
 export function getPage(slug) {
   const page = parse(slug);

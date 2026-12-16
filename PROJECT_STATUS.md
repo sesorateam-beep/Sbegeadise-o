@@ -32,3 +32,6 @@ Updated: 2026-12-15. Baseline: `astro-lanyard-preview` at `66a30724dc541216b8f64
 
 ## 2026-12-16 — MTC / Blog phase
 - Full-width MTC film section, contained splash on section, unified gold lettering and retained film texture, demo/contact actions and product screen underneath. Blog photo hero reuses existing home photograph; temporary duplicate until actual boot-opening film is identified. Added CI diagnostic to read live hero source and sample candidate first frames. No unverified film inserted.
+
+## 2026-12-16 — Navigation, team and interaction corrections
+- Identical five navigation links on desktop/mobile, desktop no dropdown, mobile only hamburger. Shared gold CTA treatment and centered/right alignment. Real original gold isotipo as About watermark. Restored old team grid, uniform white photo surrounds, retained original photos and dark Joana feature. Removed crest hint text, independent animation loop and drag refresh; added motion assertion. Services restored scroll motion to transitions, headings, photos and items without clipping text. Pending browser validation; no deployment initiated.

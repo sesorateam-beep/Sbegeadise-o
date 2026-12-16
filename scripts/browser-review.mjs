@@ -42,6 +42,11 @@ try {
         if(!entry.initial.main)warn('Missing main landmark');
         if(!entry.initial.title)issue('Missing page title');
         const menu=page.locator('.menu-trigger').first();
+        const navLinks=await page.locator('.nav-pill a').evaluateAll(nodes=>nodes.map(a=>[a.getAttribute('href'),a.textContent.trim()]));
+        const panelLinks=await page.locator('#menu-panel a').evaluateAll(nodes=>nodes.map(a=>[a.getAttribute('href'),a.textContent.trim()]));
+        if(JSON.stringify(navLinks)!==JSON.stringify(panelLinks)||navLinks.length!==5)issue('Desktop and mobile navigation differ');
+        if(name==='desktop'&&await menu.isVisible())issue('Desktop menu toggle should be hidden');
+        if(name!=='desktop'&&!(await menu.isVisible()))issue('Mobile menu toggle should be visible');
         if(await menu.isVisible()){
           await menu.click();
           if(await menu.getAttribute('aria-expanded')!=='true')warn('Menu does not expose open state');
@@ -64,6 +69,16 @@ try {
         entry.maxHorizontalOverflow=maxOverflow;
         if(maxOverflow>3)issue('Horizontal overflow: '+maxOverflow+'px');
         await page.evaluate(async()=>{for(const img of document.images)img.loading='eager';await Promise.race([Promise.allSettled([...document.images].map(img=>img.decode())),new Promise(r=>setTimeout(r,3500))])});
+        if(route==='/sobre-nosotros/'&&name!=='reduced-motion'){
+          const orbit=page.locator('[data-crest-orbit]');
+          await orbit.scrollIntoViewIfNeeded();
+          await page.mouse.move(1,1);
+          await page.evaluate(()=>document.activeElement?.blur?.());
+          await page.waitForTimeout(500);
+          const position=()=>orbit.locator('[data-orbit-card]').first().evaluate(el=>el.style.getPropertyValue('--orbit-x'));
+          const before=await position();await page.waitForTimeout(850);const after=await position();
+          if(!before||before===after)issue('Crest orbit did not animate');
+        }
         const broken=await page.evaluate(()=>[...document.images].filter(i=>i.complete&&i.naturalWidth===0&&i.getAttribute('src')).map(i=>i.getAttribute('src')).filter(x=>!x.startsWith('data:')));
         for(const src of broken)issue('Broken image: '+src);
         if(name!=='reduced-motion'){
