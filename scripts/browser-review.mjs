@@ -98,7 +98,13 @@ try {
             await capture(page.locator('#mtc'),'club');
             await capture(page.locator('#contacto'),'closing');
             await capture(page.locator('#faq'),'faq');
-            await capture(page.locator('#galeria .shot').nth(1),'gallery');
+            const scenes=page.locator('#galeria .shot');
+            for(let i=0;i<3;i++)await capture(scenes.nth(i),'gallery'+i);
+            if(name==='desktop'){
+              await scenes.nth(2).locator('picture').hover();
+              await page.waitForTimeout(900);
+              await page.screenshot({path:'browser-review/gallery-hover.jpg'});
+            }
             const links=page.locator('.arena-services a.arena-service');
             if(await links.count()!==5)issue('Service count');
             for(let i=0;i<5;i++)if(await links.nth(i).getAttribute('href')!=='/servicios/#servicio-'+(i+1))issue('Service destination');
