@@ -131,9 +131,10 @@ try {
               const scene=scenes.nth(i);
               await capture(scene,'product-tour'+i);
               if(!await scene.evaluate(e=>e.classList.contains('in-view')))issue('Product tour reveal '+i);
-              if(!await scene.locator('img').evaluate(i=>i.complete&&i.naturalWidth>0))issue('Product tour image '+i);
+              if(i===0&&!await scene.locator('img').evaluate(i=>i.complete&&i.naturalWidth>0))issue('Product tour image');
+              if(i===1&&await scene.locator('.tour-art-node').count()!==4)issue('Product tour iconic areas');
             }
-            if(await scenes.locator('img').evaluateAll(imgs=>new Set(imgs.map(i=>i.getAttribute('src'))).size)!==2)issue('Product tour images repeat');
+            if(await scenes.locator('img').count()!==1)issue('Product tour should have one screenshot');
             await page.locator('[aria-controls="module-1"]').click({timeout:4000});
             await capture(page.locator('#module-1'),'module-1');
             if(!await page.locator('#module-1').isVisible())issue('Missing module-1');
