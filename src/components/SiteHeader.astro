@@ -52,7 +52,7 @@ if(nav){
 header.floating-nav{transition:background .38s ease,color .38s ease,box-shadow .38s ease,border-color .38s ease}
 header.floating-nav[data-tone="light"]{background:rgba(255,255,255,.92)!important;color:#191a17!important;border-color:rgba(20,20,17,.065)!important;box-shadow:0 10px 38px #211a1114!important;backdrop-filter:blur(20px)}
 header.floating-nav[data-tone="light"] .brand-name,header.floating-nav[data-tone="light"] .nav-pill a{color:#191a17!important}
-header.floating-nav[data-tone="light"] .nav-pill{border-color:transparent!important;background:#f1f0ec}
+header.floating-nav[data-tone="light"] .nav-pill{border-color:transparent!important;background:transparent}
 header.floating-nav[data-tone="light"] .nav-pill a[aria-current="page"]{color:#8c6029!important}
 header.floating-nav[data-tone="light"] .menu-panel{background:#fff!important;color:#191a17!important;box-shadow:0 20px 70px #211a1126}
 header.floating-nav[data-tone="light"] .menu-panel a{color:#191a17!important}
@@ -90,4 +90,25 @@ footer.site-footer > .sb-fluid canvas{pointer-events:none!important}
 footer.site-footer > .editorial-container{position:relative;z-index:1}
 footer.site-footer .footer-field :is(input,textarea){background-color:#101010;color:#fff;caret-color:#efd196}
 footer.site-footer .footer-field :is(input,textarea):focus{background-color:#191815}
+
+header.floating-nav nav.nav-pill,header.floating-nav nav.nav-pill a{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+header.floating-nav a.nav-contact{display:inline-flex;flex:none;align-items:center;justify-content:center;min-height:44px;padding:0 clamp(18px,2vw,32px);border-radius:99px;background:var(--sb-action-gold);color:#171915!important;font:700 14px Manrope,sans-serif;transition:box-shadow .3s,filter .3s}
+header.floating-nav .nav-contact:hover{box-shadow:0 4px 20px #c99d5152;filter:brightness(1.09)}
+header.floating-nav[data-tone="light"] nav.nav-pill a:hover{color:#8c6029!important}
+header.floating-nav:not([data-tone="light"]) nav.nav-pill a:is(:hover,[aria-current="page"]){color:#efd196!important}
+@media(min-width:851px){
+ body header.floating-nav{padding-right:9px!important;gap:8px}
+ header.floating-nav nav.nav-pill{margin-inline:auto;padding:0;gap:clamp(0px,.6vw,14px)}
+ header.floating-nav nav.nav-pill a{padding:12px clamp(8px,1vw,18px);font-size:clamp(12px,1vw,15px)}
+}
+@media(max-width:850px){
+ body header.floating-nav{padding:6px 7px 6px 14px!important;gap:6px}
+ header.floating-nav a.brand{min-width:0;width:min(36vw,150px);margin-right:auto}
+ header.floating-nav a.nav-contact{padding:0 16px;font-size:13px;min-height:40px}
+ body header.floating-nav button.menu-trigger{padding:0;width:42px;height:44px;justify-content:center;background:transparent!important;border:none!important}
+ header.floating-nav button.menu-trigger span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ header.floating-nav button.menu-trigger i{background:transparent!important}
+ header.floating-nav button.menu-trigger b{width:20px;background:#fff}
+ header.floating-nav[data-tone="light"] button.menu-trigger b{background:#171915}
+}
 </style>

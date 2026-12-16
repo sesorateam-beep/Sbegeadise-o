@@ -22,9 +22,10 @@ function originalHeaderFor(active) {
   return active ? sharedHeader.replaceAll('href="'+active+'"','href="'+active+'" aria-current="page"') : sharedHeader;
 }
 export function headerFor(active) {
-  const links=[['/sobre-nosotros/','Nosotros'],['/servicios/','Servicios'],['/mtc-system/','MTC System'],['/blog/','Blog'],['/contacta/','Contacta']];
-  const items=links.map(([href,label])=>'<a href="'+href+'"'+(active===href?' aria-current="page"':'')+'>'+label+'</a>').join('');
-  return sharedHeader.replace(/(<nav class="nav-pill"[^>]*>)[\s\S]*?(<\/nav>)/,'$1'+items+'$2').replace(/(<div id="menu-panel"[^>]*>)[\s\S]*?(<\/div>)/,'$1'+items+'$2');
+  const links=[['/','Home'],['/servicios/','Servicios'],['/mtc-system/','MTC System'],['/sobre-nosotros/','Nosotros'],['/blog/','Blog']];
+  const contact='<a class="nav-contact" href="/contacta/"'+(active==='/contacta/'?' aria-current="page"':'')+'>Hablemos</a>';
+  const items=links.map(([href,label])=>'<a href="'+href+'"'+((active||'/')===href?' aria-current="page"':'')+'>'+label+'</a>').join('');
+  return sharedHeader.replace('</nav>','</nav>'+contact).replace(/(<nav class="nav-pill"[^>]*>)[\s\S]*?(<\/nav>)/,'$1'+items+'$2').replace(/(<div id="menu-panel"[^>]*>)[\s\S]*?(<\/div>)/,'$1'+items+'$2');
 }
 export function getPage(slug) {
   const page = parse(slug);

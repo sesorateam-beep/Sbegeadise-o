@@ -52,6 +52,9 @@ try {
         const menu=page.locator('.menu-trigger').first();
         const navLinks=await page.locator('.nav-pill a').evaluateAll(nodes=>nodes.map(a=>[a.getAttribute('href'),a.textContent.trim()]));
         const panelLinks=await page.locator('#menu-panel a').evaluateAll(nodes=>nodes.map(a=>[a.getAttribute('href'),a.textContent.trim()]));
+        if(navLinks.map(x=>x[1]).join('|')!=='Home|Servicios|MTC System|Nosotros|Blog')issue('Navigation order');
+        const contactLink=page.locator('header .nav-contact');
+        if(!await contactLink.isVisible()||await contactLink.getAttribute('href')!=='/contacta/')issue('Missing contact action');
         if(JSON.stringify(navLinks)!==JSON.stringify(panelLinks)||navLinks.length!==5)issue('Desktop and mobile navigation differ');
         if(name==='desktop'&&await menu.isVisible())issue('Desktop menu toggle should be hidden');
         if(name!=='desktop'&&!(await menu.isVisible()))issue('Mobile menu toggle should be visible');
