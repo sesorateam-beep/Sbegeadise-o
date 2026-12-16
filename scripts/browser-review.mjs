@@ -145,6 +145,13 @@ try {
             await capture(profiles.nth(2),'plan-2');
             if(await profiles.nth(2).locator('button').getAttribute('aria-pressed')!=='true')issue('Plan selection');
             if(!await page.locator('[data-plan-context]').textContent().then(s=>s.includes('Club 360')))issue('Plan context');
+            const faq=page.locator('.mtc-faq-list details');
+            if(await faq.count()!==5)issue('MTC FAQ count');
+            await faq.nth(0).locator('summary').click({timeout:4000});
+            if(!await faq.nth(0).evaluate(e=>e.open))issue('MTC FAQ did not open');
+            await faq.nth(1).locator('summary').click({timeout:4000});
+            if(!await faq.nth(1).evaluate(e=>e.open)||await faq.nth(0).evaluate(e=>e.open))issue('MTC FAQ exclusive expansion');
+            await capture(page.locator('.mtc-faq-editorial'),'mtc-faq');
             const action=page.locator('.next-actions summary').nth(1);
             if(name==='desktop')await action.hover();else await action.click();
             await capture(page.locator('.ai-demo'),'next');
