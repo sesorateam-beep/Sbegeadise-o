@@ -125,16 +125,25 @@ try {
             await align('#metodologia a.cta','#metodologia');
           }
           if(route==='/mtc-system/'){
-            const beats=page.locator('.away-copy article');
-            for(const i of [0,2]){
-              await capture(beats.nth(i),'role'+i);
-              if(!await beats.nth(i).evaluate(e=>e.classList.contains('current')))issue('Role timeline '+i);
+            const scenes=page.locator('.product-tour .tour-scene');
+            if(await scenes.count()!==2)issue('Product tour scenes');
+            for(const i of [0,1]){
+              const scene=scenes.nth(i);
+              await capture(scene,'product-tour'+i);
+              if(!await scene.evaluate(e=>e.classList.contains('in-view')))issue('Product tour reveal '+i);
+              if(!await scene.locator('img').evaluate(i=>i.complete&&i.naturalWidth>0))issue('Product tour image '+i);
             }
-            for(const id of ['module-1','plan-2']){
-              await page.locator('[aria-controls="'+id+'"]').click({timeout:4000});
-              await capture(page.locator('#'+id),id);
-              if(!await page.locator('#'+id).isVisible())issue('Missing '+id);
-            }
+            if(await scenes.locator('img').evaluateAll(imgs=>new Set(imgs.map(i=>i.getAttribute('src'))).size)!==2)issue('Product tour images repeat');
+            await page.locator('[aria-controls="module-1"]').click({timeout:4000});
+            await capture(page.locator('#module-1'),'module-1');
+            if(!await page.locator('#module-1').isVisible())issue('Missing module-1');
+            const profiles=page.locator('.plan-comparison .plan-profile');
+            if(await profiles.count()!==3)issue('Plan comparison count');
+            for(const profile of await profiles.all())if(!await profile.isVisible())issue('Plan hidden');
+            await profiles.nth(2).locator('button').click({timeout:4000});
+            await capture(profiles.nth(2),'plan-2');
+            if(await profiles.nth(2).locator('button').getAttribute('aria-pressed')!=='true')issue('Plan selection');
+            if(!await page.locator('[data-plan-context]').textContent().then(s=>s.includes('Club 360')))issue('Plan context');
             const action=page.locator('.next-actions summary').nth(1);
             if(name==='desktop')await action.hover();else await action.click();
             await capture(page.locator('.ai-demo'),'next');
