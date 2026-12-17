@@ -287,10 +287,17 @@ try {
           const orbit=page.locator('[data-crest-orbit]');await orbit.scrollIntoViewIfNeeded();await page.waitForTimeout(900);
           const cards=orbit.locator('[data-orbit-card]');
           if(await cards.count()!==10)issue('Mobile crest count');
+          if(name==='mobile'&&!await orbit.evaluate(e=>e.classList.contains('is-editorial-mobile')))issue('Mobile crest motion setup');
+          const widths=await cards.evaluateAll(els=>els.map(e=>e.clientWidth));if(Math.max(...widths)-Math.min(...widths)<20)issue('Mobile crest composition too uniform');
           const boxes=await cards.evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom}}));
           if(boxes.some(a=>a.left<0||a.right>options.viewport.width+1))issue('Mobile crest outside viewport');
           if(boxes.some((a,i)=>boxes.slice(i+1).some(b=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>2&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2)))issue('Mobile crest overlap');
           await page.screenshot({path:'browser-review/'+name+'-crest-gallery.png'});
+        }
+        if(route==='/servicios/'){
+          if(await page.locator('.index-links').count())issue('Duplicated service index');
+          if(await page.locator('.service-bridge').count()!==1)issue('Service transition missing');
+          if(await page.locator('section.story[id^="servicio-"]').count()!==5)issue('Service sections missing');
         }
         const broken=await page.evaluate(()=>[...document.images].filter(i=>i.complete&&i.naturalWidth===0&&i.getAttribute('src')).map(i=>i.getAttribute('src')).filter(x=>!x.startsWith('data:')));
         for(const src of broken)issue('Broken image: '+src);

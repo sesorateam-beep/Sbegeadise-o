@@ -139,17 +139,26 @@ mm.add('(min-width: 701px) and (hover: hover) and (pointer: fine) and (prefers-r
   orbit.addEventListener('pointerdown',down,{passive:true});orbit.addEventListener('pointermove',move,{passive:true});orbit.addEventListener('pointerup',up);orbit.addEventListener('pointercancel',up);orbit.addEventListener('focusin',focus);
   return ()=>{window.removeEventListener('pointerup',up);window.removeEventListener('blur',resetPointer);orbit.removeEventListener('lostpointercapture',lost);trigger.kill();resize.disconnect();cancelAnimationFrame(frameId);motionButton?.removeEventListener('click',toggleMotion);orbit.removeEventListener('pointerdown',down);orbit.removeEventListener('pointermove',move);orbit.removeEventListener('pointerup',up);orbit.removeEventListener('pointercancel',up);orbit.removeEventListener('focusin',focus);orbit.classList.remove('is-orbital');cards.forEach(card=>{card.removeAttribute('style')})};
 });
-mm.add('((max-width: 700px) or (pointer: coarse)) and (prefers-reduced-motion: no-preference)',()=>{
+mm.add('(max-width: 700px) and (prefers-reduced-motion: no-preference), (pointer: coarse) and (prefers-reduced-motion: no-preference)',()=>{
   if(!stage)return;
   const orbit=stage.querySelector<HTMLElement>('[data-crest-orbit]');if(!orbit)return;
   const cards=Array.from(orbit.querySelectorAll<HTMLElement>('[data-orbit-card]'));
+  const motionButton=stage.querySelector<HTMLButtonElement>('[data-motion-control]');
   orbit.classList.add('is-editorial-mobile');
+  let paused=false, visible=false;
+  const floats:gsap.core.Tween[]=[];
+  const setMotion=()=>{floats.forEach(t=>paused||!visible?t.pause():t.resume());if(motionButton){motionButton.setAttribute('aria-pressed',String(paused));motionButton.textContent=paused?'Reanudar movimiento':'Pausar movimiento'}};
+  const toggleMotion=()=>{paused=!paused;setMotion()};
+  motionButton?.addEventListener('click',toggleMotion);
   cards.forEach((card,i)=>{
-    const dir=i%2===0?-1:1;
-    gsap.fromTo(card,{opacity:.35,y:18,scale:.91},{opacity:1,y:0,scale:1,duration:.85,ease:'power3.out',clearProps:'opacity,transform',scrollTrigger:{trigger:card,start:'top 94%',once:true}});
-    const image=card.querySelector('img');if(image)gsap.fromTo(image,{y:dir*5},{y:dir*-5,ease:'none',scrollTrigger:{trigger:card,start:'top bottom',end:'bottom top',scrub:.7}});
+    const dir=i%2===0?-1:1,depth=i%3,travel=depth===0?4:depth===1?3:2;
+    gsap.fromTo(card,{opacity:.28,'--crest-entry': '14px','--crest-scale':.92},{opacity:1,'--crest-entry':'0px','--crest-scale':1,duration:.85,delay:(i%3)*.10,ease:'power3.out',scrollTrigger:{trigger:card,start:'top 94%',once:true}});
+    gsap.fromTo(card,{'--crest-scroll':dir*travel+'px'},{'--crest-scroll':dir*-travel+'px',ease:'none',scrollTrigger:{trigger:card,start:'top bottom',end:'bottom top',scrub:.8}});
+    floats.push(gsap.fromTo(card,{'--crest-float':(-2.2)+'px'},{'--crest-float':'2.2px',duration:2.6+depth*.55,delay:(i%4)*.26,ease:'sine.inOut',yoyo:true,repeat:-1,paused:true}));
   });
-  return()=>{orbit.classList.remove('is-editorial-mobile');cards.forEach(card=>{card.removeAttribute('style');card.querySelector('img')?.removeAttribute('style')})};
+  const visibility=ScrollTrigger.create({trigger:orbit,start:'top bottom',end:'bottom top',onToggle:self=>{visible=self.isActive;setMotion()}});
+  visible=visibility.isActive;setMotion();
+  return()=>{motionButton?.removeEventListener('click',toggleMotion);visibility.kill();floats.forEach(t=>t.kill());orbit.classList.remove('is-editorial-mobile');cards.forEach(card=>{['--crest-entry','--crest-scale','--crest-scroll','--crest-float','opacity'].forEach(k=>card.style.removeProperty(k))});if(motionButton){motionButton.setAttribute('aria-pressed','false');motionButton.textContent='Detener movimiento'}};
 });
 document.querySelectorAll<HTMLButtonElement>('[data-review]').forEach(button=>{
  const dialog=document.querySelector<HTMLDialogElement>('[data-review-dialog="'+button.dataset.review+'"]');if(!dialog)return;
@@ -441,18 +450,29 @@ main section.people-intro{position:relative;isolation:isolate;overflow:hidden;ba
 main .people-intro h1,main .people-intro-copy p{color:#fff;text-shadow:0 2px 18px #0008}
 main .people-intro h1 em{color:#efd196}
 @media(max-width:850px){main section.people-intro{min-height:94svh;padding-top:clamp(170px,32svh,310px);padding-bottom:44px}.people-intro .heritage-film:after{background:linear-gradient(0deg,#080705fa,rgba(8,7,5,.68) 52%,transparent 90%)}}
-/* A mobile crest gallery with reserved spaces: every logo remains visible and tappable. */
+/* Mobile: a curated composition with deliberately reserved, asymmetric spaces. */
 @media(max-width:700px),(pointer:coarse){
- .people-history .crest-stage{margin-inline:0;margin-top:clamp(18px,5vw,34px)}
- .people-history .crest-controls{display:none}
- .people-history .crest-orbit,.people-history .crest-orbit.is-editorial-mobile{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;gap:clamp(12px,3.8vw,22px);padding:10px 0 18px;max-width:680px;margin:auto;height:auto;perspective:none;overflow:visible;touch-action:pan-y;cursor:auto}
- .people-history .orbit-card{grid-column:span 3;width:100%;height:auto;aspect-ratio:1.4;padding:clamp(8px,2.4vw,16px);border-radius:clamp(14px,4vw,23px);box-shadow:0 10px 22px #44341d0c,0 16px 35px #44341d0a;overflow:hidden}
- .people-history .orbit-card:nth-child(4n+1),.people-history .orbit-card:nth-child(4n+4){width:92%;justify-self:center;aspect-ratio:1.32}
- .people-history .orbit-card:nth-child(4n+2),.people-history .orbit-card:nth-child(4n+3){aspect-ratio:1.48}
- .people-history .orbit-card img{padding:9px 10px;object-fit:contain!important}
- .people-history .orbit-reviewed img{padding-top:16px}
+ .people-history .crest-stage{margin-inline:0;margin-top:clamp(22px,6vw,42px)}
+ .people-history .crest-controls{display:flex;justify-content:flex-end;padding:0 0 13px}
+ .people-history .crest-motion-control,.people-history .crest-motion-control:focus-visible{position:static;width:auto;height:auto;clip-path:none;overflow:visible;padding:7px 11px;background:transparent;color:#705831;border:0;border-radius:20px;font:600 11px/1.3 Manrope,sans-serif;cursor:pointer}
+ .people-history .crest-orbit,.people-history .crest-orbit.is-editorial-mobile{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(13,clamp(32px,9vw,54px));align-items:stretch;gap:clamp(13px,3.8vw,20px);padding:10px 0 24px;max-width:680px;margin:auto;height:auto;perspective:none;overflow:visible;touch-action:pan-y;cursor:auto}
+ .people-history .orbit-card{width:100%;height:100%;aspect-ratio:auto;padding:clamp(8px,2.4vw,16px);border-radius:clamp(15px,4vw,25px);box-shadow:0 7px 20px #44341d0c,0 16px 34px #44341d0c;overflow:hidden;--crest-tilt:0deg;min-height:0;min-width:0;transform-origin:center}
+ .people-history .orbit-card:nth-child(1){grid-column:1/8;grid-row:1/4;--crest-tilt:-1deg;box-shadow:0 16px 37px #44341d16}
+ .people-history .orbit-card:nth-child(2){grid-column:8/13;grid-row:1/3;--crest-tilt:1deg}
+ .people-history .orbit-card:nth-child(3){grid-column:8/13;grid-row:3/6;--crest-tilt:.65deg}
+ .people-history .orbit-card:nth-child(4){grid-column:1/8;grid-row:4/6;width:90%;justify-self:center;--crest-tilt:-.7deg}
+ .people-history .orbit-card:nth-child(5){grid-column:1/6;grid-row:6/8;--crest-tilt:-1deg}
+ .people-history .orbit-card:nth-child(6){grid-column:6/13;grid-row:6/9;--crest-tilt:1deg;box-shadow:0 16px 37px #44341d16}
+ .people-history .orbit-card:nth-child(7){grid-column:1/6;grid-row:8/11;--crest-tilt:-.65deg}
+ .people-history .orbit-card:nth-child(8){grid-column:6/13;grid-row:9/11;--crest-tilt:.7deg;width:94%;justify-self:center}
+ .people-history .orbit-card:nth-child(9){grid-column:1/8;grid-row:11/14;--crest-tilt:-.9deg;box-shadow:0 16px 37px #44341d16}
+ .people-history .orbit-card:nth-child(10){grid-column:8/13;grid-row:11/14;--crest-tilt:.8deg}
+ .people-history .orbit-card img{padding:5px 8px;object-fit:contain!important}
+ .people-history .orbit-reviewed img{padding-top:17px}
  .people-history .orbit-review-tag{font-size:9px;top:7px;right:7px}
  .people-history .people-history-heading{margin-bottom:26px}
- .people-history{padding-bottom:42px}
+ .people-history{padding-bottom:clamp(55px,12vw,80px)}
+ .people-history .is-editorial-mobile .orbit-card{transform:translate3d(0,calc(var(--crest-entry,0px) + var(--crest-scroll,0px) + var(--crest-float,0px)),0) rotate(var(--crest-tilt,0deg)) scale(var(--crest-scale,1));will-change:transform}
 }
+@media(prefers-reduced-motion:reduce){.people-history .crest-controls{display:none!important}.people-history .orbit-card{transform:none!important}}
 </style>
