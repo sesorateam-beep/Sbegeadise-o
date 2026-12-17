@@ -291,9 +291,11 @@ try {
           const widths=await cards.evaluateAll(els=>els.map(e=>e.clientWidth));if(Math.max(...widths)-Math.min(...widths)>2)issue('Mobile crest unequal sizes');
           if(name==='mobile'){
             await cards.first().scrollIntoViewIfNeeded();
-            const sample=()=>cards.evaluateAll(els=>els.slice(0,4).map(e=>{const r=e.getBoundingClientRect();return [r.x,r.y]}));
-            const a=await sample();await page.waitForTimeout(1000);const b=await sample();
-            if(!a.some((p,i)=>Math.hypot(p[0]-b[i][0],p[1]-b[i][1])>2))issue('Mobile crest autonomous movement missing');
+            const sample=()=>cards.evaluateAll(els=>els.slice(0,4).map(e=>parseFloat(e.style.getPropertyValue('--crest-scroll'))));
+            await page.waitForTimeout(500);const a=await sample();
+            await page.evaluate(()=>window.scrollBy({top:240,behavior:'instant'}));await page.waitForTimeout(400);const b=await sample();
+            if(!a.some((p,i)=>Math.abs(p-b[i])>2))issue('Mobile crest scroll displacement missing');
+            await page.waitForTimeout(600);const c=await sample();if(b.some((p,i)=>Math.abs(p-c[i])>.5))issue('Mobile crests drift while stationary');
           }
           const boxes=await cards.evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom}}));
           if(boxes.some(a=>a.left<0||a.right>options.viewport.width+1))issue('Mobile crest outside viewport');
@@ -304,6 +306,7 @@ try {
           const heritage=page.locator('.heritage-portrait');await heritage.scrollIntoViewIfNeeded();await page.waitForTimeout(1500);
           if(await heritage.locator('[data-count]').innerText()!=='25')issue('Heritage counter');
           if(await heritage.locator('h2').count()!==1)issue('Heritage editorial composition');
+          if(await heritage.locator('.heritage-image img').count()!==1)issue('Heritage photograph missing');
           await page.screenshot({path:'browser-review/'+name+'-heritage.png'});
         }
         if(route==='/servicios/'){
