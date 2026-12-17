@@ -103,10 +103,13 @@ try {
           };
           if(route==='/'){
             await capture(page.locator('#metodologia a.cta'),'method');
-            await capture(page.locator('#mtc'),'club');
-            await capture(page.locator('#contacto'),'closing');
-            if(await page.locator('#mtc .mtc-action').count()||await page.locator('#contacto a[href="/mtc-system/"]').count()!==1)issue('Product CTA placement');
-            await align('#contacto .mtc-action','#contacto');
+            await capture(page.locator('#mtc .mtc-introduction'),'mtc-intro');
+            await capture(page.locator('#mtc .mtc-product-screen'),'mtc-screen');
+            await capture(page.locator('#mtc .mtc-chapter-close'),'mtc-closing');
+            if(await page.locator('main a[href="/mtc-system/"].mtc-action').count()!==1||await page.locator('#mtc a.mtc-action').count()!==1)issue('Unified product CTA');
+            if(await page.locator('#mtc .mtc-product-screen img').count()!==1)issue('Repeated product screen');
+            if(!await page.locator('#mtc .mtc-product-screen img').evaluate(i=>i.complete&&i.naturalWidth>0))issue('Product image unavailable');
+            if(name!=='desktop')await align('#mtc .mtc-action','#mtc .mtc-close-copy');
             if(await page.locator('.home-people').count())issue('Duplicate team section on home');
             if(!await page.locator('#mtc').evaluate(e=>e.style.getPropertyValue('--cinema-progress')!==''))issue('MTC cinematic scroll');
             await capture(page.locator('#faq'),'faq');
@@ -119,8 +122,8 @@ try {
             }
             await capture(page.locator('.home-decisions'),'home-decisions');
             if(await page.locator('.home-decisions img').count())issue('Repeated needs images');
-            if(await page.locator('#contacto img').count())issue('Closing banner photo');
-            if(await page.locator('#contacto .manifesto-line').count())issue('Manifesto must be independent');
+            if(await page.locator('#contacto').count())issue('Duplicate MTC closing');
+            if(await page.locator('#mtc .manifesto-line').count())issue('Manifesto must be independent');
             if(await page.locator('#manifiesto .manifesto-line').count()!==4)issue('Home manifesto count');
             await capture(page.locator('#manifiesto .manifesto-line').nth(1),'home-manifesto');
             if(!await page.locator('.manifesto-line').first().evaluate(e=>e.style.getPropertyValue('--manifest-progress')!==''))issue('Home manifesto motion');
