@@ -147,7 +147,7 @@ try {
               await capture(scene,'product-tour'+i);
               if(!await scene.evaluate(e=>e.classList.contains('in-view')))issue('Product tour reveal '+i);
               if(i===0&&!await scene.locator('img').evaluate(i=>i.complete&&i.naturalWidth>0))issue('Product tour image');
-              if(i===1&&await scene.locator('.signal-step').count()!==3)issue('Product tour signal sequence');
+              if(i===1&&(await scene.locator('.signal-step').count()!==3||await scene.locator('.signal-step small').count()))issue('Product tour signal sequence');
             }
             if(await scenes.locator('img').count()!==1)issue('Product tour should have one screenshot');
             await page.locator('[aria-controls="module-1"]').click({timeout:4000});
@@ -255,7 +255,7 @@ try {
             await page.screenshot({path:'browser-review/'+slug+'-splash.jpg'});
           }
         }
-        if(route==='/sobre-nosotros/'&&name!=='reduced-motion'){
+        if(route==='/sobre-nosotros/'&&name==='desktop'){
           const orbit=page.locator('[data-crest-orbit]');
           await orbit.scrollIntoViewIfNeeded();
           await page.mouse.move(1,1);
@@ -282,6 +282,15 @@ try {
             await page.waitForTimeout(700);
             if(released===await position())issue('Crest orbit stalled after release');
           }
+        }
+        if(route==='/sobre-nosotros/'&&name!=='desktop'){
+          const orbit=page.locator('[data-crest-orbit]');await orbit.scrollIntoViewIfNeeded();await page.waitForTimeout(900);
+          const cards=orbit.locator('[data-orbit-card]');
+          if(await cards.count()!==10)issue('Mobile crest count');
+          const boxes=await cards.evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom}}));
+          if(boxes.some(a=>a.left<0||a.right>options.viewport.width+1))issue('Mobile crest outside viewport');
+          if(boxes.some((a,i)=>boxes.slice(i+1).some(b=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>2&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2)))issue('Mobile crest overlap');
+          await page.screenshot({path:'browser-review/'+name+'-crest-gallery.png'});
         }
         const broken=await page.evaluate(()=>[...document.images].filter(i=>i.complete&&i.naturalWidth===0&&i.getAttribute('src')).map(i=>i.getAttribute('src')).filter(x=>!x.startsWith('data:')));
         for(const src of broken)issue('Broken image: '+src);

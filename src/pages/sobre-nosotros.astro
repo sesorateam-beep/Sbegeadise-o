@@ -94,7 +94,7 @@ const rotatePreview=preview?gsap.quickTo(preview,'rotation',{duration:.45,ease:'
 let lastPointerX=0;
 const positionPreview=(event:PointerEvent,immediate=false)=>{if(!preview||preview.hidden)return;const w=preview.offsetWidth,h=preview.offsetHeight;let x=event.clientX+25;if(x+w>window.innerWidth-14)x=event.clientX-w-25; x=Math.max(12,Math.min(window.innerWidth-w-12,x));const y=Math.max(12,Math.min(window.innerHeight-h-12,event.clientY-h*.35));if(immediate){gsap.set(preview,{x,y,rotation:-1});lastPointerX=event.clientX}else{movePreviewX?.(x);movePreviewY?.(y);rotatePreview?.(Math.max(-3,Math.min(3,(event.clientX-lastPointerX)*.12)));lastPointerX=event.clientX}};
 let suppressReviewUntil=0;
-mm.add('(prefers-reduced-motion: no-preference)',()=>{
+mm.add('(min-width: 701px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',()=>{
   if(!stage)return;
   const orbit=stage.querySelector<HTMLElement>('[data-crest-orbit]');if(!orbit)return;
   const cards=Array.from(orbit.querySelectorAll<HTMLElement>('[data-orbit-card]'));
@@ -138,6 +138,18 @@ mm.add('(prefers-reduced-motion: no-preference)',()=>{
   motionButton?.addEventListener('click',toggleMotion);
   orbit.addEventListener('pointerdown',down,{passive:true});orbit.addEventListener('pointermove',move,{passive:true});orbit.addEventListener('pointerup',up);orbit.addEventListener('pointercancel',up);orbit.addEventListener('focusin',focus);
   return ()=>{window.removeEventListener('pointerup',up);window.removeEventListener('blur',resetPointer);orbit.removeEventListener('lostpointercapture',lost);trigger.kill();resize.disconnect();cancelAnimationFrame(frameId);motionButton?.removeEventListener('click',toggleMotion);orbit.removeEventListener('pointerdown',down);orbit.removeEventListener('pointermove',move);orbit.removeEventListener('pointerup',up);orbit.removeEventListener('pointercancel',up);orbit.removeEventListener('focusin',focus);orbit.classList.remove('is-orbital');cards.forEach(card=>{card.removeAttribute('style')})};
+});
+mm.add('((max-width: 700px) or (pointer: coarse)) and (prefers-reduced-motion: no-preference)',()=>{
+  if(!stage)return;
+  const orbit=stage.querySelector<HTMLElement>('[data-crest-orbit]');if(!orbit)return;
+  const cards=Array.from(orbit.querySelectorAll<HTMLElement>('[data-orbit-card]'));
+  orbit.classList.add('is-editorial-mobile');
+  cards.forEach((card,i)=>{
+    const dir=i%2===0?-1:1;
+    gsap.fromTo(card,{opacity:.35,y:18,scale:.91},{opacity:1,y:0,scale:1,duration:.85,ease:'power3.out',clearProps:'opacity,transform',scrollTrigger:{trigger:card,start:'top 94%',once:true}});
+    const image=card.querySelector('img');if(image)gsap.fromTo(image,{y:dir*5},{y:dir*-5,ease:'none',scrollTrigger:{trigger:card,start:'top bottom',end:'bottom top',scrub:.7}});
+  });
+  return()=>{orbit.classList.remove('is-editorial-mobile');cards.forEach(card=>{card.removeAttribute('style');card.querySelector('img')?.removeAttribute('style')})};
 });
 document.querySelectorAll<HTMLButtonElement>('[data-review]').forEach(button=>{
  const dialog=document.querySelector<HTMLDialogElement>('[data-review-dialog="'+button.dataset.review+'"]');if(!dialog)return;
@@ -429,4 +441,18 @@ main section.people-intro{position:relative;isolation:isolate;overflow:hidden;ba
 main .people-intro h1,main .people-intro-copy p{color:#fff;text-shadow:0 2px 18px #0008}
 main .people-intro h1 em{color:#efd196}
 @media(max-width:850px){main section.people-intro{min-height:94svh;padding-top:clamp(170px,32svh,310px);padding-bottom:44px}.people-intro .heritage-film:after{background:linear-gradient(0deg,#080705fa,rgba(8,7,5,.68) 52%,transparent 90%)}}
+/* A mobile crest gallery with reserved spaces: every logo remains visible and tappable. */
+@media(max-width:700px),(pointer:coarse){
+ .people-history .crest-stage{margin-inline:0;margin-top:clamp(18px,5vw,34px)}
+ .people-history .crest-controls{display:none}
+ .people-history .crest-orbit,.people-history .crest-orbit.is-editorial-mobile{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;gap:clamp(12px,3.8vw,22px);padding:10px 0 18px;max-width:680px;margin:auto;height:auto;perspective:none;overflow:visible;touch-action:pan-y;cursor:auto}
+ .people-history .orbit-card{grid-column:span 3;width:100%;height:auto;aspect-ratio:1.4;padding:clamp(8px,2.4vw,16px);border-radius:clamp(14px,4vw,23px);box-shadow:0 10px 22px #44341d0c,0 16px 35px #44341d0a;overflow:hidden}
+ .people-history .orbit-card:nth-child(4n+1),.people-history .orbit-card:nth-child(4n+4){width:92%;justify-self:center;aspect-ratio:1.32}
+ .people-history .orbit-card:nth-child(4n+2),.people-history .orbit-card:nth-child(4n+3){aspect-ratio:1.48}
+ .people-history .orbit-card img{padding:9px 10px;object-fit:contain!important}
+ .people-history .orbit-reviewed img{padding-top:16px}
+ .people-history .orbit-review-tag{font-size:9px;top:7px;right:7px}
+ .people-history .people-history-heading{margin-bottom:26px}
+ .people-history{padding-bottom:42px}
+}
 </style>
