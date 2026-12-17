@@ -117,17 +117,12 @@ try {
               await page.waitForTimeout(900);
               await page.screenshot({path:'browser-review/gallery-hover.jpg'});
             }
-            const needScenes=page.locator('.needs-scene');
-            if(await needScenes.count()!==4)issue('Home needs count');
-            if(name==='desktop'){
-              await page.locator('.needs-choice').nth(2).click({timeout:4000});
-              if(await page.locator('.needs-choice').nth(2).getAttribute('aria-pressed')!=='true')issue('Home needs choice');
-              await capture(needScenes.nth(2),'home-needs');
-              if(!await needScenes.nth(2).isVisible())issue('Home needs active scene');
-            }else{
-              for(let i=0;i<4;i++){await capture(needScenes.nth(i),'home-needs-'+i);if(!await needScenes.nth(i).isVisible())issue('Home needs mobile scene '+i)}
-            }
-            if(await page.locator('.manifesto-line').count()!==4)issue('Home manifesto count');
+            await capture(page.locator('.home-decisions'),'home-decisions');
+            if(await page.locator('.home-decisions img').count())issue('Repeated needs images');
+            if(await page.locator('#contacto img').count())issue('Closing banner photo');
+            if(await page.locator('#contacto .manifesto-line').count())issue('Manifesto must be independent');
+            if(await page.locator('#manifiesto .manifesto-line').count()!==4)issue('Home manifesto count');
+            await capture(page.locator('#manifiesto .manifesto-line').nth(1),'home-manifesto');
             if(!await page.locator('.manifesto-line').first().evaluate(e=>e.style.getPropertyValue('--manifest-progress')!==''))issue('Home manifesto motion');
             const links=page.locator('.arena-services a.arena-service');
             if(await links.count()!==5)issue('Service count');
