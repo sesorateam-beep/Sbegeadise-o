@@ -5,8 +5,18 @@ for(const slug of routes) {
   const {original,main,tail,active}=getPage(slug);
   const cut = slug === 'mtc-system' ? main.indexOf('<div class="ai-demo">') : -1;
   const output=readFileSync(resolve('dist',slug,'index.html'),'utf8');
-  for(const [label,fragment] of Object.entries({head:original.head,header:headerFor(active),main:cut<0?main:main.slice(0,cut),after:cut<0?'':main.slice(cut),footer:original.footer,tail})) {
+  for(const [label,fragment] of Object.entries({head:original.head,header:headerFor(active),main:slug===''?'':cut<0?main:main.slice(0,cut),after:cut<0?'':main.slice(cut),footer:original.footer,tail})) {
     if(fragment && !output.includes(fragment)) throw new Error('Output differs in '+(slug||'/')+' '+label);
+  }
+  if(slug==='') {
+    const hero=main.match(/<section class="hero"[^>]*>[\s\S]*?<\/section>/)?.[0];
+    if(!hero||!output.includes(hero))throw new Error('Approved home hero changed');
+    const renderedMain=output.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0]??'';
+    const ids=['nosotros','galeria','necesidades','servicios','metodologia','mtc','faq','manifiesto','blog'];
+    let last=-1;
+    for(const id of ids){const marker='id="'+id+'"';const index=renderedMain.indexOf(marker);if(index<=last||renderedMain.split(marker).length!==2)throw new Error('Home section missing, duplicated or reordered: '+id);last=index}
+    if((renderedMain.match(/<section\b/g)||[]).length!==10)throw new Error('Home section count changed');
+    if((renderedMain.match(/data-decision="[0-3]"/g)||[]).length!==4||!renderedMain.includes('home-decision-detail'))throw new Error('Interactive home decision guide missing');
   }
   console.log('Verified source fragments: /'+slug);
 }

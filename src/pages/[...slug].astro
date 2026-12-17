@@ -3,7 +3,7 @@ import MtcFilm from '../components/MtcFilm';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { routes, getPage } from '../lib/legacy.mjs';
 export function getStaticPaths() {
-  return routes.map(slug => ({params:{slug:slug || undefined},props:{slug}}));
+  return routes.filter(slug => slug !== '').map(slug => ({params:{slug:slug || undefined},props:{slug}}));
 }
 const { slug } = Astro.props;
 const {head,active,hasSharedFooter,main,tail}=getPage(slug);

@@ -1,0 +1,20 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { getPage } from '../lib/legacy.mjs';
+import HomeHero from '../components/home/HomeHero.astro';
+import HomePeople from '../components/home/HomePeople.astro';
+import HomeGallery from '../components/home/HomeGallery.astro';
+import HomeDecisions from '../components/home/HomeDecisions.astro';
+import HomeServices from '../components/home/HomeServices.astro';
+import HomeMethod from '../components/home/HomeMethod.astro';
+import HomeMtc from '../components/home/HomeMtc.astro';
+import HomeFaq from '../components/home/HomeFaq.astro';
+import HomeManifesto from '../components/home/HomeManifesto.astro';
+import HomeJournal from '../components/home/HomeJournal.astro';
+// Transitional bridge: preserve existing global styles, shared footer and browser scripts.
+const { head, active, tail, hasSharedFooter } = getPage('');
+if (!hasSharedFooter) throw new Error('Home shared footer mismatch');
+---
+<!doctype html>
+<html lang="es"><head><Fragment set:html={head} /></head><body><SiteHeader active={active} /><main><HomeHero /><HomePeople /><HomeGallery /><HomeDecisions /><HomeServices /><HomeMethod /><HomeMtc /><HomeFaq /><HomeManifesto /><HomeJournal /></main><SiteFooter /><Fragment set:html={tail} /></body></html>
