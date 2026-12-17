@@ -148,13 +148,30 @@ document.querySelectorAll<HTMLButtonElement>('[data-review]').forEach(button=>{
 document.querySelectorAll<HTMLDialogElement>('.crest-dialog').forEach(dialog=>{dialog.querySelector('[data-review-close]')?.addEventListener('click',()=>dialog.close());dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});dialog.addEventListener('close',()=>{syncPause();hidePreview()})});
 window.addEventListener('scroll',hidePreview,{passive:true});
 </script>
-<script is:inline>(()=>{const orbit=document.querySelector('[data-crest-orbit]'),cards=orbit?[...orbit.querySelectorAll('[data-orbit-card]')]:[],heritage=document.querySelector('.heritage-portrait');const mobile=matchMedia('(max-width:700px),(pointer:coarse)'),motion=matchMedia('(prefers-reduced-motion:no-preference)'),clamp=n=>Math.max(0,Math.min(1,n));let raf=0,observer;
+<script is:inline>(()=>{const orbit=document.querySelector('[data-crest-orbit]'),cards=orbit?[...orbit.querySelectorAll('[data-orbit-card]')]:[],stage=orbit?.closest('[data-crest-stage]'),button=stage?.querySelector('[data-motion-control]'),heritage=document.querySelector('.heritage-portrait');const mobile=matchMedia('(max-width:700px),(pointer:coarse)'),motion=matchMedia('(prefers-reduced-motion:no-preference)'),clamp=n=>Math.max(0,Math.min(1,n));
+let raf=0,frameId=0,last=0,carry=0,manual=false,held=false,resumeAt=0,clones=[];
 function update(){raf=0;if(!motion.matches)return;const h=innerHeight;
- if(mobile.matches&&orbit){const top=orbit.getBoundingClientRect().top;cards.forEach((card,i)=>{const y=top+card.offsetTop,p=clamp((h-y)/(h+card.offsetHeight)),d=i%2===0?1:-1;card.style.setProperty('--crest-scroll',((p-.5)*d*42).toFixed(2)+'px');card.style.setProperty('--crest-shift-x',((p-.5)*d*8).toFixed(2)+'px')})}
  if(heritage){const r=heritage.getBoundingClientRect(),p=clamp((h*.94-r.top)/(h*.65)),e=p*p*(3-2*p);heritage.style.setProperty('--heritage-pan',((clamp((h-r.top)/(h+r.height))-.5)*22).toFixed(2)+'px');heritage.style.setProperty('--heritage-num-y',((1-e)*35).toFixed(2)+'px');heritage.style.setProperty('--heritage-num-scale',(.91+e*.09).toFixed(3));heritage.style.setProperty('--heritage-copy-y',((1-e)*24).toFixed(2)+'px');heritage.style.setProperty('--heritage-copy-opacity',(.55+e*.45).toFixed(3))}
 }
 function schedule(){if(!raf&&motion.matches)raf=requestAnimationFrame(update)}
-function setup(){observer?.disconnect();orbit?.classList.remove('mobile-motion');if(mobile.matches&&motion.matches&&orbit&&'IntersectionObserver'in window){orbit.classList.add('mobile-motion');observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('crest-entered');observer.unobserve(e.target)}}),{threshold:.12});cards.forEach(c=>{if(!c.classList.contains('crest-entered'))observer.observe(c)})}else cards.forEach(c=>{c.style.removeProperty('--crest-scroll');c.style.removeProperty('--crest-shift-x')});schedule()}
+function setPaused(value){manual=value;if(button){button.setAttribute('aria-pressed',String(value));button.textContent=value?'Reanudar movimiento':'Pausar movimiento'}}
+function toggle(){setPaused(!manual)}
+function down(){held=true;carry=0}
+function up(){if(held){held=false;resumeAt=performance.now()+1400}}
+function frame(now){frameId=requestAnimationFrame(frame);const dt=last?Math.min(50,now-last):0;last=now;if(!orbit||!clones.length)return;const rect=orbit.getBoundingClientRect();const cycle=clones[0].offsetLeft-cards[0].offsetLeft;
+ if(!cycle||rect.bottom<=0||rect.top>=innerHeight||document.hidden||held||now<resumeAt||manual||stage?.classList.contains('is-paused')||orbit.querySelector(':focus-visible')){carry=0;return}
+ carry+=dt*.038;const step=Math.floor(carry);carry-=step;if(!step)return;
+ const x=orbit.scrollLeft+step;orbit.scrollLeft=x>=cycle?x%cycle:x;
+}
+function setup(){cancelAnimationFrame(frameId);frameId=0;last=0;carry=0;held=false;resumeAt=0;button?.removeEventListener('click',toggle);orbit?.removeEventListener('pointerdown',down);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);removeEventListener('blur',up);
+ const wasSlider=orbit?.classList.contains('mobile-slider');clones.forEach(el=>el.remove());clones=[];orbit?.classList.remove('mobile-slider');stage?.classList.remove('has-mobile-slider');if(wasSlider&&orbit)orbit.scrollLeft=0;
+ if(mobile.matches&&motion.matches&&orbit&&cards.length){
+  orbit.classList.add('mobile-slider');stage?.classList.add('has-mobile-slider');setPaused(false);
+  clones=cards.map(card=>{const copy=card.cloneNode(true);copy.removeAttribute('data-orbit-card');copy.removeAttribute('data-review');copy.setAttribute('aria-hidden','true');copy.setAttribute('data-crest-copy','');copy.tabIndex=-1;if(card.matches('button'))copy.addEventListener('click',()=>card.click());orbit.appendChild(copy);return copy});
+  orbit.scrollLeft=0;button?.addEventListener('click',toggle);orbit.addEventListener('pointerdown',down,{passive:true});addEventListener('pointerup',up,{passive:true});addEventListener('pointercancel',up,{passive:true});addEventListener('blur',up);frameId=requestAnimationFrame(frame);
+ }else if(wasSlider)setPaused(false);
+ schedule();
+}
 mobile.addEventListener('change',setup);motion.addEventListener('change',setup);addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});addEventListener('pageshow',setup);setup();
 })()</script></body></html>
 <style is:global>
@@ -437,7 +454,7 @@ main section.people-intro{position:relative;isolation:isolate;overflow:hidden;ba
 main .people-intro h1,main .people-intro-copy p{color:#fff;text-shadow:0 2px 18px #0008}
 main .people-intro h1 em{color:#efd196}
 @media(max-width:850px){main section.people-intro{min-height:94svh;padding-top:clamp(170px,32svh,310px);padding-bottom:44px}.people-intro .heritage-film:after{background:linear-gradient(0deg,#080705fa,rgba(8,7,5,.68) 52%,transparent 90%)}}
-/* Mobile: equal-sized cards, animated by actual scrolling rather than a loop. */
+/* Mobile: autonomous horizontal crest carousel; static fallback for reduced motion. */
 @media(max-width:700px),(pointer:coarse){
  .people-history .crest-stage{margin-inline:0;margin-top:clamp(22px,6vw,42px)}
  .people-history .crest-controls{display:none!important}
@@ -450,10 +467,13 @@ main .people-intro h1 em{color:#efd196}
  .people-history .people-history-heading{margin-bottom:26px}
  .people-history{padding-bottom:clamp(45px,10vw,76px)}
 }
+
 @media (max-width:700px) and (prefers-reduced-motion:no-preference),(pointer:coarse) and (prefers-reduced-motion:no-preference){
- .people-history .crest-orbit .orbit-card{transform:translate3d(var(--crest-shift-x,0px),calc(var(--crest-offset) + var(--crest-scroll,0px)),0) rotate(var(--crest-tilt));animation:none!important;will-change:transform;transition:opacity .55s ease,transform .12s ease-out}
- .people-history .crest-orbit.mobile-motion .orbit-card:not(.crest-entered){opacity:.42}
- .people-history .crest-orbit.mobile-motion .orbit-card.crest-entered{opacity:1}
+ .people-history .crest-stage.has-mobile-slider .crest-controls{display:flex!important;justify-content:flex-end;padding:0 6px 4px}
+ .people-history .has-mobile-slider .crest-motion-control{position:static;width:auto;height:auto;clip-path:none;overflow:visible;padding:7px 10px;border:0;border-radius:999px;background:transparent;color:#80602e;font-size:11px;cursor:pointer}
+ .people-history .crest-orbit.mobile-slider{display:flex;align-items:center;gap:14px;padding:20px 6px 30px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-behavior:auto;overscroll-behavior-x:contain;touch-action:pan-x pan-y;max-width:620px}
+ .people-history .crest-orbit.mobile-slider::-webkit-scrollbar{display:none}
+ .people-history .crest-orbit.mobile-slider .orbit-card{flex:0 0 clamp(126px,43vw,185px);width:clamp(126px,43vw,185px);height:auto;aspect-ratio:1.35;transform:none;translate:none;opacity:1;animation:none!important;transition:none;box-shadow:0 9px 22px #44341d12,0 3px 7px #44341d08}
 }
 @media(prefers-reduced-motion:reduce){.people-history .crest-controls{display:none!important}.people-history .orbit-card{transform:none!important;translate:none!important;animation:none!important}}
 /* Heritage: photographic editorial, with an oversized gold figure in the image. */
