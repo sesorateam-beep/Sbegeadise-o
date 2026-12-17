@@ -287,18 +287,22 @@ try {
           const orbit=page.locator('[data-crest-orbit]');await orbit.scrollIntoViewIfNeeded();await page.waitForTimeout(900);
           const cards=orbit.locator('[data-orbit-card]');
           if(await cards.count()!==10)issue('Mobile crest count');
-          if(await page.locator('[data-motion-control]').isVisible())issue('Mobile crest pause control visible');
           const widths=await cards.evaluateAll(els=>els.map(e=>e.clientWidth));if(Math.max(...widths)-Math.min(...widths)>2)issue('Mobile crest unequal sizes');
           if(name==='mobile'){
-            await cards.first().scrollIntoViewIfNeeded();
-            const sample=()=>cards.evaluateAll(els=>els.slice(0,4).map(e=>parseFloat(e.style.getPropertyValue('--crest-scroll'))));
-            await page.waitForTimeout(500);const a=await sample();
-            await page.evaluate(()=>window.scrollBy({top:240,behavior:'instant'}));await page.waitForTimeout(400);const b=await sample();
-            if(!a.some((p,i)=>Math.abs(p-b[i])>2))issue('Mobile crest scroll displacement missing');
-            await page.waitForTimeout(600);const c=await sample();if(b.some((p,i)=>Math.abs(p-c[i])>.5))issue('Mobile crests drift while stationary');
+            if(await orbit.locator('[data-crest-copy]').count()!==10)issue('Mobile crest loop copies missing');
+            const sample=()=>orbit.evaluate(el=>el.scrollLeft);
+            const a=await sample();await page.waitForTimeout(1000);const b=await sample();
+            if(Math.abs(b-a)<8)issue('Mobile crest autonomous movement missing');
+            const control=page.locator('[data-motion-control]');if(!await control.isVisible())issue('Mobile crest pause control missing');
+            await control.click();const stopped=await sample();await page.waitForTimeout(600);if(Math.abs((await sample())-stopped)>2)issue('Mobile crest pause failed');
+            await control.click();await page.waitForTimeout(700);if(Math.abs((await sample())-stopped)<4)issue('Mobile crest resume failed');
+            if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))issue('Mobile crest page overflow');
+          }else{
+            if(await orbit.locator('[data-crest-copy]').count())issue('Reduced-motion crest loop active');
+            if(await page.locator('[data-motion-control]').isVisible())issue('Reduced-motion crest pause visible');
           }
           const boxes=await cards.evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom}}));
-          if(boxes.some(a=>a.left<0||a.right>options.viewport.width+1))issue('Mobile crest outside viewport');
+          if(name!=='mobile'&&boxes.some(a=>a.left<0||a.right>options.viewport.width+1))issue('Mobile crest outside viewport');
           if(boxes.some((a,i)=>boxes.slice(i+1).some(b=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>2&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2)))issue('Mobile crest overlap');
           await page.screenshot({path:'browser-review/'+name+'-crest-gallery.png'});
         }
