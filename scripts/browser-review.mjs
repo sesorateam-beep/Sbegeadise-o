@@ -122,6 +122,9 @@ try {
             }
             await capture(page.locator('.home-decisions'),'home-decisions');
             if(await page.locator('.home-decisions img').count())issue('Repeated needs images');
+            if(await page.locator('.decision-piece').count()!==4)issue('Decision visual pieces');
+            if(!await page.locator('#necesidades').evaluate(e=>e.style.getPropertyValue('--decision-distance')!==''))issue('Decision visual scroll');
+            if(await page.locator('#mtc .mtc-float').count()!==3)issue('Product visual layers');
             if(await page.locator('#contacto').count())issue('Duplicate MTC closing');
             if(await page.locator('#mtc .manifesto-line').count())issue('Manifesto must be independent');
             if(await page.locator('#manifiesto .manifesto-line').count()!==4)issue('Home manifesto count');
