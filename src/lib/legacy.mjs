@@ -11,7 +11,7 @@ function parse(slug) {
   if (head == null || !body || !header || !footer || !body.startsWith(header)) throw new Error('Unsupported legacy page structure: '+slug);
   const logo='<img class="sb-signature" src="/sbegea-logo-negro.webp" width="1024" height="276" alt="SB&amp;EGEA">';
   const brand=part=>part.replace(/<img class="brand-mark"[^>]+><span class="brand-name">[\s\S]*?<\/small><\/span>/,logo);
-  const signed=brand(footer).replace(/(<a [^>]+>)SB&amp;EGEA<\/a>(?:<p>Mejora tu club<\/p>)?/,'$1'+logo+'</a>');
+  const signed=brand(footer).replaceAll('href="https://www.instagram.com/"','href="https://www.instagram.com/mejoratuclub/"').replaceAll('href="https://www.linkedin.com/"','href="https://www.linkedin.com/company/mejoratuclub/posts/?feedView=all"').replace(/(<a [^>]+>)SB&amp;EGEA<\/a>(?:<p>Mejora tu club<\/p>)?/,'$1'+logo+'</a>');
   const nav=brand(header);
   return {head,body:body.replace(header,()=>nav).replace(footer,()=>signed),header:nav,footer:signed};
 }

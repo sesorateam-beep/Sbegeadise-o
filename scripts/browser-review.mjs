@@ -117,6 +117,18 @@ try {
               await page.waitForTimeout(900);
               await page.screenshot({path:'browser-review/gallery-hover.jpg'});
             }
+            const needScenes=page.locator('.needs-scene');
+            if(await needScenes.count()!==4)issue('Home needs count');
+            if(name==='desktop'){
+              await page.locator('.needs-choice').nth(2).click({timeout:4000});
+              if(await page.locator('.needs-choice').nth(2).getAttribute('aria-pressed')!=='true')issue('Home needs choice');
+              await capture(needScenes.nth(2),'home-needs');
+              if(!await needScenes.nth(2).isVisible())issue('Home needs active scene');
+            }else{
+              for(let i=0;i<4;i++){await capture(needScenes.nth(i),'home-needs-'+i);if(!await needScenes.nth(i).isVisible())issue('Home needs mobile scene '+i)}
+            }
+            if(await page.locator('.manifesto-line').count()!==4)issue('Home manifesto count');
+            if(!await page.locator('.manifesto-line').first().evaluate(e=>e.style.getPropertyValue('--manifest-progress')!==''))issue('Home manifesto motion');
             const links=page.locator('.arena-services a.arena-service');
             if(await links.count()!==5)issue('Service count');
             for(let i=0;i<5;i++)if(await links.nth(i).getAttribute('href')!=='/servicios/#servicio-'+(i+1))issue('Service destination');
