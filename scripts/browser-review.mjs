@@ -124,7 +124,7 @@ try {
             if(await page.locator('.home-decisions img').count())issue('Repeated needs images');
             if(await page.locator('.decision-piece').count()!==4)issue('Decision visual pieces');
             if(!await page.locator('#necesidades').evaluate(e=>e.style.getPropertyValue('--decision-distance')!==''))issue('Decision visual scroll');
-            if(await page.locator('#mtc .mtc-float').count()!==3)issue('Product visual layers');
+            if(await page.locator('#mtc .mtc-scene-labels span').count()!==3||await page.locator('#mtc .mtc-float').count())issue('Product showcase differentiation');
             if(await page.locator('#contacto').count())issue('Duplicate MTC closing');
             if(await page.locator('#mtc .manifesto-line').count())issue('Manifesto must be independent');
             if(await page.locator('#manifiesto .manifesto-line').count()!==4)issue('Home manifesto count');
@@ -147,7 +147,7 @@ try {
               await capture(scene,'product-tour'+i);
               if(!await scene.evaluate(e=>e.classList.contains('in-view')))issue('Product tour reveal '+i);
               if(i===0&&!await scene.locator('img').evaluate(i=>i.complete&&i.naturalWidth>0))issue('Product tour image');
-              if(i===1&&await scene.locator('.tour-art-node').count()!==4)issue('Product tour iconic areas');
+              if(i===1&&await scene.locator('.signal-step').count()!==3)issue('Product tour signal sequence');
             }
             if(await scenes.locator('img').count()!==1)issue('Product tour should have one screenshot');
             await page.locator('[aria-controls="module-1"]').click({timeout:4000});
