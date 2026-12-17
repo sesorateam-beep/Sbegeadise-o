@@ -293,9 +293,9 @@ try {
             const sample=()=>orbit.evaluate(el=>el.scrollLeft);
             const a=await sample();await page.waitForTimeout(1000);const b=await sample();
             if(Math.abs(b-a)<8)issue('Mobile crest autonomous movement missing');
-            const control=page.locator('[data-motion-control]');if(!await control.isVisible())issue('Mobile crest pause control missing');
-            await control.click();const stopped=await sample();await page.waitForTimeout(600);if(Math.abs((await sample())-stopped)>2)issue('Mobile crest pause failed');
-            await control.click();await page.waitForTimeout(700);if(Math.abs((await sample())-stopped)<4)issue('Mobile crest resume failed');
+            if(await page.locator('[data-motion-control]').isVisible())issue('Mobile crest pause button visible');
+            await orbit.evaluate(el=>el.dispatchEvent(new MouseEvent('click',{bubbles:true})));const stopped=await sample();await page.waitForTimeout(600);if(Math.abs((await sample())-stopped)>2)issue('Mobile crest tap pause failed');
+            await orbit.evaluate(el=>el.dispatchEvent(new MouseEvent('click',{bubbles:true})));await page.waitForTimeout(700);if(Math.abs((await sample())-stopped)<4)issue('Mobile crest tap resume failed');
             if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))issue('Mobile crest page overflow');
           }else{
             if(await orbit.locator('[data-crest-copy]').count())issue('Reduced-motion crest loop active');
