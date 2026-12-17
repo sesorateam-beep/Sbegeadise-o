@@ -368,6 +368,10 @@ main .services-film-copy p{color:#f3f1ec;font-size:clamp(16px,1.45vw,22px);line-
  main .services-film-copy p{color:#403f38;max-width:36ch}
 }
 @media(prefers-reduced-motion:reduce){main .services-film-video{visibility:hidden}}
+/* Editorial breathing room between the gold finance chapter, film and closing CTA. */
+main .services-film{padding-top:clamp(44px,6.5vw,110px)}
+main .services-film+.closing-finale{padding-top:clamp(40px,6vw,92px)}
+@media(max-width:850px){main .services-film{padding-top:36px}main .services-film-copy{padding-bottom:12px}main .services-film+.closing-finale{padding-top:36px}}
 /* Service titles are the main editorial hierarchy, not additional tags. */
 main .story h2,main .digital-stage h2,main .marketing-head h2{font-size:clamp(52px,6.65vw,102px);font-weight:600;line-height:1.04;letter-spacing:-.037em;max-width:100%;overflow-wrap:normal;word-break:normal;text-wrap:balance;padding-block:.035em .075em;opacity:1!important;overflow:visible}
 main .direction-lead h2,main .legal-lead h2{color:#171915}
