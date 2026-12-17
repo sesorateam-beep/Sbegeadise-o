@@ -18,3 +18,12 @@ const gitHash=createHash('sha1').update('blob '+film.length+'\0').update(film).d
 if(gitHash!=='f9bdf745c95992d1a64774b1329a8a016afd30dc')throw new Error('Home hero video integrity check failed');
 await writeFile(resolve(dest,'video-header-desktop.mp4'),film);
 console.log('Verified and reconstructed original home film');
+
+const servicesParts=resolve(root,'assets-source/services-film');
+const servicesNames=(await readdir(servicesParts)).filter(name=>name.endsWith('.b64')).sort();
+const servicesEncoded=(await Promise.all(servicesNames.map(name=>readFile(resolve(servicesParts,name),'utf8')))).join('');
+const servicesFilm=Buffer.from(servicesEncoded,'base64');
+const servicesHash=createHash('sha1').update('blob '+servicesFilm.length+'\0').update(servicesFilm).digest('hex');
+if(servicesHash!=='8c6be7a1a1aab6d237ea025dccc8a3134d56215e')throw new Error('Services original video integrity check failed');
+await writeFile(resolve(dest,'services-film.mp4'),servicesFilm);
+console.log('Verified and reconstructed original services film');

@@ -30,3 +30,6 @@ if (about.includes('data-team-pass')) throw new Error('Accreditation should not 
 const mtc = readFileSync('dist/mtc-system/index.html','utf8');
 for (const marker of ['animacion-ia-esfera-2.mp4','mtc-crm-onboarding-04.png','mtc-film','data-original-mtc-film','ambient-loop-video']) if(!mtc.includes(marker)) throw new Error('Missing MTC media '+marker);
 console.log('9 routes, original fragments and curated assets checked. Browser tests still required.');
+
+const servicesPage=readFileSync('dist/servicios/index.html','utf8');
+if(!servicesPage.includes('id="film-servicios"')||!servicesPage.includes('data-src="/services-film.mp4"')||!existsSync(resolve('dist','services-film.mp4'))||!existsSync(resolve('dist','services-film-poster.webp')))throw new Error('Services video missing');
