@@ -287,12 +287,24 @@ try {
           const orbit=page.locator('[data-crest-orbit]');await orbit.scrollIntoViewIfNeeded();await page.waitForTimeout(900);
           const cards=orbit.locator('[data-orbit-card]');
           if(await cards.count()!==10)issue('Mobile crest count');
-          if(name==='mobile'&&!await orbit.evaluate(e=>e.classList.contains('is-editorial-mobile')))issue('Mobile crest motion setup');
-          const widths=await cards.evaluateAll(els=>els.map(e=>e.clientWidth));if(Math.max(...widths)-Math.min(...widths)<20)issue('Mobile crest composition too uniform');
+          if(await page.locator('[data-motion-control]').isVisible())issue('Mobile crest pause control visible');
+          const widths=await cards.evaluateAll(els=>els.map(e=>e.clientWidth));if(Math.max(...widths)-Math.min(...widths)>2)issue('Mobile crest unequal sizes');
+          if(name==='mobile'){
+            await cards.first().scrollIntoViewIfNeeded();
+            const sample=()=>cards.evaluateAll(els=>els.slice(0,4).map(e=>{const r=e.getBoundingClientRect();return [r.x,r.y]}));
+            const a=await sample();await page.waitForTimeout(1000);const b=await sample();
+            if(!a.some((p,i)=>Math.hypot(p[0]-b[i][0],p[1]-b[i][1])>2))issue('Mobile crest autonomous movement missing');
+          }
           const boxes=await cards.evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom}}));
           if(boxes.some(a=>a.left<0||a.right>options.viewport.width+1))issue('Mobile crest outside viewport');
           if(boxes.some((a,i)=>boxes.slice(i+1).some(b=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>2&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2)))issue('Mobile crest overlap');
           await page.screenshot({path:'browser-review/'+name+'-crest-gallery.png'});
+        }
+        if(route==='/sobre-nosotros/'){
+          const heritage=page.locator('.heritage-portrait');await heritage.scrollIntoViewIfNeeded();await page.waitForTimeout(1500);
+          if(await heritage.locator('[data-count]').innerText()!=='25')issue('Heritage counter');
+          if(await heritage.locator('h2').count()!==1)issue('Heritage editorial composition');
+          await page.screenshot({path:'browser-review/'+name+'-heritage.png'});
         }
         if(route==='/servicios/'){
           if(await page.locator('.index-links').count())issue('Duplicated service index');
