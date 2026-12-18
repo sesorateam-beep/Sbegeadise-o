@@ -1055,6 +1055,55 @@ const content=[
 ['Responsabilidades bien definidas','Ordenar contratos, documentos y tareas permite saber quién debe revisar cada asunto y qué queda pendiente.','/servicios/#servicio-3'],
 ['Áreas que trabajan conectadas','Compartir la información necesaria entre secretaría, dirección y equipos evita duplicidades y facilita el trabajo cotidiano.','/servicios/#servicio-2']
 ];
-function activate(index){const item=content[index];if(!item)return;buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));detail.querySelector('[data-decision-title]').textContent=item[0];detail.querySelector('[data-decision-copy]').textContent=item[1];detail.querySelector('[data-decision-link]').href=item[2];detail.classList.remove('is-changing');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){requestAnimationFrame(()=>detail.classList.add('is-changing'))}}
-buttons.forEach((button,index)=>button.addEventListener('click',()=>activate(index)));
+const visual=buttons[0].closest('.decision-visual');
+const streams=visual.querySelectorAll('[data-stream]');
+const copy=detail.querySelector('.decision-live-copy');
+const motion=matchMedia('(prefers-reduced-motion:no-preference)');
+let active=0,hoverTimer,fade;
+function illuminate(index){
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+ streams.forEach((stream,i)=>stream.toggleAttribute('data-active',i===index));
+}
+illuminate(0);
+function activate(index){
+ clearTimeout(hoverTimer);
+ if(active===index)return;
+ active=index;
+ illuminate(index);
+ const [title,description,url]=content[index];
+ detail.querySelector('[data-decision-link]').href=url;
+ function render(){
+   copy.querySelector('[data-decision-title]').textContent=title;
+   copy.querySelector('[data-decision-copy]').textContent=description;
+ }
+ if(fade){fade.onfinish=null;fade.cancel()}
+ if(!motion.matches||!copy.animate){render();return}
+ fade=copy.animate([{opacity:1},{opacity:0,transform:'translateY(-5px)'}],105);
+ fade.onfinish=()=>{
+   render();
+   fade=copy.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:330,easing:'cubic-bezier(.2,.8,.2,1)'});
+ };
+}
+buttons.forEach((button,index)=>{
+ button.addEventListener('pointerenter',e=>{
+   if(e.pointerType!=='mouse'||visual.querySelector(':focus-visible'))return;
+   clearTimeout(hoverTimer);
+   hoverTimer=setTimeout(()=>activate(index),105);
+ });
+ button.addEventListener('pointerleave',()=>clearTimeout(hoverTimer));
+ button.addEventListener('focus',()=>{if(button.matches(':focus-visible'))activate(index)});
+ button.addEventListener('click',()=>activate(index));
+});
+visual.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||!motion.matches)return;
+ const r=visual.getBoundingClientRect();
+ visual.style.setProperty('--lean-x',((e.clientX-r.left)/r.width-.5)*10+'px');
+ visual.style.setProperty('--lean-y',((e.clientY-r.top)/r.height-.5)*10+'px');
+},{passive:true});
+visual.addEventListener('pointerleave',()=>{
+ visual.style.removeProperty('--lean-x');visual.style.removeProperty('--lean-y');
+});
+if('IntersectionObserver' in window){
+ new IntersectionObserver(([entry])=>visual.toggleAttribute('data-running',entry.isIntersecting)).observe(visual);
+}else visual.setAttribute('data-running','');
 })();</script></body></html>
