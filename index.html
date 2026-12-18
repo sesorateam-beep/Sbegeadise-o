@@ -754,7 +754,7 @@ main #blog .home-journal-intro{grid-column:1;grid-row:1;justify-self:start;max-w
 }
 </style><style id="home-film-exit">
 @media(prefers-reduced-motion:no-preference){
- main>.hero[data-exit]{translate:0 var(--drift)}
+ main>.hero[data-exit]{translate:0 var(--drift);clip-path:inset(0 0 var(--trim))}
  main>.hero[data-exit]>:is(img,.home-film){scale:var(--zoom);transform-origin:50% 50%}
  main>.hero[data-exit]>div{translate:0 var(--lift)}
  main>.hero[data-exit] h1{opacity:var(--headline-alpha)}
@@ -908,6 +908,7 @@ main #blog .home-journal-intro{grid-column:1;grid-row:1;justify-self:start;max-w
     </div>
   </footer><script>if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pending');o.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){e.classList.add('pending');o.observe(e)}})}</script><script>
 (()=>{const b=document.querySelector('.menu-trigger'),p=document.querySelector('#menu-panel');[...p.children].forEach((a,i)=>a.style.setProperty('--n',i));const set=open=>{b.setAttribute('aria-expanded',String(open));p.hidden=!open};b.addEventListener('click',()=>set(p.hidden));p.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){set(false);b.focus()}});document.addEventListener('click',e=>{if(!e.target.closest('.floating-nav'))set(false)});
+})();</script><script id="home-film-depth">(()=>{
 const hero=document.querySelector('main > .hero');
 const intro=document.querySelector('main > #nosotros');
 if(hero && intro){
@@ -924,19 +925,22 @@ if(hero && intro){
      return;
    }
    const height=hero.offsetHeight;
-   const travel=Math.min(innerHeight,height);
+   const travel=height;
    const p=clamp((scrollY-hero.offsetTop)/Math.max(1,travel));
    if(p===last)return;
    last=p;
    const compact=innerWidth<=850;
-   const overlap=Math.min(travel*.17,compact?78:142);
+   // Hold the image almost still as the next section starts to cover it.
+   const drift=travel*.86*(p-Math.pow(Math.max(0,p-.3),2)/1.4);
+   const push=1-Math.pow(1-clamp(p/.72),2);
    const write=(key,value)=>hero.style.setProperty(key,value);
-   write('--drift', (overlap*p)+'px');
-   write('--zoom',String(1+(compact ? .047 : .079)*ease(p)));
-   write('--lift',(-overlap*1.35*p)+'px');
-   write('--headline-alpha',String(1-ease((p-.11)/.49)));
-   write('--copy-alpha',String(1-ease((p-.06)/.41)));
-   intro.style.setProperty('--arrival',String(ease((p-.025)/.38)));
+   write('--drift',drift+'px');
+   write('--trim',Math.max(0,drift-70)+'px');
+   write('--zoom',String(1+(compact ? .23 : .29)*push));
+   write('--lift',(-drift-Math.min(travel*.14,115)*push)+'px');
+   write('--headline-alpha',String(1-ease((p-.025)/.38)));
+   write('--copy-alpha',String(1-ease(p/.29)));
+   intro.style.setProperty('--arrival',String(ease(p/.30)));
    hero.dataset.exit='';
    intro.dataset.arrival='';
  }
