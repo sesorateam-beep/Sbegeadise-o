@@ -1,33 +1,98 @@
 <section id="nosotros" class="intro reveal"><h2><span style="--step:0">Las</span> <span style="--step:1">personas</span> <span style="--step:2">siempre</span> <span style="--step:3">están</span> <em><span style="--step:4">en</span> <span style="--step:5">el</span> <span style="--step:6">centro</span></em></h2><div class="home-human-copy"><p>Personas, esfuerzo y decisiones compartidas sostienen la actividad deportiva cada temporada. Nuestro trabajo empieza escuchando a quienes hacen posible el club.</p><a class="home-editorial-link" href="/sobre-nosotros/">Conoce a nuestro equipo <span aria-hidden="true">↗</span></a></div></section>
 
 <style is:global>
+ main #nosotros.intro{
+   position:relative;isolation:isolate;overflow:clip;
+ }
+ main #nosotros.intro::after{
+   content:"";position:absolute;pointer-events:none;z-index:-1;
+   width:clamp(360px,48vw,760px);aspect-ratio:1;left:53%;top:50%;
+   background:url('/sbegea-isotipo-gold.webp') center / contain no-repeat;
+   transform:translate(-50%,-50%);opacity:.068;filter:grayscale(1);
+ }
  main #nosotros.intro h2>span{color:#171915}
+ main #nosotros.intro h2 span{display:inline-block}
  @supports (background-clip:text) or (-webkit-background-clip:text){
    main #nosotros.intro h2 em span{
-     background:var(--sb-action-gold);
+     background-image:linear-gradient(112deg,transparent 36%,#fff5d9bb 50%,transparent 64%),var(--sb-action-gold);
+     background-size:320% 100%,100% 100%;background-position:0% 50%,center;
      -webkit-background-clip:text;background-clip:text;color:transparent;
-     padding-block:.08em;
+     padding-block:.08em;margin-block:-.08em;
    }
  }
+ @media(max-width:850px){
+   main #nosotros.intro::after{width:93vw;left:72%;top:40%}
+ }
  @media(prefers-reduced-motion:no-preference){
-   main #nosotros.intro[data-arrival] h2 span{
-     --ink:clamp(0,calc((var(--reading,1) * 9 - var(--step)) / 3),1);
-     display:inline-block;
-     opacity:calc(.24 + .76 * var(--ink));
-     transform:translateY(calc((1 - var(--ink)) * .13em));
+   main #nosotros.intro::after{
+     translate:var(--px,0px) calc(var(--depth,0px) + var(--py,0px));
+     transition:filter .6s,opacity .6s,translate .32s ease-out;
    }
-   main #nosotros.intro[data-arrival] h2 em span{margin-block:-.08em}
-   main #nosotros.intro[data-arrival] .home-human-copy{
-     --copy-in:clamp(0,calc((var(--reading,1) - .32) * 1.65),1);
-     opacity:var(--copy-in);
-     translate:0 calc((1 - var(--copy-in)) * 20px);
+   main #nosotros.intro:is(:focus-within,[data-near])::after{filter:none;opacity:.155}
+   main #nosotros.intro[data-words="waiting"]:not(:focus-within) :is(h2 span,.home-human-copy){opacity:0}
+   main #nosotros.intro[data-words="show"] h2 span{
+     animation:people-rise .72s cubic-bezier(.16,.76,.22,1) calc(var(--step)*.095s) backwards;
    }
-   main #nosotros.intro[data-arrival]:focus-within{--reading:1!important}
+   main #nosotros.intro[data-words="show"] h2 em span{
+     animation-name:people-rise,people-glint;
+     animation-duration:.72s,.88s;
+     animation-delay:calc(var(--step)*.095s),calc(.36s + var(--step)*.12s);
+     animation-timing-function:cubic-bezier(.16,.76,.22,1),ease-in-out;
+   }
+   main #nosotros.intro[data-words="show"]:not(:focus-within) .home-human-copy{
+     animation:people-copy .76s cubic-bezier(.2,.7,.25,1) .48s backwards;
+   }
+   @keyframes people-rise{from{opacity:0;transform:translateY(.58em);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+   @keyframes people-glint{from{background-position:100% 50%,center}to{background-position:0% 50%,center}}
+   @keyframes people-copy{from{opacity:0;transform:translateY(25px)}}
    main #nosotros .home-editorial-link{transition:color .3s,transform .4s cubic-bezier(.22,.7,.2,1)}
    main #nosotros .home-editorial-link:is(:hover,:focus-visible){transform:translateX(5px)}
    main #nosotros .home-editorial-link:is(:hover,:focus-visible) span{transform:translate(3px,-3px)}
  }
  @media(forced-colors:active){
    main #nosotros.intro h2 em span{color:CanvasText;background:none}
+   main #nosotros.intro::after{display:none}
  }
 </style>
+<script>
+const people=document.querySelector<HTMLElement>('main #nosotros.intro');
+const title=people?.querySelector('h2');
+if(people && title){
+ const motion=matchMedia('(prefers-reduced-motion:no-preference)');
+ let raf=0;
+ function update(){
+   raf=0;
+   if(!motion.matches){delete people!.dataset.words;return}
+   const bounds=people!.getBoundingClientRect();
+   const vh=innerHeight;
+   if(bounds.top>=vh){people!.dataset.words='waiting';return}
+   if(bounds.bottom<=0)return;
+   const top=title!.getBoundingClientRect().top;
+   if(top<vh-Math.min(72,vh*.12)){
+     if(people!.dataset.words!=='show')people!.dataset.words='show';
+   }else if(!people!.dataset.words)people!.dataset.words='waiting';
+   const progress=(vh-bounds.top)/(vh+bounds.height);
+   people!.style.setProperty('--depth',((progress-.5)*Math.min(240,vh*.32))+'px');
+ }
+ function schedule(){if(!raf)raf=requestAnimationFrame(update)}
+ window.addEventListener('scroll',schedule,{passive:true});
+ window.addEventListener('resize',schedule);
+ window.addEventListener('pageshow',schedule);
+ motion.addEventListener('change',schedule);
+ people.addEventListener('pointermove',event=>{
+   if(event.pointerType==='touch'||!motion.matches)return;
+   const rect=people.getBoundingClientRect();
+   people.dataset.near='';
+   people.style.setProperty('--px',((event.clientX-rect.left)/rect.width-.5)*32+'px');
+   people.style.setProperty('--py',((event.clientY-rect.top)/rect.height-.5)*22+'px');
+ });
+ function reset(){
+   delete people!.dataset.near;
+   people!.style.removeProperty('--px');
+   people!.style.removeProperty('--py');
+ }
+ people.addEventListener('pointerleave',reset);
+ people.addEventListener('pointercancel',reset);
+ update();
+}
+</script>
