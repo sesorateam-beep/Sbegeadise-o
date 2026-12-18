@@ -1,11 +1,11 @@
 import { readFileSync,readdirSync,existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { routes,getPage,headerFor } from '../src/lib/legacy.mjs';
+import { routes,getPage,headerFor,sharedFooter } from '../src/lib/legacy.mjs';
 for(const slug of routes) {
   const {original,main,tail,active}=getPage(slug);
   const cut = slug === 'mtc-system' ? main.indexOf('<div class="ai-demo">') : -1;
   const output=readFileSync(resolve('dist',slug,'index.html'),'utf8');
-  for(const [label,fragment] of Object.entries({head:original.head,header:headerFor(active),main:slug===''?'':cut<0?main:main.slice(0,cut),after:cut<0?'':main.slice(cut),footer:original.footer,tail})) {
+  for(const [label,fragment] of Object.entries({head:original.head,header:headerFor(active),main:slug===''?'':cut<0?main:main.slice(0,cut),after:cut<0?'':main.slice(cut),footer:sharedFooter,tail})) {
     if(fragment && !output.includes(fragment)) throw new Error('Output differs in '+(slug||'/')+' '+label);
   }
   if(slug==='') {

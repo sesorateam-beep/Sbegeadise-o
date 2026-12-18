@@ -18,6 +18,8 @@ function parse(slug) {
 const home = parse('');
 export const sharedHeader = home.header;
 export const sharedFooter = home.footer;
+const footerStyle = home.head.match(/<style id="original-footer">[\s\S]*?<\/style>/)?.[0];
+if (!footerStyle) throw new Error('Missing Home footer styles');
 function originalHeaderFor(active) {
   return active ? sharedHeader.replaceAll('href="'+active+'"','href="'+active+'" aria-current="page"') : sharedHeader;
 }
@@ -31,8 +33,9 @@ export function getPage(slug) {
   const page = parse(slug);
   const active = page.header.match(/href="([^"]+)" aria-current="page"/)?.[1] ?? '';
   if (originalHeaderFor(active) !== page.header) throw new Error('Header differs: '+slug);
-  const hasSharedFooter = page.footer === sharedFooter;
+  const head = page.head.includes('.footer-stage') ? page.head : page.head + footerStyle;
   const afterHeader = page.body.slice(page.header.length);
   const index = afterHeader.indexOf(page.footer);
-  return {head:page.head,active,hasSharedFooter,main:hasSharedFooter ? afterHeader.slice(0,index) : afterHeader,tail:hasSharedFooter ? afterHeader.slice(index+page.footer.length) : '',original:page};
+  if (index < 0) throw new Error('Missing footer for '+slug);
+  return {head,active,hasSharedFooter:true,main:afterHeader.slice(0,index),tail:afterHeader.slice(index+page.footer.length),original:page};
 }
