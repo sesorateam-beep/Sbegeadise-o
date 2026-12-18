@@ -74,6 +74,41 @@ if(editorialMotion.matches&&'IntersectionObserver' in window){
  for(const el of sections){if(el.getBoundingClientRect().top>innerHeight*.9)el.classList.add('sb-motion-pending');observer.observe(el)}
  editorialMotion.addEventListener('change',()=>{if(!editorialMotion.matches){observer.disconnect();sections.forEach(el=>{el.classList.remove('sb-motion-pending');el.classList.add('sb-motion-ready')})}});
 }
+
+const linksBar=nav?.querySelector<HTMLElement>('nav.nav-pill');
+if(linksBar){
+  const links=Array.from(linksBar.querySelectorAll('a'));
+  let hovered:HTMLAnchorElement|null=null;
+  const placeGold=()=>{
+    const target=links.find(a=>a.matches(':focus-visible')) ?? hovered;
+    if(!target || !target.offsetWidth){
+      delete linksBar.dataset.highlight;
+      return;
+    }
+    const box=target.getBoundingClientRect();
+    const bar=linksBar.getBoundingClientRect();
+    linksBar.style.setProperty('--gold-x',(box.left-bar.left)+'px');
+    linksBar.style.setProperty('--gold-w',box.width+'px');
+    if(!linksBar.dataset.highlight){
+      // Position invisibly on entry, glide only between adjacent links.
+      void linksBar.offsetWidth;
+      linksBar.dataset.highlight='on';
+    }
+  };
+  links.forEach(a=>a.addEventListener('pointerenter',e=>{
+    if(e.pointerType==='touch')return;
+    hovered=a;
+    placeGold();
+  }));
+  function clearGold(){hovered=null;placeGold()}
+  linksBar.addEventListener('pointerleave',clearGold);
+  linksBar.addEventListener('pointercancel',clearGold);
+  linksBar.addEventListener('focusin',placeGold);
+  linksBar.addEventListener('focusout',()=>requestAnimationFrame(placeGold));
+  window.addEventListener('blur',clearGold);
+  const sizes=new ResizeObserver(placeGold);
+  links.forEach(a=>sizes.observe(a));
+}
 </script>
 <style is:global>
 header.floating-nav{transition:background .38s ease,color .38s ease,box-shadow .38s ease,border-color .38s ease}
@@ -149,4 +184,32 @@ body header.floating-nav[data-away="true"]:not(:has([aria-expanded="true"],:focu
  .philosophy-journey article:nth-child(3){transition-delay:.2s}
 }
 @media(prefers-reduced-motion:reduce){[data-sb-enter]{opacity:1!important;translate:none!important;transition:none!important}}
+
+@media(min-width:851px){
+ header.floating-nav nav.nav-pill{position:relative;isolation:isolate}
+ header.floating-nav nav.nav-pill::before{
+   content:"";position:absolute;pointer-events:none;z-index:-1;
+   left:0;top:50%;height:min(36px,94%);width:var(--gold-w,0px);
+   transform:translate3d(var(--gold-x,0px),-50%,0);
+   border-radius:999px;background:var(--sb-action-gold);
+   opacity:0;transition:opacity .2s ease-out;
+ }
+ header.floating-nav nav.nav-pill[data-highlight]::before{
+   opacity:.26;
+   transition:opacity .24s ease-out,transform .36s cubic-bezier(.22,.75,.22,1),width .36s cubic-bezier(.22,.75,.22,1);
+ }
+
+ header.floating-nav[data-tone="light"] nav.nav-pill[data-highlight]::before{opacity:.30}
+ header.floating-nav nav.nav-pill a{transition:color .24s ease}
+ body header.floating-nav[data-tone="light"] nav.nav-pill a:is(:hover,:focus-visible){color:#38240c!important}
+ body header.floating-nav:not([data-tone="light"]) nav.nav-pill a:is(:hover,:focus-visible){color:#fff!important}
+ @media(prefers-reduced-motion:reduce){
+   header.floating-nav nav.nav-pill[data-highlight]::before,header.floating-nav nav.nav-pill::before{transition:none}
+ }
+}
+@media(max-width:850px){
+ body header.floating-nav .menu-panel a:is(:active,:focus-visible){
+   background:var(--sb-action-gold)!important;color:#171915!important;border-radius:12px
+ }
+}
 </style>
