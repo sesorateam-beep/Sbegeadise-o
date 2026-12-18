@@ -403,35 +403,52 @@ main #servicios .arena-service:is(:focus-visible,:hover) .arena-service-icon svg
  #contacto.final-field>img{transform:translate3d(0,var(--cinema-pan,0px),0) scale(var(--cinema-scale,1.065));transition:transform .22s ease-out}
 }
 @media(prefers-reduced-motion:reduce){#mtc .mtc-background img,#contacto.final-field>img{transform:none!important;transition:none!important}}
-</style><style id="home-gallery-cinematic-v11">
-/* The frame always keeps its dimensions and rounded corners. */
+</style><style id="home-gallery-cinematic-v12">
 main #galeria .shot,main #galeria .shot.pending{clip-path:none!important;transform:none!important;opacity:1!important}
-main #galeria .shot picture{clip-path:none!important;transition:none!important;aspect-ratio:16/9;overflow:hidden;border-radius:clamp(18px,2.1vw,38px);background:#e5e1d8}
+main #galeria .shot{--radius:clamp(18px,2.1vw,38px);--beat:0s}
+main #galeria .shot:nth-child(2){--beat:.07s}
+main #galeria .shot:nth-child(3){--beat:.13s}
+main #galeria .shot picture{clip-path:inset(0 round var(--radius));aspect-ratio:16/9;overflow:hidden;border-radius:var(--radius);background:#e5e1d8;transition:none}
 main #galeria .shot picture img{display:block;height:100%!important;width:100%!important;object-fit:cover;aspect-ratio:auto!important;transform:none!important;scale:1;transition:none!important}
 main #galeria .shot h3 span{opacity:1;transform:none}
 main #galeria .shot p{translate:none}
+main #galeria .shot h3 .key-word{
+ background-image:linear-gradient(100deg,#181b18 35%,transparent 65%),var(--sb-action-gold);
+ background-size:320% 100%,100% 100%;background-position:0% 50%,center;
+ background-clip:text;-webkit-background-clip:text;padding-block:.1em;margin-block:-.1em;
+ transition:background-position .62s cubic-bezier(.22,.7,.21,1)
+}
+@media(hover:hover) and (pointer:fine){
+ main #galeria .shot:hover h3 .key-word{background-position:100% 50%,center}
+}
 @media(prefers-reduced-motion:no-preference){
- main #galeria .shot picture{transition:opacity .8s cubic-bezier(.22,.7,.2,1),translate .95s cubic-bezier(.16,1,.3,1)!important}
- main #galeria .shot picture img{transform:translate3d(var(--gallery-pointer-x,0%),calc(var(--gallery-pan,0%) + var(--gallery-pointer-y,0%)),0) scale(var(--gallery-zoom,1.10))!important;transition:transform .32s ease-out!important}
- main #galeria .shot>div{transition:translate .85s cubic-bezier(.16,1,.3,1),opacity .65s ease}
- main #galeria .shot.gallery-await picture{opacity:.18;translate:0 32px}
- main #galeria .shot.gallery-await>div{opacity:.25;translate:0 20px}
- main #galeria .shot.gallery-arrived picture{opacity:1;translate:0 0}
- main #galeria .shot.gallery-arrived>div{opacity:1;translate:0 0;transition-delay:.12s}
- main #galeria .shot.gallery-arrived picture img{animation:gallery-image-settle 1.35s cubic-bezier(.16,1,.3,1) both}
- @keyframes gallery-image-settle{from{scale:1.15}to{scale:1}}
+ main #galeria .shot picture{
+  transition:clip-path 1.12s cubic-bezier(.16,.78,.22,1) var(--beat);
+ }
+ main #galeria .shot picture img{
+  transform:translate3d(var(--gallery-pointer-x,0%),calc(var(--gallery-pan,0%) + var(--gallery-pointer-y,0%)),0) scale(var(--gallery-zoom,1.10))!important;
+  transition:transform .35s ease-out,scale .85s cubic-bezier(.2,.72,.24,1)!important
+ }
+ main #galeria .shot.gallery-await picture{clip-path:inset(4% 78% 4% 0 round var(--radius))}
+ main #galeria .shot.gallery-await:nth-child(2) picture{clip-path:inset(4% 0 4% 78% round var(--radius))}
+ main #galeria .shot.gallery-await:nth-child(3) picture{clip-path:inset(0 3% 75% 3% round var(--radius))}
+ main #galeria .shot.gallery-await picture img{scale:1.10}
+ main #galeria .shot>div{transition:translate .8s cubic-bezier(.16,1,.3,1),opacity .65s ease}
+ main #galeria .shot.gallery-await>div{opacity:0;translate:0 25px}
+ main #galeria .shot.gallery-arrived>div{opacity:1;translate:0 0;transition-delay:calc(.16s + var(--beat))}
 }
-@media(max-width:850px){
- main #galeria .shot picture{aspect-ratio:16/10}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ main #galeria .shot picture:hover img{scale:1.055}
 }
-@media(max-width:850px) and (prefers-reduced-motion:no-preference){
- main #galeria .shot.gallery-await picture{translate:0 40px;opacity:.12}
- main #galeria .shot.gallery-await>div{translate:0 24px}
+@media(max-width:850px){main #galeria .shot picture{aspect-ratio:16/10}}
+@media(hover:none),(pointer:coarse){
+ main #galeria .shot.gallery-arrived h3 .key-word{background-position:100% 50%,center;transition-delay:.38s}
 }
 @media(prefers-reduced-motion:reduce){
- main #galeria .shot picture,main #galeria .shot>div{translate:none!important;opacity:1!important;transition:none!important}
- main #galeria .shot picture img{transform:none!important;scale:1!important;animation:none!important}
+ main #galeria .shot h3 .key-word{transition:none}
+ main #galeria .shot picture img{scale:1!important}
 }
+@media(forced-colors:active){main #galeria .shot h3 .key-word{-webkit-text-fill-color:currentColor;background:none}}
 </style><style id="home-editorial-story-v13">
 main .hero p{max-width:49ch}
 main .home-decisions{padding:clamp(64px,8vw,130px) 7vw;background:#faf9f5;color:#181a17;overflow:clip}
@@ -977,7 +994,7 @@ if(matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-p
   },{passive:true});
  });
 }
-</script><script id="home-gallery-cinematic-v11">
+</script><script id="home-gallery-cinematic-v12">
 (()=>{
  const media=matchMedia('(prefers-reduced-motion:no-preference)');
  const scenes=[...document.querySelectorAll('#galeria .shot')];
@@ -987,9 +1004,10 @@ if(matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-p
    pending=false;if(!media.matches)return;
    for(const scene of scenes){
      const picture=scene.querySelector('picture'),rect=picture.getBoundingClientRect();
+     if(rect.bottom<0 || rect.top>innerHeight)continue;
      const p=clamp((innerHeight-rect.top)/(innerHeight+rect.height));
-     scene.style.setProperty('--gallery-pan',((.5-p)*7).toFixed(3)+'%');
-     scene.style.setProperty('--gallery-zoom',(1.10+(1-p)*.035).toFixed(4));
+     scene.style.setProperty('--gallery-pan',((.5-p)*9).toFixed(3)+'%');
+     scene.style.setProperty('--gallery-zoom',(1.04+Math.abs(.5-p)*.15).toFixed(4));
    }
  }
  function schedule(){if(!pending&&media.matches){pending=true;requestAnimationFrame(update)}}
@@ -999,10 +1017,10 @@ if(matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-p
  }
  function setup(){
    if(!media.matches||!('IntersectionObserver' in window))return;
-   observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)reveal(entry.target)}),{threshold:.12,rootMargin:'0px 0px -24px 0px'});
+   observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)reveal(entry.target)}),{threshold:.08,rootMargin:'0px 0px -14px 0px'});
    for(const scene of scenes){
      if(scene.classList.contains('gallery-arrived'))continue;
-     if(scene.getBoundingClientRect().top>=innerHeight){scene.classList.add('gallery-await');observer.observe(scene)}
+     if(scene.getBoundingClientRect().top>=innerHeight*.94){scene.classList.add('gallery-await');observer.observe(scene)}
      else reveal(scene);
    }
  }
@@ -1011,8 +1029,8 @@ if(matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-p
    picture.addEventListener('pointermove',e=>{
      if(e.pointerType!=='mouse'||!media.matches)return;
      const r=picture.getBoundingClientRect();
-     scene.style.setProperty('--gallery-pointer-x',((.5-clamp((e.clientX-r.left)/r.width))*1.6).toFixed(2)+'%');
-     scene.style.setProperty('--gallery-pointer-y',((.5-clamp((e.clientY-r.top)/r.height))*1.2).toFixed(2)+'%');
+     scene.style.setProperty('--gallery-pointer-x',((.5-clamp((e.clientX-r.left)/r.width))*3.2).toFixed(2)+'%');
+     scene.style.setProperty('--gallery-pointer-y',((.5-clamp((e.clientY-r.top)/r.height))*2.6).toFixed(2)+'%');
    },{passive:true});
    picture.addEventListener('pointerleave',()=>{scene.style.removeProperty('--gallery-pointer-x');scene.style.removeProperty('--gallery-pointer-y')});
    picture.querySelector('img')?.addEventListener('load',schedule,{once:true});
