@@ -111,6 +111,10 @@ if(linksBar){
 }
 </script>
 <style is:global>
+/* Hide only the viewport scrollbar, preserving native scrolling and inner controls. */
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none;width:0;height:0}
+
 header.floating-nav{transition:background .38s ease,color .38s ease,box-shadow .38s ease,border-color .38s ease}
 header.floating-nav[data-tone="light"]{background:rgba(255,255,255,.92)!important;color:#191a17!important;border-color:rgba(20,20,17,.065)!important;box-shadow:0 10px 38px #211a1114!important;backdrop-filter:blur(20px)}
 header.floating-nav[data-tone="light"] .brand-name,header.floating-nav[data-tone="light"] .nav-pill a{color:#191a17!important}
