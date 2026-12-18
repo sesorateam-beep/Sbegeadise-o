@@ -4,6 +4,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import { getPage } from '../lib/legacy.mjs';
 import HomeHero from '../components/home/HomeHero.astro';
 import HomePeople from '../components/home/HomePeople.astro';
+import HomeRibbon from '../components/home/HomeRibbon.astro';
 import HomeGallery from '../components/home/HomeGallery.astro';
 import HomeDecisions from '../components/home/HomeDecisions.astro';
 import HomeServices from '../components/home/HomeServices.astro';
@@ -17,4 +18,4 @@ const { head, active, tail, hasSharedFooter } = getPage('');
 if (!hasSharedFooter) throw new Error('Home shared footer mismatch');
 ---
 <!doctype html>
-<html lang="es"><head><Fragment set:html={head} /></head><body><SiteHeader active={active} /><main><HomeHero /><HomePeople /><HomeGallery /><HomeDecisions /><HomeServices /><HomeMethod /><HomeMtc /><HomeFaq /><HomeManifesto /><HomeJournal /></main><SiteFooter /><Fragment set:html={tail} /></body></html>
+<html lang="es"><head><Fragment set:html={head} /></head><body><SiteHeader active={active} /><main><HomeHero /><HomePeople /><HomeRibbon /><HomeGallery /><HomeDecisions /><HomeServices /><HomeMethod /><HomeMtc /><HomeFaq /><HomeManifesto /><HomeJournal /></main><SiteFooter /><Fragment set:html={tail} /></body></html>
