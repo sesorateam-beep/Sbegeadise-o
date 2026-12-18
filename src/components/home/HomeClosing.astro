@@ -1,0 +1,188 @@
+<div class="section-logo-scroll" id="transicion-inmersiva" role="region" aria-label="SB&amp;EGEA" data-nav-tone="dark">
+  <div class="logo-scroll-sticky">
+    <canvas id="logo-scroll-canvas" class="logo-canvas" aria-hidden="true"></canvas>
+    <div class="logo-scroll-overlay">
+      <p class="logo-scroll-quote">Profesionalizar la estructura. <span class="logo-quote-gold">Impulsar el futuro del club.</span></p>
+    </div>
+  </div>
+</div>
+<style>
+.section-logo-scroll {
+  position: relative;
+  height: 205vh;
+  background-color: #000000;
+  z-index: 12;
+}
+
+@media (max-width: 768px) {
+  .section-logo-scroll {
+    height: 190svh;
+  }
+}
+
+.logo-scroll-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000000;
+}
+
+.logo-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.logo-scroll-overlay {
+  position: absolute;
+  bottom: 9vh;
+  left: 0;
+  right: 0;
+  text-align: center;
+  pointer-events: none;
+  z-index: 10;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-scroll-quote {
+  font-family: Manrope, sans-serif;
+  font-size: clamp(1.35rem, 2.25vw, 2.15rem);
+  font-weight: 500;
+  color: #f4f0e8;
+  margin: 0;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+}
+
+.logo-quote-gold {
+  font-family: inherit;
+  font-style: normal;
+  font-weight: inherit;
+  color: #d4a652;
+}
+
+
+.logo-scroll-overlay{opacity:0}
+@media (prefers-reduced-motion:reduce){
+ .section-logo-scroll{height:100svh}
+ .logo-scroll-overlay{opacity:1}
+}
+@media(max-height:460px){.logo-scroll-quote{font-size:clamp(14px,4vh,18px)}.logo-scroll-overlay{bottom:5svh}}
+</style>
+<script>
+import {gsap} from 'gsap';
+import {ScrollTrigger} from 'gsap/ScrollTrigger';
+gsap.registerPlugin(ScrollTrigger);
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let logoCanvas = null;
+let logoCtx = null;
+let logoImage = null;
+const logoProgressController = { progress: 0 };
+
+function setupLogoScrollChoreography() {
+  logoCanvas = document.getElementById('logo-scroll-canvas');
+  const section = document.getElementById('transicion-inmersiva');
+  if (!logoCanvas || !section) return;
+
+  const customLogoSrc = section.dataset.logoSrc || logoCanvas.dataset.logoSrc || '/sbegea-logo-dorado.webp';
+
+  logoCtx = logoCanvas.getContext('2d');
+  if (!logoCtx) return;
+  logoImage = new Image();
+  logoImage.decoding = 'async';
+  logoImage.onload = () => renderLogoWordmark();
+  logoImage.src = customLogoSrc;
+
+  function renderLogoWordmark(progress = logoProgressController.progress) {
+    if (!logoCtx || !logoCanvas || !logoImage?.complete || !logoImage.naturalWidth) return;
+
+    const canvasW = logoCanvas.width;
+    const canvasH = logoCanvas.height;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const isMobileCanvas = (window.innerWidth || canvasW) <= 768;
+    const clampedProgress = Math.min(Math.max(progress, 0), 1);
+    const smoothProgress = 0.5 - Math.cos(clampedProgress * Math.PI) / 2;
+    const aspect = logoImage.naturalWidth / logoImage.naturalHeight;
+
+    const minW = isMobileCanvas ? canvasW * .34 : Math.min(canvasW * .32, 460 * dpr);
+    const maxWByWidth = isMobileCanvas ? canvasW * .9 : Math.min(canvasW * .9, 1280 * dpr);
+    const maxW = Math.min(maxWByWidth, canvasH * .56 * aspect);
+    const drawW = minW + (maxW - minW) * smoothProgress;
+    const drawH = drawW / aspect;
+    const drawX = (canvasW - drawW) / 2;
+    const drawY = canvasH * 0.47 - drawH / 2;
+
+    logoCtx.clearRect(0, 0, canvasW, canvasH);
+    logoCtx.save();
+    logoCtx.globalAlpha = 0.78 + smoothProgress * 0.22;
+    logoCtx.drawImage(logoImage, drawX, drawY, drawW, drawH);
+    logoCtx.restore();
+  }
+
+  let lastCanvasW = 0;
+  let lastCanvasH = 0;
+  function resizeLogoCanvas(force = false) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const parent = logoCanvas.parentElement || section;
+    const w = parent.clientWidth || window.innerWidth;
+    const h = parent.clientHeight || window.innerHeight;
+    if (!force && w === lastCanvasW && Math.abs(h - lastCanvasH) < 120) return;
+    lastCanvasW = w;
+    lastCanvasH = h;
+    logoCanvas.width = Math.round(w * dpr);
+    logoCanvas.height = Math.round(h * dpr);
+    renderLogoWordmark();
+  }
+  window.addEventListener('resize', () => resizeLogoCanvas(false), { passive: true });
+  window.addEventListener('orientationchange', () => resizeLogoCanvas(true), { passive: true });
+  resizeLogoCanvas(true);
+
+  const overlay = section.querySelector('.logo-scroll-overlay');
+  const paintOverlay = (progress = logoProgressController.progress) => {
+    if (!overlay) return;
+    const norm = Math.min(Math.max((progress - 0.14) / 0.34, 0), 1);
+    const eased = 1 - Math.pow(1 - norm, 2.2);
+    overlay.style.opacity = eased.toFixed(3);
+    overlay.style.transform = `translate3d(0, ${((1 - eased) * 18).toFixed(1)}px, 0)`;
+  };
+
+  if (prefersReducedMotion || typeof ScrollTrigger === 'undefined') {
+    logoProgressController.progress = 1;
+    renderLogoWordmark(1);
+    paintOverlay(1);
+    return;
+  }
+
+  logoProgressController.progress = 0;
+  renderLogoWordmark(0);
+  paintOverlay(0);
+
+  gsap.to(logoProgressController, {
+    progress: 1,
+    ease: 'none',
+    onUpdate: () => {
+      renderLogoWordmark(logoProgressController.progress);
+      paintOverlay(logoProgressController.progress);
+    },
+    scrollTrigger: {
+      trigger: section,
+      start: 'top 22%',
+      end: 'bottom bottom',
+      scrub: 0.65,
+    },
+  });
+}
+setupLogoScrollChoreography();
+</script>
