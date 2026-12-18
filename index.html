@@ -941,6 +941,10 @@ if(hero && intro){
    write('--headline-alpha',String(1-ease((p-.025)/.38)));
    write('--copy-alpha',String(1-ease(p/.29)));
    intro.style.setProperty('--arrival',String(ease(p/.30)));
+   // Match the reading sequence to the white panel entering the viewport.
+   const entered=innerHeight-height+scrollY-hero.offsetTop;
+   const runway=Math.min(height,innerHeight);
+   intro.style.setProperty('--reading',String(clamp((entered/runway-.10)/.51)));
    hero.dataset.exit='';
    intro.dataset.arrival='';
  }

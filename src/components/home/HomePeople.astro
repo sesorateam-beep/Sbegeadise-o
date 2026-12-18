@@ -1,1 +1,33 @@
-<section id="nosotros" class="intro reveal"><h2>Las personas siempre están <em>en el centro</em></h2><div class="home-human-copy"><p>Personas, esfuerzo y decisiones compartidas sostienen la actividad deportiva cada temporada. Nuestro trabajo empieza escuchando a quienes hacen posible el club.</p><a class="home-editorial-link" href="/sobre-nosotros/">Conoce a nuestro equipo <span aria-hidden="true">↗</span></a></div></section>
+<section id="nosotros" class="intro reveal"><h2><span style="--step:0">Las</span> <span style="--step:1">personas</span> <span style="--step:2">siempre</span> <span style="--step:3">están</span> <em><span style="--step:4">en</span> <span style="--step:5">el</span> <span style="--step:6">centro</span></em></h2><div class="home-human-copy"><p>Personas, esfuerzo y decisiones compartidas sostienen la actividad deportiva cada temporada. Nuestro trabajo empieza escuchando a quienes hacen posible el club.</p><a class="home-editorial-link" href="/sobre-nosotros/">Conoce a nuestro equipo <span aria-hidden="true">↗</span></a></div></section>
+
+<style is:global>
+ main #nosotros.intro h2>span{color:#171915}
+ @supports (background-clip:text) or (-webkit-background-clip:text){
+   main #nosotros.intro h2 em span{
+     background:var(--sb-action-gold);
+     -webkit-background-clip:text;background-clip:text;color:transparent;
+     padding-block:.08em;
+   }
+ }
+ @media(prefers-reduced-motion:no-preference){
+   main #nosotros.intro[data-arrival] h2 span{
+     --ink:clamp(0,calc((var(--reading,1) * 9 - var(--step)) / 3),1);
+     display:inline-block;
+     opacity:calc(.24 + .76 * var(--ink));
+     transform:translateY(calc((1 - var(--ink)) * .13em));
+   }
+   main #nosotros.intro[data-arrival] h2 em span{margin-block:-.08em}
+   main #nosotros.intro[data-arrival] .home-human-copy{
+     --copy-in:clamp(0,calc((var(--reading,1) - .32) * 1.65),1);
+     opacity:var(--copy-in);
+     translate:0 calc((1 - var(--copy-in)) * 20px);
+   }
+   main #nosotros.intro[data-arrival]:focus-within{--reading:1!important}
+   main #nosotros .home-editorial-link{transition:color .3s,transform .4s cubic-bezier(.22,.7,.2,1)}
+   main #nosotros .home-editorial-link:is(:hover,:focus-visible){transform:translateX(5px)}
+   main #nosotros .home-editorial-link:is(:hover,:focus-visible) span{transform:translate(3px,-3px)}
+ }
+ @media(forced-colors:active){
+   main #nosotros.intro h2 em span{color:CanvasText;background:none}
+ }
+</style>
