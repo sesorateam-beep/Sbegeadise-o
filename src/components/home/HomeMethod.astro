@@ -44,3 +44,12 @@ main #metodologia .route-chapter[data-current="true"] .route-details li{color:#5
 @media(max-width:850px){main #metodologia .route-chapter:nth-of-type(n){min-height:0}main #metodologia .route-details{grid-template-columns:1fr;gap:4px;margin-top:14px}main #metodologia .route-details li{font-size:13px}}
 @media(prefers-reduced-motion:reduce){main #metodologia .route-details li{transition:none}}
 </style>
+<style is:global id="home-method-details-editorial-v3">
+main #metodologia.method-flow .route-details{counter-reset:method-detail;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(10px,1.35vw,17px);list-style:none;padding:0;margin:clamp(20px,2.4vw,32px) 0 0;max-width:100%}
+main #metodologia.method-flow .route-details li{counter-increment:method-detail;display:grid;grid-template-columns:2.1rem minmax(0,1fr);gap:12px;align-items:start;min-width:0;padding:2px 0;color:#6b665d;font:500 clamp(14px,1.12vw,16px)/1.55 Manrope,sans-serif;transition:color .28s ease,transform .35s cubic-bezier(.16,1,.3,1)}
+main #metodologia.method-flow .route-details li:before{content:counter(method-detail,decimal-leading-zero);color:#a67d3b;font:600 13px/1.65 Manrope,sans-serif;letter-spacing:.04em}
+main #metodologia.method-flow .route-chapter[data-current="true"] .route-details li{color:#4f4a42}
+@media(hover:hover) and (pointer:fine){main #metodologia.method-flow .route-details li:hover{color:#805827;transform:translateX(5px)}}
+@media(max-width:850px){main #metodologia.method-flow .route-details{gap:9px;margin-top:18px}main #metodologia.method-flow .route-details li{font-size:14px;grid-template-columns:1.9rem minmax(0,1fr);gap:9px}}
+@media(prefers-reduced-motion:reduce){main #metodologia.method-flow .route-details li{transition:none}}
+</style>

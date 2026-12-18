@@ -1,12 +1,31 @@
-<section class="home-manifesto" id="manifiesto" aria-labelledby="manifest-title"><div class="manifest-logo-growth" aria-hidden="true"></div><div class="manifest-layout"><div class="manifest-heading"><h2 id="manifest-title">El futuro del deporte</h2><p>Clubes</p></div><div class="manifest-words"><div class="manifesto-line"><span>Más organizados</span></div><div class="manifesto-line"><span>Más conectados</span></div><div class="manifesto-line"><span>Más inteligentes</span></div><div class="manifesto-line"><span>Más preparados</span></div></div></div></section>
-
-<style is:global id="home-manifesto-logo-growth-v1">
-main .home-manifesto{position:relative;isolation:isolate}
-main .home-manifesto .manifest-logo-growth{position:absolute;z-index:0;left:50%;top:44%;width:min(82vw,1180px);aspect-ratio:1024/276;pointer-events:none;background:linear-gradient(110deg,#916730,#dfbd82 58%,#a77b38);-webkit-mask:url('/sbegea-logo-negro.webp') center/contain no-repeat;mask:url('/sbegea-logo-negro.webp') center/contain no-repeat;opacity:calc(.018 + var(--manifest-logo-progress,0)*.055);transform:translate(-50%,calc(-50% + var(--manifest-logo-progress,0)*16vh)) scale(calc(.22 + var(--manifest-logo-progress,0)*1.05));transform-origin:center;will-change:transform}
-main .home-manifesto .manifest-layout{position:relative;z-index:1}
-@media(max-width:700px){main .home-manifesto .manifest-logo-growth{width:118vw;top:48%;opacity:calc(.018 + var(--manifest-logo-progress,0)*.035)}}
-@media(prefers-reduced-motion:reduce){main .home-manifesto .manifest-logo-growth{opacity:.025;transform:translate(-50%,-50%) scale(.75);will-change:auto}}
+<section class="home-manifesto" id="manifiesto" aria-labelledby="manifest-title">
+  <div class="manifest-layout">
+    <div class="manifest-heading"><h2 id="manifest-title">El futuro del deporte</h2><p>Clubes</p></div>
+    <div class="manifest-words">
+      <div class="manifesto-line"><span>Más organizados</span></div>
+      <div class="manifesto-line"><span>Más conectados</span></div>
+      <div class="manifesto-line"><span>Más inteligentes</span></div>
+      <div class="manifesto-line"><span>Más preparados</span></div>
+    </div>
+  </div>
+</section>
+<style is:global id="home-manifesto-editorial-v3">
+main #manifiesto.home-manifesto{position:relative;isolation:isolate;display:block;min-height:0;overflow:clip;padding:clamp(74px,10vw,145px) 7vw;background:#f3f1ec;color:#181a17}
+main #manifiesto .manifest-layout{width:100%;max-width:1440px;margin:auto;display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(26px,5.5vw,82px);align-items:center}
+main #manifiesto .manifest-heading{position:static;min-width:0}
+main #manifiesto .manifest-heading h2{margin:0 0 clamp(10px,1.4vw,20px);color:#805827;font:650 clamp(14px,1.35vw,19px)/1.35 Manrope,sans-serif;letter-spacing:.01em;text-transform:none}
+main #manifiesto .manifest-heading p{margin:0;font:500 clamp(96px,15vw,210px)/.78 'Barlow Condensed',sans-serif;letter-spacing:-.06em;text-transform:uppercase;color:#181a17}
+main #manifiesto .manifest-words{min-width:0;display:grid;gap:clamp(3px,.6vw,9px);padding:0}
+main #manifiesto .manifesto-line{display:flex;justify-content:flex-start!important;align-items:center;min-height:clamp(88px,11.3vw,148px);padding:clamp(8px,1.2vw,16px) 0;overflow:visible;font:500 clamp(43px,6.35vw,88px)/.9 'Barlow Condensed',sans-serif;letter-spacing:-.035em;text-align:left!important;text-transform:uppercase;text-wrap:balance}
+main #manifiesto .manifesto-line span{display:inline-block;max-width:100%;white-space:normal;color:#181a17;translate:0 0}
+@media(max-width:850px){
+ main #manifiesto.home-manifesto{padding:clamp(62px,11vw,94px) 7vw}
+ main #manifiesto .manifest-layout{grid-template-columns:1fr;gap:clamp(26px,6vw,42px);align-items:start}
+ main #manifiesto .manifest-heading{display:flex;flex-direction:column;align-items:flex-start}
+ main #manifiesto .manifest-heading h2{margin-bottom:5px;font-size:15px}
+ main #manifiesto .manifest-heading p{font-size:clamp(91px,20vw,142px);line-height:.8}
+ main #manifiesto .manifest-words{gap:0}
+ main #manifiesto .manifesto-line{min-height:0;padding:clamp(11px,3vw,17px) 0;font-size:clamp(40px,9vw,65px);line-height:.93}
+}
+@media(prefers-reduced-motion:reduce){main #manifiesto .manifesto-line span{color:#181a17!important;-webkit-text-fill-color:#181a17!important;background:none!important;translate:none!important}}
 </style>
-<script is:inline>
-(()=>{const section=document.querySelector('#manifiesto');if(!section||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let queued=false;const paint=()=>{queued=false;const rect=section.getBoundingClientRect();const span=innerHeight+rect.height;const progress=Math.max(0,Math.min(1,(innerHeight-rect.top)/span));section.style.setProperty('--manifest-logo-progress',progress.toFixed(3))};const queue=()=>{if(!queued){queued=true;requestAnimationFrame(paint)}};addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue,{passive:true});addEventListener('pageshow',queue);paint()})();
-</script>

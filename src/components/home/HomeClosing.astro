@@ -1,0 +1,15 @@
+<div id="home-logo-finale" class="home-closing-mark" data-home-logo-finale role="region" aria-label="SB&amp;EGEA">
+  <div class="home-closing-stage" aria-hidden="true"><div class="home-closing-logo"></div></div>
+</div>
+<style is:global id="home-logo-finale-zoom-v1">
+main #home-logo-finale{position:relative;isolation:isolate;height:165svh;overflow:clip;background:#11130f}
+main #home-logo-finale:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,#dfbd8216,transparent 55%)}
+main #home-logo-finale .home-closing-stage{position:sticky;top:0;height:100svh;min-height:460px;display:grid;place-items:center}
+main #home-logo-finale .home-closing-logo{width:min(88vw,1024px);aspect-ratio:1024/276;background:linear-gradient(105deg,#f2d594 0%,#dfbd82 42%,#b4873f 78%,#f0d496 100%);-webkit-mask:url('/sbegea-logo-negro.webp') center/contain no-repeat;mask:url('/sbegea-logo-negro.webp') center/contain no-repeat;opacity:calc(.56 + var(--home-logo-progress,0)*.44);transform:scale(calc(.16 + var(--home-logo-progress,0)*1.1));transform-origin:center;filter:drop-shadow(0 0 30px #dfbd8225);will-change:transform,opacity;transition:filter .4s ease}
+@media(hover:hover) and (pointer:fine){main #home-logo-finale:hover .home-closing-logo{filter:drop-shadow(0 0 48px #dfbd8275)}}
+@media(max-width:700px){main #home-logo-finale{height:145svh}main #home-logo-finale .home-closing-stage{min-height:320px}main #home-logo-finale .home-closing-logo{width:86vw;transform:scale(calc(.2 + var(--home-logo-progress,0)*.9))}}
+@media(prefers-reduced-motion:reduce){main #home-logo-finale{height:70svh}main #home-logo-finale .home-closing-stage{position:relative}main #home-logo-finale .home-closing-logo{opacity:1;transform:scale(.84);will-change:auto;transition:none}}
+</style>
+<script is:inline>
+(()=>{const root=document.querySelector('#home-logo-finale');if(!root)return;const motion=matchMedia('(prefers-reduced-motion: no-preference)'),clamp=n=>Math.max(0,Math.min(1,n));let raf=0;function paint(){raf=0;if(!motion.matches)return;const r=root.getBoundingClientRect(),p=clamp((innerHeight-r.top)/(innerHeight+r.height));root.style.setProperty('--home-logo-progress',p.toFixed(3))}function queue(){if(!raf)raf=requestAnimationFrame(paint)}addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue,{passive:true});addEventListener('pageshow',queue);paint()})();
+</script>

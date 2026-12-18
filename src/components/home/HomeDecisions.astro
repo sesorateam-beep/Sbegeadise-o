@@ -1,169 +1,71 @@
-<section id="necesidades" class="home-decisions" aria-labelledby="needs-title"><div class="decision-story"><div class="decisions-copy"><h2 id="needs-title">Decisiones <em>que de verdad importan</em></h2><p>Dirigir una entidad implica mucho más que organizar su actividad deportiva. Una buena gestión ayuda a que las personas, los recursos y las responsabilidades funcionen en conjunto.</p></div><div class="decision-experience decision-editorial"><div class="decision-finale"><div class="decision-finale-atmosphere" aria-hidden="true"><span></span><span></span><span></span></div><p class="decision-phrase"><span>Cuando todas esas piezas funcionan de forma aislada,</span><strong>el club se desgasta.</strong></p><p class="decision-payoff"><span>Cuando se conectan con criterio,</span><strong>el club despega</strong></p></div></div></div></section>
+<section id="necesidades" class="home-decisions" aria-labelledby="needs-title">
+  <div class="decision-intro">
+    <div class="decision-intro-inner">
+      <h2 id="needs-title">Decisiones <em>que de verdad importan</em></h2>
+      <p>Dirigir una entidad implica mucho más que organizar su actividad deportiva. Una buena gestión ayuda a que las personas, los recursos y las responsabilidades funcionen en conjunto.</p>
+    </div>
+  </div>
+  <div class="decision-scroll-scene">
+    <div class="decision-finale">
+      <p class="decision-phrase"><span>Cuando todas esas piezas funcionan de forma aislada,</span><strong>el club se desgasta.</strong></p>
+      <p class="decision-payoff"><span>Cuando se conectan con criterio,</span><strong>el club despega.</strong></p>
+    </div>
+  </div>
+</section>
 
-<style is:global>
-/* One editorial scene: explore the diagram, understand each key, then discover the payoff. */
-main #necesidades .decision-experience{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(36px,6.8vw,95px);align-items:start}
-main #necesidades .decision-interactive{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:clamp(24px,5vw,76px);width:100%;max-width:none;padding:clamp(18px,3vw,42px);border-radius:clamp(24px,4vw,52px);background:#f1ede4;overflow:hidden}
-main #necesidades .decision-visual{margin:0;max-width:none;aspect-ratio:1.16;border-radius:clamp(18px,3vw,34px);background:radial-gradient(ellipse at 50% 50%,#e0cba6 0%,#eae2d4 45%,#f1ede4 74%);isolation:isolate}
-main #necesidades .decision-halo{background:radial-gradient(circle,#c39a5040,transparent 67%);inset:5%}
-main #necesidades .decision-center{box-shadow:0 20px 50px #48351630}
-main #necesidades .decision-piece>div{box-shadow:0 10px 24px #49351b15}
-main #necesidades .decision-piece[aria-pressed=true]>div{box-shadow:0 13px 36px #805a2b36}
-main #necesidades .decision-piece span{font-size:clamp(11px,1vw,15px)}
-main #necesidades .home-decision-detail{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0;min-height:clamp(280px,29vw,420px);padding:clamp(6px,1.2vw,20px) clamp(6px,2.2vw,32px) clamp(10px,1.8vw,25px) 0}
-main #necesidades .decision-guide-label{display:block;color:#805a29;font:700 12px/1.45 Manrope,sans-serif;letter-spacing:.065em;text-transform:uppercase;margin-bottom:clamp(14px,2vw,25px)}
-main #necesidades .decision-live-copy{width:100%;min-height:clamp(145px,18vw,245px)}
-main #necesidades .home-decision-detail h3{margin:0 0 clamp(12px,1.8vw,23px);font:500 clamp(38px,4.4vw,72px)/.98 'Barlow Condensed',sans-serif;letter-spacing:-.03em;color:#20221e;text-wrap:balance;max-width:15ch}
-main #necesidades .home-decision-detail p{font-size:clamp(15px,1.3vw,19px);line-height:1.65;max-width:42ch;color:#575149}
-main #necesidades .home-decision-detail .home-editorial-link{margin:clamp(12px,2vw,24px) 0 0 auto;min-height:46px;padding:12px 21px;background:#d9b677;color:#211b11;border-radius:999px;justify-content:center;transition:background .3s ease,box-shadow .3s ease}
-main #necesidades .home-decision-detail .home-editorial-link:hover{background:#e5c992;box-shadow:0 9px 24px #79552620}
-main #necesidades .decision-finale{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(20px,5vw,74px);align-items:end;padding:0 clamp(0px,2vw,26px) clamp(6px,2vw,30px)}
-main #necesidades .decision-finale .decision-phrase{margin:0 0 7px;max-width:25ch;font:500 clamp(25px,3.2vw,46px)/1.08 'Barlow Condensed',sans-serif;color:#666054;text-wrap:balance}
-main #necesidades .decision-finale .decision-payoff{margin:0;max-width:none;text-align:right;font:500 clamp(27px,3.4vw,51px)/1.03 'Barlow Condensed',sans-serif;color:#24251f}
-main #necesidades .decision-finale .decision-payoff strong{font:600 clamp(60px,8.4vw,130px)/.88 'Barlow Condensed',sans-serif;letter-spacing:-.045em;margin-top:12px;color:#916730;white-space:normal;text-wrap:balance}
+<style is:global id="home-decisions-editorial-scroll-v4">
+main #necesidades.home-decisions{position:relative;display:block;min-height:200svh;padding:0;background:#171915;color:#f5f2eb;overflow:visible;isolation:isolate}
+main #necesidades.home-decisions:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 82% 58%,#a67d3b20,transparent 42%),linear-gradient(115deg,#171915 0%,#1b1d18 55%,#171915 100%)}
+main #necesidades .decision-intro{position:relative;z-index:1;min-height:40svh;padding:clamp(54px,8vw,112px) 7vw clamp(32px,5vw,68px);display:flex;align-items:flex-end}
+main #necesidades .decision-intro-inner{width:100%;max-width:1380px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(260px,.7fr);gap:clamp(30px,8vw,120px);align-items:end}
+main #necesidades .decision-intro h2{max-width:12ch;margin:0;font:500 clamp(43px,6.7vw,94px)/.9 'Barlow Condensed',sans-serif;letter-spacing:-.03em;text-transform:uppercase;text-wrap:balance;color:#f3f1ec}
+main #necesidades .decision-intro h2 em{font-style:normal;color:#dfbd82}
+main #necesidades .decision-intro p{max-width:43ch;margin:0 0 .45em;color:#d4d0c7;font:400 clamp(15px,1.35vw,19px)/1.7 Manrope,sans-serif}
+main #necesidades .decision-scroll-scene{position:sticky;z-index:1;top:0;height:100svh;min-height:560px;display:grid;align-items:center}
+main #necesidades .decision-finale{position:relative;width:min(100%,1500px);height:100%;min-height:560px;margin:0 auto}
+main #necesidades .decision-finale:before{content:"";position:absolute;left:50%;top:50%;width:min(72vw,920px);aspect-ratio:1;border:1px solid #dfbd8212;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+main #necesidades .decision-finale:after{content:"";position:absolute;left:50%;top:50%;width:min(49vw,620px);aspect-ratio:1;border:1px solid #dfbd820d;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+main #necesidades .decision-phrase,main #necesidades .decision-payoff{position:absolute;z-index:1;margin:0;width:min(64vw,780px);display:flex;flex-direction:column;gap:clamp(13px,2vw,24px);transition:opacity .15s linear,transform .28s ease-out;will-change:opacity,transform}
+main #necesidades .decision-phrase{left:clamp(7vw,12vw,190px);top:25%;opacity:var(--decision-out,1);transform:translate3d(calc((1 - var(--decision-out,1))*-22px),calc((1 - var(--decision-out,1))*-20px),0)}
+main #necesidades .decision-payoff{right:clamp(7vw,12vw,190px);bottom:20%;align-items:flex-end;text-align:right;opacity:var(--decision-in,0);transform:translate3d(22px,calc((1 - var(--decision-in,0))*25px),0)}
+main #necesidades .decision-phrase span,main #necesidades .decision-payoff span{max-width:38ch;color:#d4d0c7;font:400 clamp(17px,1.8vw,25px)/1.45 Manrope,sans-serif}
+main #necesidades .decision-phrase strong,main #necesidades .decision-payoff strong{display:block;color:#f4f1e9;font:500 clamp(58px,9vw,132px)/.83 'Barlow Condensed',sans-serif;letter-spacing:-.045em;text-transform:uppercase;text-wrap:balance}
+main #necesidades .decision-phrase strong{max-width:8ch;color:#dfbd82}
+main #necesidades .decision-payoff strong{max-width:9ch;background:linear-gradient(110deg,#c59b54,#f0d496 50%,#b5883c);background-clip:text;-webkit-background-clip:text;color:transparent}
 @media(max-width:850px){
- main #necesidades .decision-interactive{grid-template-columns:minmax(0,1fr);gap:16px;padding:clamp(14px,4vw,28px);max-width:660px}
- main #necesidades .decision-visual{aspect-ratio:1.13}
- main #necesidades .decision-piece span{font-size:clamp(10px,2.8vw,14px)}
- main #necesidades .home-decision-detail{min-height:0;padding:8px 8px 12px}
- main #necesidades .decision-live-copy{min-height:clamp(158px,42vw,215px)}
- main #necesidades .home-decision-detail h3{font-size:clamp(38px,10vw,60px);max-width:17ch}
- main #necesidades .home-decision-detail p{font-size:16px}
- main #necesidades .home-decision-detail .home-editorial-link{margin:14px auto 0}
- main #necesidades .decision-finale{grid-template-columns:minmax(0,1fr);gap:24px;padding:10px 0 8px;text-align:center}
- main #necesidades .decision-finale .decision-phrase{margin:auto;max-width:25ch;font-size:clamp(29px,7vw,46px)}
- main #necesidades .decision-finale .decision-payoff{text-align:center;font-size:clamp(30px,7.5vw,44px)}
- main #necesidades .decision-finale .decision-payoff strong{font-size:clamp(59px,14vw,100px)}
+ main #necesidades .decision-intro{min-height:42svh}
+ main #necesidades .decision-intro-inner{grid-template-columns:1fr;gap:19px}
+ main #necesidades .decision-intro h2{max-width:14ch;font-size:clamp(45px,9vw,76px)}
+ main #necesidades .decision-intro p{max-width:55ch}
+ main #necesidades .decision-phrase,main #necesidades .decision-payoff{width:82vw}
+ main #necesidades .decision-phrase{left:8vw;top:25%}
+ main #necesidades .decision-payoff{right:8vw;bottom:22%}
+ main #necesidades .decision-phrase strong,main #necesidades .decision-payoff strong{font-size:clamp(60px,12vw,100px)}
 }
-@media(prefers-reduced-motion:reduce){main #necesidades .home-decision-detail .home-editorial-link{transition:none}}
-</style>
-
-<style is:global>
-/* Scroll choreography local to HomeDecisions. No changes to the other Home components. */
-main #necesidades .decision-visual{perspective:1050px;isolation:isolate}
-main #necesidades .decision-atmosphere{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-main #necesidades .decision-aura{position:absolute;inset:10%;border-radius:50%;background:radial-gradient(ellipse,#c89a5040 0%,#e0c29225 36%,transparent 68%);transform:scale(var(--aura-scale,1));opacity:var(--aura-opacity,.8)}
-main #necesidades .decision-particles{position:absolute;inset:0}
-main #necesidades .decision-particles i{position:absolute;top:calc(var(--dot-y) + var(--dy-dot)*var(--cinema-distance,0));left:calc(var(--dot-x) + var(--dx-dot)*var(--cinema-distance,0));width:var(--dot-size);height:var(--dot-size);border-radius:50%;background:#a67c3c;box-shadow:0 0 7px #c79c655c;opacity:var(--particle-opacity,.48)}
-main #necesidades .decision-center{z-index:2;isolation:isolate;background:linear-gradient(145deg,#454136,#1a1b18 70%);box-shadow:0 24px 58px #3a2a2440,0 0 0 1px #ffffff18 inset}
-main #necesidades .decision-center::after{content:"";position:absolute;inset:-25%;border-radius:36%;background:radial-gradient(ellipse,#c49c6045,transparent 70%);z-index:-1;pointer-events:none;opacity:var(--aura-opacity,.7)}
-main #necesidades .decision-piece{z-index:3;isolation:isolate}
-main #necesidades .decision-piece>div{background:linear-gradient(145deg,#fffdfa,#e4d7c0);box-shadow:0 12px 30px #49351b19,0 1px 0 #ffffffc0 inset}
-main #necesidades .decision-piece[aria-pressed=true]>div{background:linear-gradient(145deg,#b38a4b,#765224);color:#fff;box-shadow:0 15px 34px #805a2b3d,0 1px 0 #f8e0ad5c inset}
-main #necesidades .decision-finale{position:relative;isolation:isolate;overflow:visible;align-items:center;min-height:clamp(170px,24vw,355px)}
-main #necesidades .decision-finale-atmosphere{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-main #necesidades .decision-finale-atmosphere span{position:absolute;right:5%;top:5%;width:clamp(125px,25vw,400px);aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse,#d8b77c28,transparent 68%);transform:translateY(var(--finale-orb,0px));opacity:var(--finale-glow,.7)}
-main #necesidades .decision-finale-atmosphere span:nth-child(2){right:28%;top:25%;width:clamp(85px,15vw,260px);background:radial-gradient(ellipse,#dfc59a24,transparent 70%)}
-main #necesidades .decision-finale-atmosphere span:nth-child(3){right:-6%;top:-35%;width:clamp(180px,40vw,590px);background:radial-gradient(ellipse,#b58d4c12,transparent 70%)}
-main #necesidades .decision-finale .decision-payoff strong{display:block;max-width:100%;overflow-wrap:normal;line-height:1.04;padding-block:.04em .08em;color:#916730}
-@media(prefers-reduced-motion:no-preference){
- main #necesidades[data-cinema-ready] .decision-piece{transform:translate(calc(-50% + var(--dx)*var(--cinema-distance,0)*1.5),calc(-50% + var(--dy)*var(--cinema-distance,0)*1.5)) rotate(calc(var(--rotation,0deg)*var(--cinema-distance,0))) scale(var(--piece-scale,1));opacity:var(--piece-alpha,1);transition:transform .26s ease-out,opacity .26s ease-out}
- main #necesidades[data-cinema-ready] .decision-center{transform:translate(-50%,-50%) scale(var(--cinema-center,1)) rotate(calc(var(--cinema-distance,0)*-10deg));opacity:var(--cinema-center-alpha,1);transition:transform .3s ease-out,opacity .3s ease-out}
- main #necesidades[data-cinema-ready] .decision-particles i{transition:top .35s ease-out,left .35s ease-out,opacity .35s ease-out}
- main #necesidades[data-cinema-ready] .decision-aura{transition:transform .5s ease-out,opacity .4s ease-out}
- main #necesidades[data-cinema-ready] .home-decision-detail{translate:0 var(--detail-rise,0px);opacity:var(--detail-alpha,1);transition:translate .4s ease-out,opacity .4s ease-out}
- main #necesidades[data-cinema-ready] .decision-finale .decision-phrase{translate:0 var(--phrase-rise,0px);opacity:var(--phrase-alpha,1);transition:translate .35s ease-out,opacity .35s ease-out}
- main #necesidades[data-cinema-ready] .decision-finale .decision-payoff{translate:0 var(--finale-rise,0px);transition:translate .35s ease-out}
- main #necesidades[data-cinema-ready] .decision-finale .decision-payoff strong{color:#916730;background:none;translate:0 calc(var(--word-rise,0px)*.65);transition:translate .35s ease-out;color:#916730}
- main #necesidades[data-cinema-ready] .decision-finale-atmosphere span{transition:transform .4s ease-out,opacity .4s ease-out}
- main #necesidades .decision-visual[data-connected] .decision-center svg{animation:decision-confirm .65s cubic-bezier(.16,1,.3,1) both}
- @keyframes decision-confirm{0%{scale:1;opacity:1}38%{scale:1.16;opacity:.85}100%{scale:1;opacity:1}}
-}
-@media(max-width:850px){
- main #necesidades .decision-experience{gap:28px}
- main #necesidades .decision-finale{min-height:0;padding:8px 0 6px;gap:20px}
- main #necesidades[data-cinema-ready] .decision-finale .decision-payoff{translate:0 calc(var(--finale-rise,0px)*.35)}
- main #necesidades .decision-finale .decision-payoff strong{font-size:clamp(45px,12.6vw,85px);line-height:1.06;margin-top:8px;max-width:100%;text-wrap:balance}
- main #necesidades[data-cinema-ready] .decision-piece{transform:translate(calc(-50% + var(--dx)*var(--cinema-distance,0)*.85),calc(-50% + var(--dy)*var(--cinema-distance,0)*.85)) rotate(calc(var(--rotation,0deg)*var(--cinema-distance,0)*.7)) scale(var(--piece-scale,1))}
+@media(max-width:600px){
+ main #necesidades.home-decisions{min-height:202svh}
+ main #necesidades .decision-intro{min-height:40svh;padding:54px 7vw 28px}
+ main #necesidades .decision-intro h2{font-size:clamp(43px,11vw,64px)}
+ main #necesidades .decision-intro p{font-size:15px;line-height:1.6}
+ main #necesidades .decision-scroll-scene,main #necesidades .decision-finale{min-height:470px}
+ main #necesidades .decision-finale:before{width:118vw}
+ main #necesidades .decision-finale:after{width:82vw}
+ main #necesidades .decision-phrase,main #necesidades .decision-payoff{width:84vw;gap:14px}
+ main #necesidades .decision-phrase{left:7vw;top:25%}
+ main #necesidades .decision-payoff{right:7vw;bottom:23%}
+ main #necesidades .decision-phrase span,main #necesidades .decision-payoff span{max-width:29ch;font-size:15px}
+ main #necesidades .decision-phrase strong,main #necesidades .decision-payoff strong{font-size:clamp(53px,14vw,76px);line-height:.86}
 }
 @media(prefers-reduced-motion:reduce){
- main #necesidades .decision-piece,main #necesidades .decision-center,main #necesidades .decision-aura,main #necesidades .decision-particles i,main #necesidades .decision-finale-atmosphere span{transition:none!important;animation:none!important}
- main #necesidades .decision-finale .decision-payoff strong{color:#916730}
+ main #necesidades.home-decisions{min-height:0;padding:0 0 64px}
+ main #necesidades .decision-intro{min-height:0;padding-bottom:52px}
+ main #necesidades .decision-scroll-scene{position:relative;height:auto;min-height:0}
+ main #necesidades .decision-finale{height:auto;min-height:0;padding:0 7vw;display:grid;gap:42px}
+ main #necesidades .decision-finale:before,main #necesidades .decision-finale:after{display:none}
+ main #necesidades .decision-phrase,main #necesidades .decision-payoff{position:relative;inset:auto;width:auto;opacity:1;transform:none;align-items:flex-start;text-align:left}
+ main #necesidades .decision-phrase strong,main #necesidades .decision-payoff strong{max-width:12ch}
 }
 </style>
-<style is:global id="home-decision-hover-v2">
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
- main #necesidades .decision-finale .decision-phrase,
- main #necesidades .decision-finale .decision-payoff{
-  transition:color .32s ease,scale .38s cubic-bezier(.16,1,.3,1),text-shadow .32s ease;
-  transform-origin:center left
- }
- main #necesidades .decision-finale .decision-phrase:hover{
-  color:#916730;scale:1.025;text-shadow:0 10px 28px #91673024
- }
- main #necesidades .decision-finale .decision-payoff:hover{
-  color:#805827;scale:1.018;text-shadow:0 10px 30px #91673018
- }
- main #necesidades .decision-finale .decision-payoff:hover strong{
-  color:#c99d51;scale:1.035;text-shadow:0 12px 34px #91673038
- }
- main #necesidades .decision-finale:hover .decision-finale-atmosphere span{opacity:.95;scale:1.07}
-}
-@media(prefers-reduced-motion:reduce){
- main #necesidades .decision-finale .decision-phrase,
- main #necesidades .decision-finale .decision-payoff,
- main #necesidades .decision-finale .decision-payoff strong{transition:none!important;scale:1!important;text-shadow:none!important}
-}
-</style>
-<style is:global id="home-decision-editorial-v3">
-main #necesidades .decision-experience.decision-editorial{
- display:block;position:relative;isolation:isolate;overflow:hidden;width:100%;max-width:1460px;
- margin:clamp(34px,6vw,84px) auto 0;padding:clamp(34px,6vw,84px);
- border-radius:clamp(26px,4vw,50px);
- background:radial-gradient(ellipse at 88% 8%,#d1a35320 0%,transparent 43%),linear-gradient(135deg,#eee9df 0%,#f7f5ef 53%,#e9e1d3 100%)
-}
-main #necesidades .decision-editorial:before{
- content:"";position:absolute;z-index:0;right:-12%;bottom:-56%;width:clamp(350px,60vw,850px);aspect-ratio:1;border-radius:50%;
- background:radial-gradient(circle,#d5b77c28 0%,#d5b77c12 33%,transparent 69%);filter:blur(16px);
- animation:decision-editorial-drift 17s ease-in-out infinite alternate;pointer-events:none
-}
-main #necesidades .decision-editorial .decision-finale{
- position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
- align-items:center;gap:clamp(32px,6vw,86px);min-height:clamp(235px,27vw,372px);padding:0
-}
-main #necesidades .decision-editorial .decision-finale-atmosphere{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-main #necesidades .decision-editorial .decision-finale-atmosphere span{
- position:absolute;right:4%;top:0;width:clamp(120px,24vw,340px);aspect-ratio:1;border-radius:50%;
- background:radial-gradient(circle,#c99d5123,transparent 70%);opacity:.7;transition:opacity .4s,scale .5s
-}
-main #necesidades .decision-editorial .decision-finale-atmosphere span:nth-child(2){right:32%;top:39%;width:clamp(90px,16vw,225px);background:radial-gradient(circle,#e0cba628,transparent 72%)}
-main #necesidades .decision-editorial .decision-finale-atmosphere span:nth-child(3){right:-8%;top:-38%;width:clamp(230px,42vw,600px);background:radial-gradient(circle,#b58d4c16,transparent 72%)}
-main #necesidades .decision-editorial .decision-phrase,
-main #necesidades .decision-editorial .decision-payoff{position:relative;max-width:none;margin:0}
-main #necesidades .decision-editorial .decision-phrase{
- text-align:left;color:#55554c;font:500 clamp(26px,3vw,42px)/1.13 'Barlow Condensed',sans-serif;letter-spacing:-.012em
-}
-main #necesidades .decision-editorial .decision-phrase span,
-main #necesidades .decision-editorial .decision-payoff span{display:block}
-main #necesidades .decision-editorial .decision-phrase strong{
- display:block;max-width:11ch;margin-top:.18em;color:#805827;
- font:600 clamp(54px,6.2vw,91px)/.9 'Barlow Condensed',sans-serif;letter-spacing:-.035em;text-transform:uppercase
-}
-main #necesidades .decision-editorial .decision-payoff{
- justify-self:end;max-width:16ch;text-align:right;color:#2a2b25;
- font:500 clamp(25px,2.8vw,40px)/1.1 'Barlow Condensed',sans-serif;letter-spacing:-.012em
-}
-main #necesidades .decision-editorial .decision-payoff strong{
- display:block;max-width:9ch;margin:.14em 0 0 auto;color:#916730;
- font:600 clamp(70px,9vw,132px)/.86 'Barlow Condensed',sans-serif;letter-spacing:-.045em;text-transform:uppercase
-}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
- main #necesidades .decision-editorial .decision-finale:hover .decision-finale-atmosphere span{opacity:1;scale:1.08}
- main #necesidades .decision-editorial .decision-phrase:hover strong{color:#a67b3a}
- main #necesidades .decision-editorial .decision-payoff:hover strong{color:#c99d51}
-}
-@media(max-width:850px){
- main #necesidades .decision-experience.decision-editorial{padding:clamp(25px,6vw,44px);border-radius:26px}
- main #necesidades .decision-editorial .decision-finale{grid-template-columns:1fr;gap:clamp(30px,8vw,52px);min-height:0}
- main #necesidades .decision-editorial .decision-phrase{max-width:22ch;font-size:clamp(24px,6vw,35px)}
- main #necesidades .decision-editorial .decision-phrase strong{font-size:clamp(52px,12vw,80px)}
- main #necesidades .decision-editorial .decision-payoff{justify-self:end;max-width:18ch;font-size:clamp(23px,5.8vw,34px)}
- main #necesidades .decision-editorial .decision-payoff strong{font-size:clamp(58px,14vw,92px)}
-}
-@keyframes decision-editorial-drift{from{transform:translate3d(0,0,0) scale(.96)}to{transform:translate3d(-4%,-3%,0) scale(1.05)}}
-@media(prefers-reduced-motion:reduce){
- main #necesidades .decision-editorial:before{animation:none}
- main #necesidades .decision-editorial .decision-finale-atmosphere span{transition:none!important}
-}
-</style>
-
+<script is:inline>
+(()=>{const root=document.querySelector('#necesidades'),scene=root?.querySelector('.decision-scroll-scene'),intro=root?.querySelector('.decision-intro');if(!root||!scene||!intro)return;const motion=matchMedia('(prefers-reduced-motion: no-preference)'),clamp=n=>Math.max(0,Math.min(1,n));let raf=0;function paint(){raf=0;if(!motion.matches)return;const rect=root.getBoundingClientRect(),travel=Math.max(1,root.offsetHeight-intro.offsetHeight-innerHeight),progress=clamp((-rect.top-intro.offsetHeight)/travel),ease=progress*progress*(3-2*progress);root.style.setProperty('--decision-out',(1-ease).toFixed(3));root.style.setProperty('--decision-in',ease.toFixed(3))}function queue(){if(!raf)raf=requestAnimationFrame(paint)}addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue,{passive:true});addEventListener('pageshow',queue);motion.addEventListener('change',()=>{if(!motion.matches){root.style.removeProperty('--decision-out');root.style.removeProperty('--decision-in')}else paint()});paint()})();
+</script>

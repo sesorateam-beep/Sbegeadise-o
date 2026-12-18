@@ -14,7 +14,8 @@ main .ribbon-set{display:flex;align-items:center;gap:clamp(20px,3vw,46px);paddin
 main .ribbon-set strong{color:#dfbd82;font-weight:600}
 main .ribbon-set i{font-style:normal;color:#dfbd82;font-size:.42em}
 @keyframes home-ribbon-drift{to{transform:translateX(-50%)}}
-@media(hover:hover){main .home-ribbon:hover .ribbon-track{animation-play-state:paused}}
+@media(hover:hover) and (pointer:fine){main .home-ribbon .ribbon-set span,main .home-ribbon .ribbon-set strong{transition:color .28s ease,text-shadow .28s ease}main .home-ribbon .ribbon-set span:hover,main .home-ribbon .ribbon-set strong:hover{color:#f0d496;text-shadow:0 0 24px #dfbd8270}main .home-ribbon .ribbon-set i:hover{color:#fff}}
 @media(max-width:600px){main .home-ribbon{padding:16px 0}main .ribbon-set{font-size:21px}}
 @media(prefers-reduced-motion:reduce){main .ribbon-track{animation:none}}
+@media(prefers-reduced-motion:reduce){main .home-ribbon .ribbon-set span,main .home-ribbon .ribbon-set strong{transition:none}}
 </style>
