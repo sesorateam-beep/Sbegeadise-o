@@ -16,7 +16,7 @@ for(const slug of routes) {
     let last=-1;
     for(const id of ids){const marker='id="'+id+'"';const index=renderedMain.indexOf(marker);if(index<=last||renderedMain.split(marker).length!==2)throw new Error('Home section missing, duplicated or reordered: '+id);last=index}
     if((renderedMain.match(/<section\b/g)||[]).length!==10)throw new Error('Home section count changed');
-    if((renderedMain.match(/data-decision="[0-3]"/g)||[]).length!==4||!renderedMain.includes('home-decision-detail'))throw new Error('Interactive home decision guide missing');
+    if(!renderedMain.includes('decision-editorial')||!renderedMain.includes('decision-phrase')||!renderedMain.includes('decision-payoff'))throw new Error('Home editorial decision statement missing');
   }
   console.log('Verified source fragments: /'+slug);
 }
