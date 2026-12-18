@@ -23,8 +23,6 @@ main #necesidades .decision-intro h2 em{font-style:normal;color:#dfbd82}
 main #necesidades .decision-intro p{max-width:43ch;margin:0 0 .45em;color:#d4d0c7;font:400 clamp(15px,1.35vw,19px)/1.7 Manrope,sans-serif}
 main #necesidades .decision-scroll-scene{position:sticky;z-index:1;top:0;height:100svh;min-height:560px;display:grid;align-items:center}
 main #necesidades .decision-finale{position:relative;width:min(100%,1500px);height:100%;min-height:560px;margin:0 auto}
-main #necesidades .decision-finale:before{content:"";position:absolute;left:50%;top:50%;width:min(72vw,920px);aspect-ratio:1;border:1px solid #dfbd8212;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
-main #necesidades .decision-finale:after{content:"";position:absolute;left:50%;top:50%;width:min(49vw,620px);aspect-ratio:1;border:1px solid #dfbd820d;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
 main #necesidades .decision-phrase,main #necesidades .decision-payoff{position:absolute;z-index:1;margin:0;width:min(64vw,780px);display:flex;flex-direction:column;gap:clamp(13px,2vw,24px);transition:opacity .15s linear,transform .28s ease-out;will-change:opacity,transform}
 main #necesidades .decision-phrase{left:clamp(7vw,12vw,190px);top:25%;opacity:var(--decision-out,1);transform:translate3d(calc((1 - var(--decision-out,1))*-22px),calc((1 - var(--decision-out,1))*-20px),0)}
 main #necesidades .decision-payoff{right:clamp(7vw,12vw,190px);bottom:20%;align-items:flex-end;text-align:right;opacity:var(--decision-in,0);transform:translate3d(22px,calc((1 - var(--decision-in,0))*25px),0)}
@@ -48,8 +46,6 @@ main #necesidades .decision-payoff strong{max-width:9ch;background:linear-gradie
  main #necesidades .decision-intro h2{font-size:clamp(43px,11vw,64px)}
  main #necesidades .decision-intro p{font-size:15px;line-height:1.6}
  main #necesidades .decision-scroll-scene,main #necesidades .decision-finale{min-height:470px}
- main #necesidades .decision-finale:before{width:118vw}
- main #necesidades .decision-finale:after{width:82vw}
  main #necesidades .decision-phrase,main #necesidades .decision-payoff{width:84vw;gap:14px}
  main #necesidades .decision-phrase{left:7vw;top:25%}
  main #necesidades .decision-payoff{right:7vw;bottom:23%}
@@ -61,7 +57,6 @@ main #necesidades .decision-payoff strong{max-width:9ch;background:linear-gradie
  main #necesidades .decision-intro{min-height:0;padding-bottom:52px}
  main #necesidades .decision-scroll-scene{position:relative;height:auto;min-height:0}
  main #necesidades .decision-finale{height:auto;min-height:0;padding:0 7vw;display:grid;gap:42px}
- main #necesidades .decision-finale:before,main #necesidades .decision-finale:after{display:none}
  main #necesidades .decision-phrase,main #necesidades .decision-payoff{position:relative;inset:auto;width:auto;opacity:1;transform:none;align-items:flex-start;text-align:left}
  main #necesidades .decision-phrase strong,main #necesidades .decision-payoff strong{max-width:12ch}
 }
