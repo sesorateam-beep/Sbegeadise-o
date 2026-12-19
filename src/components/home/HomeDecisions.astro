@@ -85,28 +85,24 @@ main #necesidades .decision-finale .decision-payoff strong{display:block;max-wid
  main #necesidades .decision-finale .decision-payoff strong{color:#916730}
 }
 </style>
-<style is:global id="home-decision-hover-v2">
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
- main #necesidades .decision-finale .decision-phrase,
- main #necesidades .decision-finale .decision-payoff{
-  transition:color .32s ease,scale .38s cubic-bezier(.16,1,.3,1),text-shadow .32s ease;
-  transform-origin:center left
+<style is:global>
+@media(prefers-reduced-motion:no-preference){
+ main #necesidades[data-cinema-ready] .decision-finale .decision-payoff{
+  transition:translate .38s ease-out,opacity .36s ease-out,color .5s ease
  }
- main #necesidades .decision-finale .decision-phrase:hover{
-  color:#916730;scale:1.025;text-shadow:0 10px 28px #91673024
+ main #necesidades[data-cinema-ready] .decision-finale .decision-payoff strong{
+  padding:.12em .055em .16em;margin-inline:-.055em;
+  transition:background-position .54s cubic-bezier(.22,.7,.25,1),translate .48s ease-out,filter .5s ease;
  }
- main #necesidades .decision-finale .decision-payoff:hover{
-  color:#805827;scale:1.018;text-shadow:0 10px 30px #91673018
- }
- main #necesidades .decision-finale .decision-payoff:hover strong{
-  color:#c99d51;scale:1.035;text-shadow:0 12px 34px #91673038
- }
- main #necesidades .decision-finale:hover .decision-finale-atmosphere span{opacity:.95;scale:1.07}
 }
-@media(prefers-reduced-motion:reduce){
- main #necesidades .decision-finale .decision-phrase,
- main #necesidades .decision-finale .decision-payoff,
- main #necesidades .decision-finale .decision-payoff strong{transition:none!important;scale:1!important;text-shadow:none!important}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ main #necesidades[data-cinema-ready] .decision-finale .decision-payoff:hover{
+  color:#805827;--answer:1!important
+ }
+ main #necesidades[data-cinema-ready] .decision-finale .decision-payoff:hover strong{
+  translate:0 -4px;filter:drop-shadow(0 6px 12px #a9762226);
+  --sweep:0%!important;--glint:0%;
+ }
 }
 </style>
 <style is:global>
@@ -142,8 +138,8 @@ main #necesidades .decision-finale .decision-payoff strong{display:block;max-wid
  }
  @supports (background-clip:text) or (-webkit-background-clip:text){
    main #necesidades[data-cinema-ready] .decision-finale .decision-payoff strong{
-     background-image:linear-gradient(105deg,transparent 42%,#26251f 57%),var(--sb-action-gold);
-     background-size:260% 100%,100% 100%;background-position:var(--sweep,0%) center,center;
+     background-image:linear-gradient(109deg,transparent 38%,#fff5cfb0 50%,transparent 62%),linear-gradient(105deg,transparent 38%,#26251f 62%),var(--sb-action-gold);
+     background-size:310% 100%,260% 100%,100% 100%;background-position:var(--glint,100%) center,var(--sweep,0%) center,center;
      background-clip:text;-webkit-background-clip:text;color:transparent;
    }
  }
@@ -162,7 +158,7 @@ main #necesidades .decision-finale .decision-payoff strong{display:block;max-wid
   pending=false;
   if(!motion.matches){root.removeAttribute('data-cinema-ready');visual.removeAttribute('data-connected');return}
   root.setAttribute('data-cinema-ready','');
-  const v=ease(progress(visual,.94,.64)),d=ease(progress(detail,.94,.42)),f=ease(progress(finale.querySelector('.decision-payoff'),.96,.49));
+  const v=ease(progress(visual,.94,.64)),d=ease(progress(detail,.94,.42)),f=ease(progress(finale,.91,.53));
   set(finale,'--answer',.27+.73*ease(clamp(f*1.6)));
   set(finale,'--sweep',((1-ease(clamp((f-.18)/.77)))*100)+'%');
   set(root,'--cinema-distance',1-v);set(root,'--cinema-center',.52+.48*v);set(root,'--cinema-center-alpha',.4+.6*v);set(root,'--aura-scale',.66+.6*v);set(root,'--aura-opacity',.24+.56*v);set(root,'--particle-opacity',.15+.45*v);
